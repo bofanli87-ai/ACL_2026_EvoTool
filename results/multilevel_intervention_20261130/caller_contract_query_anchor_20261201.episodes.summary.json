@@ -1,0 +1,69 @@
+{
+  "post_hoc_case_specific_pilot": true,
+  "automatic_generalization_claim": false,
+  "model": "evotool-qwen3:8b",
+  "state_mode": "query_anchor",
+  "repeats": 3,
+  "results": {
+    "bfcl_55": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 3,
+        "contract_accepts": 0
+      },
+      "caller_contract": {
+        "successes": 3,
+        "attempts": 3,
+        "contract_accepts": 3
+      }
+    },
+    "bfcl_109": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 3,
+        "contract_accepts": 0
+      },
+      "caller_contract": {
+        "successes": 3,
+        "attempts": 3,
+        "contract_accepts": 3
+      }
+    },
+    "bfcl_149": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 3,
+        "contract_accepts": 0
+      },
+      "caller_contract": {
+        "successes": 3,
+        "attempts": 3,
+        "contract_accepts": 3
+      }
+    },
+    "bfcl_29": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 3,
+        "contract_accepts": 0
+      },
+      "caller_contract": {
+        "successes": 3,
+        "attempts": 3,
+        "contract_accepts": 3
+      }
+    },
+    "bfcl_56": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 3,
+        "contract_accepts": 0
+      },
+      "caller_contract": {
+        "successes": 3,
+        "attempts": 3,
+        "contract_accepts": 3
+      }
+    }
+  }
+}

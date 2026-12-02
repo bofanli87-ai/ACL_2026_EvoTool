@@ -1,0 +1,69 @@
+{
+  "post_hoc_case_specific_pilot": true,
+  "automatic_generalization_claim": false,
+  "model": null,
+  "state_mode": "query_anchor",
+  "repeats": 1,
+  "results": {
+    "bfcl_55": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0
+      },
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1
+      }
+    },
+    "bfcl_109": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0
+      },
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1
+      }
+    },
+    "bfcl_149": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0
+      },
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1
+      }
+    },
+    "bfcl_29": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0
+      },
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1
+      }
+    },
+    "bfcl_56": {
+      "baseline_recorded": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0
+      },
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1
+      }
+    }
+  }
+}
