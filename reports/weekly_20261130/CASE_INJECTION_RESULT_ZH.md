@@ -114,19 +114,30 @@
 - `results/case_injection_20261201/safe_control_bfcl58_r3.episodes.jsonl`
 - `results/case_injection_20261201/safe_control_bfcl27_r3.episodes.jsonl`
 
-## 暂停点
+## `bfcl_145` 安全表示回归补充实验
 
-`bfcl_145` 的安全表示回归实验原计划运行 15 episodes，但因本轮额度限制中止。检查时没有残留 Python/Ollama 实验进程，也没有生成 `safe_control_bfcl145_r3.episodes.jsonl`，因此不存在可恢复的部分结果。
+2026-12-02完成此前暂停的15-episode控制。五个条件均为3/3：
 
-下次从这里继续：
+| 条件 | 成功次数 |
+|---|---:|
+| `no_case` | 3/3 |
+| `success_only` | 3/3 |
+| `failure_correction` | 3/3 |
+| `failure_correction_with_boundary` | 3/3 |
+| `state_conditioned_case` | 3/3 |
 
-```powershell
-.\.venv\Scripts\python.exe scripts\run_bfcl_case_injection.py `
-  --safe-render `
-  --cases bfcl_145 `
-  --conditions no_case success_only failure_correction failure_correction_with_boundary state_conditioned_case `
-  --repeats 3 `
-  --out results\case_injection_20261201\safe_control_bfcl145_r3.episodes.jsonl
-```
+此前原始案例表示实验中，`bfcl_145` 的无案例条件自身只有1/3，所有案例条件均为0/3，因此无法区分案例回归和基线波动。安全表示补充运行中，无案例和四种案例条件全部稳定成功，说明当前安全渲染没有在该控制题上产生可见回归。
 
-完成该控制题后，再决定是否进入自动检索；不要先扩大案例库或增加新任务。
+结合此前结果，安全表示现在通过了三类已发现的回归控制：
+
+- `bfcl_58`：避免案例参数对象污染Planner；
+- `bfcl_27`：避免在no-execution环境复制或虚构ToolResult；
+- `bfcl_145`：optional/default案例没有破坏交换参数和导数调用。
+
+这使安全表示通过了当前小规模回归门槛，但仍不能证明自动检索安全，因为案例仍由人工oracle路由，控制题数量也很小。下一步可以开始最小自动检索实验，但必须冻结当前安全渲染，并继续把匹配成功题作为入库门槛。
+
+证据文件：
+
+- `reports/weekly_20261130/case_injection_safe_bfcl145_20261202/safe_control_bfcl145_r3.episodes.jsonl`
+- `reports/weekly_20261130/case_injection_safe_bfcl145_20261202/safe_control_bfcl145_r3.episodes.summary.json`
+- `reports/weekly_20261130/case_injection_safe_bfcl145_20261202/safe_control_bfcl145_r3.episodes.protocol.json`

@@ -1,0 +1,28 @@
+{
+  "protocol_version": "case-injection-pilot-v1",
+  "cases": [
+    "bfcl_145"
+  ],
+  "conditions": [
+    "no_case",
+    "success_only",
+    "failure_correction",
+    "failure_correction_with_boundary",
+    "state_conditioned_case"
+  ],
+  "repeats": 3,
+  "base_policy": "initial planner/selector/synthesizer plus g15 caller rule",
+  "caller_schema": true,
+  "planner_tool_context": true,
+  "structured_history": true,
+  "safe_render": true,
+  "injection_location": {
+    "planner": "system specification suffix",
+    "caller": "runtime CURRENT_SUBGOAL suffix"
+  },
+  "manual_oracle_retrieval": true,
+  "inputs": {
+    "configs\\bfcl_aligned_evolution.yaml": "5d1035e148d9c13aadc2dba0ad3922d9b34f17c272e5fc6a46e73ba0413ae207",
+    "experiments\\case_injection\\case_library_seed.jsonl": "f9dbd106279d2f702280de689bad9549c1d90c27b8523d35614feb76fe6e6d45"
+  }
+}

@@ -4,11 +4,11 @@
 
 ## 当前分支
 
-- 分支：`codex/multilevel-intervention-pilot`
-- 基线：`codex/weekly-context-transfer-report` 的 `0241411`
+- 分支：`master`
+- 当前提交：`372c80b`（已合并 `codex/multilevel-intervention-pilot`）
 - 当前研究重点：验证结构化共享状态与外部案例库的最小机制，不再继续堆叠全局 Prompt 规则或调 Selection。
 
-本分支尚未整合 `main` 的 2026-11-08 导师报告线。后续若需要统一成果，应新建整合分支做三方比较，不要直接覆盖任一分支。
+当前工作树已经整合导师报告线、Multi-level PlanStep Pilot 和案例注入 Pilot。本周主报告为 `EVOTOOL_MENTOR_RESPONSE_AND_ROOT_CAUSE_REPORT_ZH.md`。
 
 ## 本周已完成
 
@@ -67,28 +67,29 @@
 
 Runner 拒绝覆盖已有输出。重跑必须使用新文件名，并保留 protocol 与输入 SHA256。
 
-## 当前未完成
+## 2026-12-02补充完成
 
-`bfcl_145` 的安全案例表示 15-episode 控制因额度限制未完成；没有部分输出或残留实验进程。续跑命令：
+### 1. `bfcl_145` 安全表示回归门槛
 
-```powershell
-.\.venv\Scripts\python.exe scripts\run_bfcl_case_injection.py `
-  --safe-render `
-  --cases bfcl_145 `
-  --conditions no_case success_only failure_correction failure_correction_with_boundary state_conditioned_case `
-  --repeats 3 `
-  --out results\case_injection_20261201\safe_control_bfcl145_r3.episodes.jsonl
-```
+15 episodes已完整运行。`no_case`、`success_only`、`failure_correction`、`failure_correction_with_boundary` 和 `state_conditioned_case` 均为3/3。安全表示现已在 `bfcl_58`、`bfcl_27` 和 `bfcl_145` 三个已发现的回归控制上保持成功。
 
-完成该控制后，再决定是否进入自动检索。不要先扩大案例库或增加新任务。
+证据：`reports/weekly_20261130/case_injection_safe_bfcl145_20261202/`。
+
+### 2. 8B–30B五题匹配对照
+
+相同脚本、冻结策略、输入和三次重复下：8B为3/15，30B为6/15。两者均在 `bfcl_109` 上3/3；30B唯一新增稳定解决的是 `bfcl_29`。其余三题均为0/3。因此，模型规模只解释本轮五题中的一题，不能替代结构绑定和STATE接口。
+
+证据：
+
+- `reports/weekly_20261130/better_model_8b_matched_20261202/`
+- `reports/weekly_20261130/better_model_30b_20261202/`
 
 ## 下一步优先级
 
-1. 完成 `bfcl_145` 安全表示控制，确认回归门槛。
-2. 以现有 typed state 字段建立最小运行时共享状态闭环，隔离 Planner 与 Caller 的责任。
-3. 在共享状态稳定后，再实现状态条件化自动案例检索。
-4. 使用 frozen-plan／配对 A/B，避免把 Planner 波动误报为 Caller 或案例机制收益。
-5. 另建整合分支合并 `main` 报告线与本研究线；不要在当前分支直接硬合并。
+1. 以现有 typed state 字段建立最小运行时共享状态闭环，隔离 Planner 与 Caller 的责任。
+2. 冻结已通过回归门槛的 safe-render，设计最小自动案例检索；先只覆盖已有机制簇，不扩大案例库。
+3. 自动检索实验继续使用 frozen-plan／配对 A/B，并同时运行对应成功题，避免把 Planner 波动误报为收益。
+4. 自动 structured-plan generator 仍是主要瓶颈；应单独报告生成正确率和contract执行收益，不把人工PlanStep上限当成自动方法成绩。
 
 ## 操作禁区
 
