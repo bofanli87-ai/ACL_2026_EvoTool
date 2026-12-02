@@ -1,0 +1,55 @@
+{
+  "frozen_plan": true,
+  "frozen_tool_sequence": true,
+  "planner_called_during_replay": false,
+  "selector_called_during_replay": false,
+  "anchor_policy": "p_g44__c_initial",
+  "anchor_repeat": 1,
+  "tasks": [
+    "parallel_63",
+    "parallel_multiple_151",
+    "parallel_multiple_101"
+  ],
+  "repeats": 3,
+  "by_caller": {
+    "initial": {
+      "successes": 0,
+      "total": 9,
+      "per_task": {
+        "parallel_63": [false, false, false],
+        "parallel_multiple_151": [false, false, false],
+        "parallel_multiple_101": [false, false, false]
+      }
+    },
+    "g21": {
+      "successes": 3,
+      "total": 9,
+      "per_task": {
+        "parallel_63": [true, true, true],
+        "parallel_multiple_151": [false, false, false],
+        "parallel_multiple_101": [false, false, false]
+      }
+    },
+    "g23": {
+      "successes": 3,
+      "total": 9,
+      "per_task": {
+        "parallel_63": [true, true, true],
+        "parallel_multiple_151": [false, false, false],
+        "parallel_multiple_101": [false, false, false]
+      }
+    },
+    "g32": {
+      "successes": 3,
+      "total": 9,
+      "per_task": {
+        "parallel_63": [true, true, true],
+        "parallel_multiple_151": [false, false, false],
+        "parallel_multiple_101": [false, false, false]
+      }
+    }
+  },
+  "valid_rows": 36,
+  "requested_rows": 36,
+  "total_tokens": 63171
+}

@@ -1,152 +1,98 @@
 # 下一会话交接记录
 
-更新时间：2026-10-12（Asia/Shanghai）
+更新时间：2026-12-02（Asia/Shanghai）
 
-## 当前研究方向
+## 当前分支
 
-导师要求先诊断 EvoTool 的提升来自 reasoning 还是格式/接口修复，并比较 Baseline、Schema、
-EvoTool、EvoTool+Schema 和简单 Repair。进一步目标是验证：reasoning 错误改 prompt，格式错误用
-schema，确定性接口错误改 code/validator，是否优于把所有规则累积到 prompt。
+- 分支：`codex/multilevel-intervention-pilot`
+- 基线：`codex/weekly-context-transfer-report` 的 `0241411`
+- 当前研究重点：验证结构化共享状态与外部案例库的最小机制，不再继续堆叠全局 Prompt 规则或调 Selection。
 
-## 今天已经完成
+本分支尚未整合 `main` 的 2026-11-08 导师报告线。后续若需要统一成果，应新建整合分支做三方比较，不要直接覆盖任一分支。
 
-### 代码与测试
+## 本周已完成
 
-- `run.py`：保存 held-out 逐题 `.episodes.jsonl`；
-- `src/bfcl_error_analysis.py`：BFCL 确定性离线错误分类；
-- `src/schema_repair.py`：无额外 LLM、无 gold 的保守 Schema Repair；
-- `scripts/apply_bfcl_repair_offline.py`：对固定 Baseline 输出应用 Repair；
-- `scripts/analyze_bfcl_conditions.py`：配对分析与 2×2 interaction；
-- 六个 `configs/bfcl_diag_*.yaml` 配置；
-- 测试结果：15 passed。
+### 1. Multi-level PlanStep 干预 Pilot
 
-测试命令：
+已实现 typed `PlanStep` 契约层，包含：
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider
-```
+- `locked_args`、`omitted_args`、`source_spans`；
+- `argument_refs` 与 ToolResult/fallback 来源记录；
+- required、type、enum 和额外字段校验；
+- recorded baseline、deterministic contract、structured prompt only、runtime contract only、Caller + contract；
+- 自动 structured-plan 生成 Pilot；
+- protocol、输入 SHA256、逐题 trace 和 summary。
 
-工作树存在尚未提交的新代码、配置和文档，不要执行 reset/checkout 清理。目录
-`pytest-cache-files-s5u03nm7` 是 pytest 创建但无权限访问的缓存残留，与实验无关。
+正式结论见：
 
-### 静态实验结果
+- `reports/weekly_20261130/MULTILEVEL_INTERVENTION_OFFLINE_RESULT_ZH.md`
+- `experiments/multilevel_intervention/README_ZH.md`
 
-| 条件 | 成功率 |
-|---|---:|
-| Baseline | 2/30（6.67%） |
-| Schema | 13/30（43.33%） |
-| Repair v1 在线重跑 | 8/30（26.67%，不是最终结论） |
-| Schema + Repair v1 | 13/30（43.33%） |
+关键判断：人工正确 PlanStep 能稳定约束 Caller，但这是 case-specific 机制上限，不是自动 Planner 或 held-out 泛化证据。自动生成 PlanStep 仍是当前瓶颈。
 
-初版 Repair 漏掉 BFCL schema 方言中的 `float`。修正 `float -> number`、`dict -> object`、
-`tuple -> array` 后，在同一次 Baseline 输出上严格离线 Repair 得到 13/30。
+### 2. 外部案例库 Prompt 注入 Pilot
 
-关键发现：
+已完成 5 道失败题 × 4 条件 × 3 次、状态/边界消融、成功题回归和安全案例表示实验。
 
-- Schema 和修正后的离线 Repair 都从 2/30 提升到 13/30；
-- 二者修复的 11 个样本完全相同，且没有回归；
-- Schema 输出再应用 Repair 时 0 个 edit，仍为 13/30；
-- Schema 剩余 17 个失败：14 个 planning/tool-selection 主错误，3 个 semantic-argument 主错误；
-- 阶段性证据表明 Schema 与 Repair 的格式收益高度重复。
+正式结论见：
 
-完整方法、结果、校验值见 `BFCL_STATIC_DIAGNOSTIC_RESULTS_ZH.md`。
+- `reports/weekly_20261130/CASE_INJECTION_RESULT_ZH.md`
+- `reports/weekly_20261130/CASE_INJECTION_SMOKE_RESULT_ZH.md`
+- `experiments/case_injection/README_ZH.md`
 
-## 明天第一步：检查 Ollama
+关键判断：
 
-重启后执行：
+- `bfcl_109`、`bfcl_29` 存在稳定正向信号；
+- 原始案例表示会污染 Planner 或诱导无状态 ToolResult 幻觉；
+- 安全表示保留两道正向题收益，并消除 `bfcl_58`、`bfcl_27` 的已确认回归；
+- 仍是人工 oracle 路由，不是自动检索或 held-out 泛化结果。
 
-```powershell
-cd D:\EVotool\ACL_2026_EvoTool
-ollama list
-Invoke-RestMethod http://127.0.0.1:11434/api/tags
-```
+## 证据与复现入口
 
-模型列表应包含 `evotool-qwen3:8b`。若模型存在但服务没有启动，在单独 PowerShell 中运行并保持窗口：
+本分支保留两类本周结果的：
 
-```powershell
-ollama serve
-```
+- `*.episodes.jsonl`
+- `*.summary.json`
+- `*.protocol.json`
 
-## 明天运行的两个大实验
+路径：
 
-### A. EvoTool 无 Schema
+- `results/multilevel_intervention_20261130/`
+- `results/case_injection_20261201/`
 
-```powershell
-.\.venv\Scripts\python.exe run.py `
-  --config configs/bfcl_diag_evotool.yaml `
-  --benchmark bfcl `
-  --out results/diag_evotool.json
-```
+运行入口：
 
-预期产物：
+- `scripts/run_bfcl_multilevel_interventions.py`
+- `scripts/run_bfcl_case_injection.py`
 
-```text
-results/diag_evotool.json
-results/diag_evotool.episodes.jsonl
-results/logs/bfcl__bfcl_diag_evotool.log
-results/logs/bfcl__bfcl_diag_evotool.runlog.jsonl
-results/logs/bfcl__bfcl_diag_evotool.runlog.summary.json
-```
+Runner 拒绝覆盖已有输出。重跑必须使用新文件名，并保留 protocol 与输入 SHA256。
 
-### B. EvoTool + Schema
+## 当前未完成
+
+`bfcl_145` 的安全案例表示 15-episode 控制因额度限制未完成；没有部分输出或残留实验进程。续跑命令：
 
 ```powershell
-.\.venv\Scripts\python.exe run.py `
-  --config configs/bfcl_diag_evotool_schema.yaml `
-  --benchmark bfcl `
-  --out results/diag_evotool_schema.json
+.\.venv\Scripts\python.exe scripts\run_bfcl_case_injection.py `
+  --safe-render `
+  --cases bfcl_145 `
+  --conditions no_case success_only failure_correction failure_correction_with_boundary state_conditioned_case `
+  --repeats 3 `
+  --out results\case_injection_20261201\safe_control_bfcl145_r3.episodes.jsonl
 ```
 
-控制台应显示：
+完成该控制后，再决定是否进入自动检索。不要先扩大案例库或增加新任务。
 
-```text
-caller JSON Schema prompt: enabled (333/333 tools have schema)
-split: train=90 sel=30 test=30 (held-out leak=0)
-```
+## 下一步优先级
 
-预期产物：
+1. 完成 `bfcl_145` 安全表示控制，确认回归门槛。
+2. 以现有 typed state 字段建立最小运行时共享状态闭环，隔离 Planner 与 Caller 的责任。
+3. 在共享状态稳定后，再实现状态条件化自动案例检索。
+4. 使用 frozen-plan／配对 A/B，避免把 Planner 波动误报为 Caller 或案例机制收益。
+5. 另建整合分支合并 `main` 报告线与本研究线；不要在当前分支直接硬合并。
 
-```text
-results/diag_evotool_schema.json
-results/diag_evotool_schema.episodes.jsonl
-results/logs/bfcl__bfcl_diag_evotool_schema.log
-results/logs/bfcl__bfcl_diag_evotool_schema.runlog.jsonl
-results/logs/bfcl__bfcl_diag_evotool_schema.runlog.summary.json
-```
+## 操作禁区
 
-两组均为 seed 42、90/30/30、batch size 3、1 epoch（30 generations），每组预计 50–90 分钟
-或更久；`caller_repair` 都是 false，避免混入 Repair 因素。
-
-## 两个实验完成后的分析
-
-```powershell
-.\.venv\Scripts\python.exe scripts/analyze_bfcl_conditions.py `
-  --runs `
-    baseline=results/diag_baseline.episodes.jsonl `
-    schema=results/diag_schema.episodes.jsonl `
-    repair_offline=results/diag_baseline_offline_repair.episodes.jsonl `
-    evotool=results/diag_evotool.episodes.jsonl `
-    evotool_schema=results/diag_evotool_schema.episodes.jsonl `
-  --json-out results/diag_full_comparison.json
-```
-
-重点分析：
-
-1. 核心四条件的 2×2 interaction；
-2. EvoTool 与 Schema 修复样本的重叠和互补；
-3. EvoTool 是否修复剩余 14 个 planning/selection 失败；
-4. Schema 是否减少 Caller mutation 或改变接受率；
-5. 新增成功、回归与 prompt 样本绑定；
-6. tokens 和耗时。
-
-最后将完整结果追加到 `REPRODUCTION_REPORT_ZH.md`。
-
-## 关键文件
-
-- `BFCL_STATIC_DIAGNOSTIC_RESULTS_ZH.md`：今天的正式结果记录；
-- `BFCL_DIAGNOSTIC_EXPERIMENT_ZH.md`：完整实验操作说明；
-- `NEXT_SESSION_HANDOFF_ZH.md`：本交接；
-- `results/diag_static_comparison.json`：静态比较；
-- `results/diag_baseline.episodes.jsonl`：Baseline 逐题；
-- `results/diag_schema.episodes.jsonl`：Schema 逐题；
-- `results/diag_baseline_offline_repair.episodes.jsonl`：严格配对 Repair。
+- 不读取、输出或提交 `.env`。
+- 不批量删除、移动或覆盖 `results/`、`outputs/`、`output/`、`tmp/` 中的研究证据。
+- 不把外层 MUSE Git 状态当作 EvoTool Git 状态。
+- 不执行 `git reset --hard`、`git checkout --` 或其他会丢失修改的命令。

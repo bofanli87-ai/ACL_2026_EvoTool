@@ -1,0 +1,135 @@
+{
+  "protocol_version": "multilevel-plan-contract-v1",
+  "scope": "case-specific pilot authored from user query and source tool schema; not an automatic general method",
+  "gold_used_for_authoring": false,
+  "cases": {
+    "bfcl_55": [
+      {
+        "step_id": "step_1",
+        "entity_id": "battle_reign_equipment",
+        "goal": "Set the Battle Reign armor level to 5.",
+        "tool": "BattleReignGameAPI.update_player_equipment",
+        "argument_intent": {"attribute": "armor", "level": 5},
+        "locked_args": {"attribute": "armor", "level": 5},
+        "omitted_args": ["playerID"],
+        "source_spans": {"attribute": "armor"}
+      },
+      {
+        "step_id": "step_2",
+        "entity_id": "battle_reign_snowy_guide",
+        "goal": "Find a Battle Reign guide for winning in snowy weather.",
+        "tool": "GameGuideAPI.search_guide",
+        "argument_intent": {"game": "Battle Reign", "condition": "snowy weather"},
+        "locked_args": {"game": "Battle Reign", "condition": "snowy weather"},
+        "omitted_args": ["type"],
+        "source_spans": {"game": "Battle Reign", "condition": "snowy weather"}
+      },
+      {
+        "step_id": "step_3",
+        "entity_id": "shadow_fall_strategy_guide",
+        "goal": "Find any strategy guide for Shadow Fall.",
+        "tool": "GameGuideAPI.search_guide",
+        "argument_intent": {"game": "Shadow Fall", "type": "strategy"},
+        "locked_args": {"game": "Shadow Fall", "type": "strategy"},
+        "omitted_args": ["condition"],
+        "source_spans": {"game": "Shadow Fall", "type": "strategy"}
+      }
+    ],
+    "bfcl_109": [
+      {
+        "step_id": "step_1",
+        "entity_id": "investment_year_1",
+        "goal": "Calculate future value for 1 year.",
+        "tool": "financials.calculate_future_value",
+        "argument_intent": {"present_value": 1000, "annual_interest_rate": 0.05, "number_of_years": 1},
+        "locked_args": {"present_value": 1000, "annual_interest_rate": 0.05, "number_of_years": 1}
+      },
+      {
+        "step_id": "step_2",
+        "entity_id": "investment_year_5",
+        "goal": "Calculate future value for 5 years.",
+        "tool": "financials.calculate_future_value",
+        "argument_intent": {"present_value": 1000, "annual_interest_rate": 0.05, "number_of_years": 5},
+        "locked_args": {"present_value": 1000, "annual_interest_rate": 0.05, "number_of_years": 5}
+      },
+      {
+        "step_id": "step_3",
+        "entity_id": "investment_year_10",
+        "goal": "Calculate future value for 10 years.",
+        "tool": "financials.calculate_future_value",
+        "argument_intent": {"present_value": 1000, "annual_interest_rate": 0.05, "number_of_years": 10},
+        "locked_args": {"present_value": 1000, "annual_interest_rate": 0.05, "number_of_years": 10}
+      }
+    ],
+    "bfcl_149": [
+      {
+        "step_id": "step_1",
+        "entity_id": "san_diego_music",
+        "goal": "Find music events in San Diego, CA on 2023-03-01.",
+        "tool": "Events_3_FindEvents",
+        "argument_intent": {"event_type": "Music", "city": "San Diego, CA", "date": "2023-03-01"},
+        "locked_args": {"event_type": "Music", "city": "San Diego, CA", "date": "2023-03-01"},
+        "source_spans": {"city": "San Diego, CA"}
+      },
+      {
+        "step_id": "step_2",
+        "entity_id": "san_diego_theater",
+        "goal": "Find theater events in San Diego, CA on 2023-03-01.",
+        "tool": "Events_3_FindEvents",
+        "argument_intent": {"event_type": "Theater", "city": "San Diego, CA", "date": "2023-03-01"},
+        "locked_args": {"event_type": "Theater", "city": "San Diego, CA", "date": "2023-03-01"},
+        "source_spans": {"city": "San Diego, CA"}
+      }
+    ],
+    "bfcl_29": [
+      {
+        "step_id": "step_1",
+        "entity_id": "john_doe_status",
+        "goal": "Find John Doe's conviction status in New York.",
+        "tool": "criminal_record.get_status",
+        "argument_intent": {"criminal_name": "John Doe", "region": "New York"},
+        "locked_args": {"criminal_name": "John Doe", "region": "New York"},
+        "source_spans": {"criminal_name": "John Doe", "region": "New York"}
+      },
+      {
+        "step_id": "step_2",
+        "entity_id": "john_doe_offense_nature",
+        "goal": "Find the nature of John Doe's offenses without requesting extra details.",
+        "tool": "criminal_record.get_offense_nature",
+        "argument_intent": {"criminal_name": "John Doe"},
+        "locked_args": {"criminal_name": "John Doe"},
+        "omitted_args": ["optional_param"],
+        "source_spans": {"criminal_name": "John Doe"}
+      }
+    ],
+    "bfcl_56": [
+      {
+        "step_id": "step_1",
+        "entity_id": "spaghetti_recipe_search",
+        "goal": "Search for a homemade gluten-free spaghetti recipe.",
+        "tool": "recipe_search",
+        "argument_intent": {"ingredient": "spaghetti", "dietary_requirements": ["gluten_free"], "isHomemade": true},
+        "locked_args": {"ingredient": "spaghetti", "dietary_requirements": ["gluten_free"], "isHomemade": true},
+        "source_spans": {"ingredient": "spaghetti"},
+        "simulated_output": {"name": "spaghetti"}
+      },
+      {
+        "step_id": "step_2",
+        "entity_id": "spaghetti_recipe_time",
+        "goal": "Get preparation time for the recipe returned by step 1.",
+        "tool": "recipe_prep_time",
+        "argument_refs": {"recipe": {"step_id": "step_1", "path": "output.name", "fallback": "spaghetti"}},
+        "depends_on": ["step_1"]
+      },
+      {
+        "step_id": "step_3",
+        "entity_id": "spaghetti_recipe_nutrition",
+        "goal": "Get nutritional information for the recipe returned by step 1.",
+        "tool": "recipe_nutrition_info",
+        "argument_refs": {"recipe": {"step_id": "step_1", "path": "output.name", "fallback": "spaghetti"}},
+        "depends_on": ["step_1"]
+      }
+    ]
+  }
+}
+

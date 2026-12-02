@@ -1,0 +1,99 @@
+{
+  "post_hoc_case_specific_pilot": true,
+  "manual_oracle_retrieval": true,
+  "automatic_retrieval_claim": false,
+  "held_out_generalization_claim": false,
+  "model": "evotool-qwen3:8b",
+  "results": {
+    "bfcl_55": {
+      "no_case": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "success_only": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "failure_correction": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "state_conditioned_case": {
+        "successes": 0,
+        "attempts": 3
+      }
+    },
+    "bfcl_109": {
+      "no_case": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "success_only": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "failure_correction": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "state_conditioned_case": {
+        "successes": 3,
+        "attempts": 3
+      }
+    },
+    "bfcl_149": {
+      "no_case": {
+        "successes": 3,
+        "attempts": 3
+      },
+      "success_only": {
+        "successes": 3,
+        "attempts": 3
+      },
+      "failure_correction": {
+        "successes": 3,
+        "attempts": 3
+      },
+      "state_conditioned_case": {
+        "successes": 3,
+        "attempts": 3
+      }
+    },
+    "bfcl_29": {
+      "no_case": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "success_only": {
+        "successes": 3,
+        "attempts": 3
+      },
+      "failure_correction": {
+        "successes": 3,
+        "attempts": 3
+      },
+      "state_conditioned_case": {
+        "successes": 0,
+        "attempts": 3
+      }
+    },
+    "bfcl_56": {
+      "no_case": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "success_only": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "failure_correction": {
+        "successes": 0,
+        "attempts": 3
+      },
+      "state_conditioned_case": {
+        "successes": 0,
+        "attempts": 3
+      }
+    }
+  }
+}

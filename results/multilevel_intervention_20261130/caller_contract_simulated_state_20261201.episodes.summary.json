@@ -1,0 +1,16 @@
+{
+  "post_hoc_case_specific_pilot": true,
+  "automatic_generalization_claim": false,
+  "model": "evotool-qwen3:8b",
+  "state_mode": "simulated",
+  "repeats": 3,
+  "results": {
+    "bfcl_56": {
+      "caller_contract": {
+        "successes": 3,
+        "attempts": 3,
+        "contract_accepts": 3
+      }
+    }
+  }
+}

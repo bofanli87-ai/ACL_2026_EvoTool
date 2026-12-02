@@ -1,0 +1,27 @@
+{
+  "post_hoc_case_specific_pilot": true,
+  "manual_oracle_retrieval": true,
+  "automatic_retrieval_claim": false,
+  "held_out_generalization_claim": false,
+  "model": "evotool-qwen3:8b",
+  "results": {
+    "bfcl_55": {
+      "no_case": {
+        "successes": 0,
+        "attempts": 1
+      },
+      "success_only": {
+        "successes": 0,
+        "attempts": 1
+      },
+      "failure_correction": {
+        "successes": 0,
+        "attempts": 1
+      },
+      "state_conditioned_case": {
+        "successes": 0,
+        "attempts": 1
+      }
+    }
+  }
+}

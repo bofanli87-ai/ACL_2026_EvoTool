@@ -1,0 +1,22 @@
+{
+  "protocol_version": "multilevel-plan-contract-v1",
+  "scope": "case-specific pilot authored from user query and source tool schema; not an automatic general method",
+  "conditions": [
+    "structured_prompt_only",
+    "runtime_contract_only"
+  ],
+  "cases": [
+    "bfcl_55",
+    "bfcl_109",
+    "bfcl_149",
+    "bfcl_29",
+    "bfcl_56"
+  ],
+  "state_mode": "query_anchor",
+  "repeats": 3,
+  "inputs": {
+    "configs\\bfcl_aligned_evolution.yaml": "5d1035e148d9c13aadc2dba0ad3922d9b34f17c272e5fc6a46e73ba0413ae207",
+    "results\\aligned_comparison_3ep\\evolution.episodes.jsonl": "5110d7da075c714f7bb35ed611cf8848b92a195b06294f6a0a0b27e7f3b09778",
+    "experiments\\multilevel_intervention\\structured_steps.json": "ff3d2cab9d8fcd9dd736aff6f929a1e44149e5a0862b344eeff89b28bd6342d0"
+  }
+}

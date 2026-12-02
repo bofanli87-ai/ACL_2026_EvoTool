@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-21",
+  "model": {
+    "name": "evotool-qwen3:8b",
+    "digest": "d4086d1a2305702c527154af5f05be9f5e8d9de00bf68a6a05694dce01324d79"
+  },
+  "best_so_far_archive": {
+    "current_average_successes_out_of_56": 41.33,
+    "archive_average_successes_out_of_56": 42.0,
+    "average_delta": 0.67,
+    "per_seed_delta": {
+      "42": 1,
+      "43": -1,
+      "44": 2
+    }
+  },
+  "direct_merge": {
+    "g4_plus_g23": {
+      "component_union": 49,
+      "merged_successes": 48,
+      "gap": 1
+    },
+    "g44_plus_g21": {
+      "component_union": 51,
+      "merged_successes": 45,
+      "gap": 6
+    }
+  },
+  "context_transfer": {
+    "protocol_cells": 2184,
+    "valid_cells": 2170,
+    "unresolved_cells": 14,
+    "caller_net_effect_mean": {
+      "g21": {
+        "initial_planner": 8.0,
+        "g4_planner": 3.0,
+        "g44_planner": 0.333,
+        "g44_retention_percent": 11.1
+      },
+      "g23": {
+        "initial_planner": 8.0,
+        "g4_planner": 2.0,
+        "g44_planner": 1.333,
+        "g44_retention_percent": 16.7
+      },
+      "g32": {
+        "initial_planner": 1.333,
+        "g4_planner": 1.0,
+        "g44_planner": 0.333,
+        "g44_retention_percent": 33.3
+      }
+    }
+  },
+  "frozen_plan_case_control": {
+    "valid_cells": 36,
+    "tasks": 3,
+    "repeats": 3,
+    "successes_out_of_9": {
+      "initial": 0,
+      "g21": 3,
+      "g23": 3,
+      "g32": 3
+    },
+    "successful_transfer_case": "parallel_63",
+    "caller_coverage_failure_case": "parallel_multiple_151",
+    "upstream_plan_ceiling_case": "parallel_multiple_101"
+  }
+}
+
