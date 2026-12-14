@@ -1,0 +1,38 @@
+{
+  "id": "parallel_multiple_96",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 513,
+  "truncated": 0,
+  "seconds": 2.8893752999999833,
+  "calls": [
+    {
+      "tool": "library.find_nearby",
+      "args": {
+        "location": "New York City, NY",
+        "preferences": [
+          "Pet-friendly",
+          "Cafe Inside"
+        ]
+      }
+    },
+    {
+      "tool": "store.find_nearby",
+      "args": {
+        "location": "New York City, NY",
+        "preferences": [
+          "Disabled Access",
+          "24 hours"
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

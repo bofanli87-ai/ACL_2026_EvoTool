@@ -1,0 +1,53 @@
+{
+  "id": "parallel_multiple_162",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 983,
+  "truncated": 0,
+  "seconds": 5.395101899999645,
+  "calls": [
+    {
+      "tool": "finance.calculate_future_value",
+      "args": {
+        "initial_investment": 5000,
+        "rate_of_return": 0.07,
+        "years": 10,
+        "contribution": 200
+      }
+    },
+    {
+      "tool": "create_histogram",
+      "args": {
+        "data": [
+          7,
+          8,
+          9,
+          6,
+          7,
+          8,
+          10,
+          9,
+          8,
+          7
+        ],
+        "bins": 5
+      }
+    },
+    {
+      "tool": "mix_paint_color",
+      "args": {
+        "color1": "blue",
+        "color2": "yellow",
+        "lightness": 70
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

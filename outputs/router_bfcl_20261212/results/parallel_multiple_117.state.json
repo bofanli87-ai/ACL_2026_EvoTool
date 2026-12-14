@@ -1,0 +1,309 @@
+{
+  "id": "parallel_multiple_117",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3404,
+  "truncated": 0,
+  "seconds": 13.03057650000028,
+  "calls": [
+    {
+      "tool": "concert.book_ticket",
+      "args": {
+        "artist": "Taylor Swift",
+        "location": "New York",
+        "add_ons": [
+          "VIP Seating"
+        ]
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "concert.book_ticket",
+      "args": {
+        "artist": "Ed Sheeran",
+        "location": "Los Angeles",
+        "add_ons": [
+          "Backstage Pass",
+          "Parking Pass"
+        ]
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "festival.book_ticket",
+      "args": {
+        "festival": "Coachella",
+        "location": "Indio",
+        "add_ons": [
+          "Camping Pass",
+          "Parking Pass"
+        ]
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Book a ticket for a concert of Taylor Swift in New York with a VIP Seating add-on.",
+        "tool": "concert.book_ticket",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "artist": "Taylor Swift",
+          "location": "New York",
+          "add_ons": [
+            "VIP Seating"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "artist": "Taylor Swift",
+          "location": "New York",
+          "add_ons": "VIP Seating add-on"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Book another ticket for a concert of Ed Sheeran in Los Angeles with a Backstage Pass and Parking Pass add-ons.",
+        "tool": "concert.book_ticket",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "artist": "Ed Sheeran",
+          "location": "Los Angeles",
+          "add_ons": [
+            "Backstage Pass",
+            "Parking Pass"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "artist": "Ed Sheeran",
+          "location": "Los Angeles",
+          "add_ons": "Backstage Pass and Parking Pass add-ons"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Book a ticket for the Coachella festival in Indio with a Camping Pass and Parking Pass add-ons.",
+        "tool": "festival.book_ticket",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "festival": "Coachella",
+          "location": "Indio",
+          "add_ons": [
+            "Camping Pass",
+            "Parking Pass"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "festival": "Coachella",
+          "location": "Indio",
+          "add_ons": "Camping Pass and Parking Pass add-ons"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Book a ticket for a concert of Taylor Swift in New York with a VIP Seating add-on.",
+          "tool": "concert.book_ticket",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "artist": "Taylor Swift",
+            "location": "New York",
+            "add_ons": [
+              "VIP Seating"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "artist": "Taylor Swift",
+            "location": "New York",
+            "add_ons": "VIP Seating add-on"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"artist\": \"Taylor Swift\", \"location\": \"New York\", \"add_ons\": [\"VIP Seating\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "artist": "Taylor Swift",
+          "location": "New York",
+          "add_ons": [
+            "VIP Seating"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "artist": "Taylor Swift",
+          "location": "New York",
+          "add_ons": [
+            "VIP Seating"
+          ]
+        },
+        "arguments_after_contract": {
+          "artist": "Taylor Swift",
+          "location": "New York",
+          "add_ons": [
+            "VIP Seating"
+          ]
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Book another ticket for a concert of Ed Sheeran in Los Angeles with a Backstage Pass and Parking Pass add-ons.",
+          "tool": "concert.book_ticket",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "artist": "Ed Sheeran",
+            "location": "Los Angeles",
+            "add_ons": [
+              "Backstage Pass",
+              "Parking Pass"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "artist": "Ed Sheeran",
+            "location": "Los Angeles",
+            "add_ons": "Backstage Pass and Parking Pass add-ons"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"artist\": \"Ed Sheeran\", \"location\": \"Los Angeles\", \"add_ons\": [\"Backstage Pass\", \"Parking Pass\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "artist": "Ed Sheeran",
+          "location": "Los Angeles",
+          "add_ons": [
+            "Backstage Pass",
+            "Parking Pass"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "artist": "Ed Sheeran",
+          "location": "Los Angeles",
+          "add_ons": [
+            "Backstage Pass",
+            "Parking Pass"
+          ]
+        },
+        "arguments_after_contract": {
+          "artist": "Ed Sheeran",
+          "location": "Los Angeles",
+          "add_ons": [
+            "Backstage Pass",
+            "Parking Pass"
+          ]
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Book a ticket for the Coachella festival in Indio with a Camping Pass and Parking Pass add-ons.",
+          "tool": "festival.book_ticket",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "festival": "Coachella",
+            "location": "Indio",
+            "add_ons": [
+              "Camping Pass",
+              "Parking Pass"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "festival": "Coachella",
+            "location": "Indio",
+            "add_ons": "Camping Pass and Parking Pass add-ons"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"festival\": \"Coachella\", \"location\": \"Indio\", \"add_ons\": [\"Camping Pass\", \"Parking Pass\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "festival": "Coachella",
+          "location": "Indio",
+          "add_ons": [
+            "Camping Pass",
+            "Parking Pass"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "festival": "Coachella",
+          "location": "Indio",
+          "add_ons": [
+            "Camping Pass",
+            "Parking Pass"
+          ]
+        },
+        "arguments_after_contract": {
+          "festival": "Coachella",
+          "location": "Indio",
+          "add_ons": [
+            "Camping Pass",
+            "Parking Pass"
+          ]
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you help me book a ticket for a concert of Taylor Swift in New York with a VIP Seating add-on, then book another ticket for a concert of Ed Sheeran in Los Angeles with a Backstage Pass and Parking Pass add-ons, and finally book a ticket for the Coachella festival in Indio with a Camping Pass and Parking Pass add-ons?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

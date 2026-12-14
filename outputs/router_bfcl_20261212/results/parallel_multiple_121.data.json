@@ -1,0 +1,340 @@
+{
+  "id": "parallel_multiple_121",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 5489,
+  "truncated": 0,
+  "seconds": 15.601579000000584,
+  "calls": [
+    {
+      "tool": "BoardGameGeek.recommend",
+      "args": {
+        "numPlayers": 6,
+        "category": "strategy",
+        "difficulty": "beginner"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "BoardGameGeek.recommend",
+      "args": {
+        "numPlayers": 4,
+        "category": "party",
+        "difficulty": "intermediate"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "AmazonGameStore.recommend",
+      "args": {
+        "numOfPlayers": 6,
+        "category": "strategy",
+        "priceRange": "$20-$30"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "AmazonGameStore.recommend",
+      "args": {
+        "numOfPlayers": 4,
+        "category": "party",
+        "priceRange": "$20-$30"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Recommend strategy games for 6 players from BoardGameGeek for beginners.",
+        "tool": "BoardGameGeek.recommend",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "numPlayers": 6,
+          "category": "strategy",
+          "difficulty": "beginner"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "numPlayers": "6 players in total",
+          "category": "strategy games",
+          "difficulty": "beginners"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Recommend party games for 4 players from BoardGameGeek for intermediate players.",
+        "tool": "BoardGameGeek.recommend",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "numPlayers": 4,
+          "category": "party",
+          "difficulty": "intermediate"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "numPlayers": "4 friends",
+          "category": "party games",
+          "difficulty": "something in the middle"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Recommend strategy games for 6 players from Amazon Game Store within the price range of $20-$30.",
+        "tool": "AmazonGameStore.recommend",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "numOfPlayers": 6,
+          "category": "strategy",
+          "priceRange": "$20-$30"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "numOfPlayers": "6 players",
+          "category": "strategy games",
+          "priceRange": "$20-$30"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Recommend party games for 4 players from Amazon Game Store within the price range of $20-$30.",
+        "tool": "AmazonGameStore.recommend",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "numOfPlayers": 4,
+          "category": "party",
+          "priceRange": "$20-$30"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "numOfPlayers": "4 players",
+          "category": "party games",
+          "priceRange": "$20-$30"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Recommend strategy games for 6 players from BoardGameGeek for beginners.",
+          "tool": "BoardGameGeek.recommend",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "numPlayers": 6,
+            "category": "strategy",
+            "difficulty": "beginner"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "numPlayers": "6 players in total",
+            "category": "strategy games",
+            "difficulty": "beginners"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"numPlayers\": 6, \"category\": \"strategy\", \"difficulty\": \"beginner\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "numPlayers": 6,
+          "category": "strategy",
+          "difficulty": "beginner"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "numPlayers": 6,
+          "category": "strategy",
+          "difficulty": "beginner"
+        },
+        "arguments_after_contract": {
+          "numPlayers": 6,
+          "category": "strategy",
+          "difficulty": "beginner"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Recommend party games for 4 players from BoardGameGeek for intermediate players.",
+          "tool": "BoardGameGeek.recommend",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "numPlayers": 4,
+            "category": "party",
+            "difficulty": "intermediate"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "numPlayers": "4 friends",
+            "category": "party games",
+            "difficulty": "something in the middle"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"numPlayers\": 4, \"category\": \"party\", \"difficulty\": \"intermediate\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "numPlayers": 4,
+          "category": "party",
+          "difficulty": "intermediate"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "numPlayers": 4,
+          "category": "party",
+          "difficulty": "intermediate"
+        },
+        "arguments_after_contract": {
+          "numPlayers": 4,
+          "category": "party",
+          "difficulty": "intermediate"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Recommend strategy games for 6 players from Amazon Game Store within the price range of $20-$30.",
+          "tool": "AmazonGameStore.recommend",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "numOfPlayers": 6,
+            "category": "strategy",
+            "priceRange": "$20-$30"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "numOfPlayers": "6 players",
+            "category": "strategy games",
+            "priceRange": "$20-$30"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"numOfPlayers\": 6, \"category\": \"strategy\", \"priceRange\": \"$20-$30\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "numOfPlayers": 6,
+          "category": "strategy",
+          "priceRange": "$20-$30"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "numOfPlayers": 6,
+          "category": "strategy",
+          "priceRange": "$20-$30"
+        },
+        "arguments_after_contract": {
+          "numOfPlayers": 6,
+          "category": "strategy",
+          "priceRange": "$20-$30"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Recommend party games for 4 players from Amazon Game Store within the price range of $20-$30.",
+          "tool": "AmazonGameStore.recommend",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "numOfPlayers": 4,
+            "category": "party",
+            "priceRange": "$20-$30"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "numOfPlayers": "4 players",
+            "category": "party games",
+            "priceRange": "$20-$30"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"numOfPlayers\": 4, \"category\": \"party\", \"priceRange\": \"$20-$30\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "numOfPlayers": 4,
+          "category": "party",
+          "priceRange": "$20-$30"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "numOfPlayers": 4,
+          "category": "party",
+          "priceRange": "$20-$30"
+        },
+        "arguments_after_contract": {
+          "numOfPlayers": 4,
+          "category": "party",
+          "priceRange": "$20-$30"
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"I'm planning a game night and I need some board game recommendations. I have a group of 5 friends coming over, so we'll be 6 players in total. We all enjoy strategy games but we're all beginners, so nothing too complex. Can you recommend some games from BoardGameGeek that fit this criteria? Also, I have another group of 4 friends who love party games. We're not beginners but we're not advanced players either, so something in the middle would be great. Can you recommend some games from BoardGameGeek for this group as well? Lastly, I'm also considering buying some games from Amazon Game Store. I have a budget of $20-$30. Can you recommend some strategy games for 6 players and party games for 4 players within this price range?\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

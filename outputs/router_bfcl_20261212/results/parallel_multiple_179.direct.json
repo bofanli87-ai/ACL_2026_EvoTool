@@ -1,0 +1,50 @@
+{
+  "id": "parallel_multiple_179",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1114,
+  "truncated": 0,
+  "seconds": 5.681356699999924,
+  "calls": [
+    {
+      "tool": "update_user_info",
+      "args": {
+        "user_id": 12345,
+        "update_info": {
+          "name": "John Doe",
+          "email": "johndoe@example.com"
+        },
+        "database": "CustomerInfo"
+      }
+    },
+    {
+      "tool": "soccer.get_last_match",
+      "args": {
+        "team_name": "Manchester United",
+        "include_stats": true
+      }
+    },
+    {
+      "tool": "US_president.in_year",
+      "args": {
+        "year": 1980,
+        "full_name": true
+      }
+    },
+    {
+      "tool": "find_card_in_deck",
+      "args": {
+        "rank": "Ace",
+        "suit": "Spades"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

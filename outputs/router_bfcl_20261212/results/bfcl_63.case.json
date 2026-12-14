@@ -1,0 +1,77 @@
+{
+  "id": "bfcl_63",
+  "arm": "case",
+  "split": "dev",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 906,
+  "truncated": 0,
+  "seconds": 5.551094000000035,
+  "calls": [],
+  "error": "step_2 has invalid schema bindings: [{\"field\":\"accel,eration\",\"issue\":\"unknown_contract_field\"},{\"field\":\"accel,eration\",\"issue\":\"source_without_binding\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"A car is traveling on a straight road. At the start, it has an initial speed of 5 m/s. Suddenly, the driver sees a traffic light turning red in the distance and starts to accelerate at a rate of 2 m/s^2. The driver keeps this acceleration for 10 seconds. Can you calculate the displacement of the car during this time? Also, what is the final speed of the car after this 10 seconds? Please round off your answers to 2 decimal places.\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"kinematics.calculate_final_speed\",\"description\":\"Calculate the final speed of an object that starts from an initial speed and then accelerates for a certain duration.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"initial_speed\":{\"type\":\"float\",\"description\":\"The initial speed of the moving object in m/s.\"},\"acceleration\":{\"type\":\"float\",\"description\":\"The rate of change of speed, m/s^2.\"},\"time\":{\"type\":\"float\",\"description\":\"The time interval during which the acceleration is applied, in seconds.\"},\"rounding\":{\"type\":\"integer\",\"description\":\"The number of decimals to round off the result (optional).\",\"default\":2}},\"required\":[\"initial_speed\",\"acceleration\",\"time\"]}},{\"name\":\"kinematics.calculate_displacement\",\"description\":\"Calculate displacement based on initial speed, acceleration, and time interval for a motion along a straight line.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"initial_speed\":{\"type\":\"float\",\"description\":\"The initial speed of the moving object in m/s.\"},\"acceleration\":{\"type\":\"float\",\"description\":\"The rate of change of speed, m/s^2.\"},\"time\":{\"type\":\"float\",\"description\":\"The time interval during which the acceleration is applied, in seconds.\"},\"rounding\":{\"type\":\"integer\",\"description\":\"The number of decimals to round off the result (optional).\",\"default\":2}},\"required\":[\"initial_speed\",\"acceleration\",\"time\"]}}]"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Calculate the final speed of the car after accelerating for 10 seconds.\",\"tool\":\"kinematics.calculate_final_speed\",\"locked_args\":{\"initial_speed\":5,\"acceleration\":2,\"time\":10},\"omitted_args\":[],\"source_spans\":{\"initial_speed\":\"5 m/s\",\"acceleration\":\"2 m/s^2\",\"time\":\"10 seconds\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Calculate the displacement of the car during the 10 seconds of acceleration.\",\"tool\":\"kinematics.calculate_displacement\",\"locked_args\":{\"initial_speed\":5,\"acceleration\":2,\"time\":10},\"omitted_args\":[],\"source_spans\":{\"initial_speed\":\"5 m/s\",\"accel,eration\":\"2 m/s^2\",\"time\":\"10 seconds\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Calculate the final speed of the car after accelerating for 10 seconds.",
+              "tool": "kinematics.calculate_final_speed",
+              "locked_args": {
+                "initial_speed": 5,
+                "acceleration": 2,
+                "time": 10
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "initial_speed": "5 m/s",
+                "acceleration": "2 m/s^2",
+                "time": "10 seconds"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Calculate the displacement of the car during the 10 seconds of acceleration.",
+              "tool": "kinematics.calculate_displacement",
+              "locked_args": {
+                "initial_speed": 5,
+                "acceleration": 2,
+                "time": 10
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "initial_speed": "5 m/s",
+                "accel,eration": "2 m/s^2",
+                "time": "10 seconds"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_2 has invalid schema bindings: [{\"field\":\"accel,eration\",\"issue\":\"unknown_contract_field\"},{\"field\":\"accel,eration\",\"issue\":\"source_without_binding\"}]"
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

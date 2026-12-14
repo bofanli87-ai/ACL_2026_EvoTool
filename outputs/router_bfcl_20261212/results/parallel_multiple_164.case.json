@@ -1,0 +1,254 @@
+{
+  "id": "parallel_multiple_164",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3153,
+  "truncated": 0,
+  "seconds": 11.910943099999713,
+  "calls": [
+    {
+      "tool": "get_case_info",
+      "args": {
+        "docket": "12345",
+        "court": "Supreme Court",
+        "info_type": "accused"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "calculate_triangle_area",
+      "args": {
+        "base": 10,
+        "height": 5,
+        "unit": "square meters"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_case_info",
+      "args": {
+        "docket": "67890",
+        "court": "High Court",
+        "info_type": "verdict"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Retrieve the details of the 'accused' from the case with docket number '12345' in the 'Supreme Court'.",
+        "tool": "get_case_info",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "docket": "12345",
+          "court": "Supreme Court",
+          "info_type": "accused"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "docket": "'12345'",
+          "court": "'Supreme Court'",
+          "info_type": "'accused'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the area of a triangle with a base of 10 units and a height of 5 units, with the unit of measure as 'square meters'.",
+        "tool": "calculate_triangle_area",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "base": 10,
+          "height": 5,
+          "unit": "square meters"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "base": "10 units",
+          "height": "5 units",
+          "unit": "'square meters'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Retrieve the 'verdict' details of the case with docket number '67890' in the 'High Court'.",
+        "tool": "get_case_info",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "docket": "67890",
+          "court": "High Court",
+          "info_type": "verdict"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "docket": "'67890'",
+          "court": "'High Court'",
+          "info_type": "'verdict'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Retrieve the details of the 'accused' from the case with docket number '12345' in the 'Supreme Court'.",
+          "tool": "get_case_info",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "docket": "12345",
+            "court": "Supreme Court",
+            "info_type": "accused"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "docket": "'12345'",
+            "court": "'Supreme Court'",
+            "info_type": "'accused'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"docket\": \"12345\", \"court\": \"Supreme Court\", \"info_type\": \"accused\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "docket": "12345",
+          "court": "Supreme Court",
+          "info_type": "accused"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "docket": "12345",
+          "court": "Supreme Court",
+          "info_type": "accused"
+        },
+        "arguments_after_contract": {
+          "docket": "12345",
+          "court": "Supreme Court",
+          "info_type": "accused"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the area of a triangle with a base of 10 units and a height of 5 units, with the unit of measure as 'square meters'.",
+          "tool": "calculate_triangle_area",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "base": 10,
+            "height": 5,
+            "unit": "square meters"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "base": "10 units",
+            "height": "5 units",
+            "unit": "'square meters'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"base\": 10, \"height\": 5, \"unit\": \"square meters\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "base": 10,
+          "height": 5,
+          "unit": "square meters"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "base": 10,
+          "height": 5,
+          "unit": "square meters"
+        },
+        "arguments_after_contract": {
+          "base": 10,
+          "height": 5,
+          "unit": "square meters"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Retrieve the 'verdict' details of the case with docket number '67890' in the 'High Court'.",
+          "tool": "get_case_info",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "docket": "67890",
+            "court": "High Court",
+            "info_type": "verdict"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "docket": "'67890'",
+            "court": "'High Court'",
+            "info_type": "'verdict'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"docket\": \"67890\", \"court\": \"High Court\", \"info_type\": \"verdict\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "docket": "67890",
+          "court": "High Court",
+          "info_type": "verdict"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "docket": "67890",
+          "court": "High Court",
+          "info_type": "verdict"
+        },
+        "arguments_after_contract": {
+          "docket": "67890",
+          "court": "High Court",
+          "info_type": "verdict"
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

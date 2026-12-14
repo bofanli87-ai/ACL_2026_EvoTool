@@ -1,0 +1,54 @@
+{
+  "id": "parallel_157",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 624,
+  "truncated": 0,
+  "seconds": 6.583386499999506,
+  "calls": [
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area": 1500,
+        "location": "New York"
+      }
+    },
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "area": 2000,
+        "location": "Los Angeles"
+      }
+    },
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "area": 1200,
+        "location": "Chicago"
+      }
+    },
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area": 1800,
+        "location": "Miami"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

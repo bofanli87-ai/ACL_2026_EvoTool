@@ -1,0 +1,261 @@
+{
+  "id": "parallel_multiple_132",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 4,
+  "tokens": 3434,
+  "truncated": 0,
+  "seconds": 11.13201069999991,
+  "calls": [
+    {
+      "tool": "calculus.derivative",
+      "args": {
+        "function": "3x^2 + 2x - 1",
+        "value": 2,
+        "function_variable": "x"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "calculus.derivative",
+      "args": {
+        "function": "5y^3 - 4y + 2",
+        "value": 3,
+        "function_variable": "y"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_personality_traits",
+      "args": {
+        "type": "INTJ",
+        "traits": [
+          "strengths",
+          "weaknesses"
+        ]
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the derivative of the function '3x^2 + 2x - 1' at the value of 2 where 'x' is the function variable.",
+        "tool": "calculus.derivative",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "function": "3x^2 + 2x - 1",
+          "value": 2,
+          "function_variable": "x"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "function": "'3x^2 + 2x - 1'",
+          "value": "2",
+          "function_variable": "'x'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the derivative of the function '5y^3 - 4y + 2' at the value of 3 where 'y' is the function variable.",
+        "tool": "calculus.derivative",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "function": "5y^3 - 4y + 2",
+          "value": 3,
+          "function_variable": "y"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "function": "'5y^3 - 4y + 2'",
+          "value": "3",
+          "function_variable": "'y'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Retrieve the strengths and weaknesses of the personality type 'INTJ'",
+        "tool": "get_personality_traits",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "type": "INTJ"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "type": "'INTJ'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the derivative of the function '3x^2 + 2x - 1' at the value of 2 where 'x' is the function variable.",
+          "tool": "calculus.derivative",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "function": "3x^2 + 2x - 1",
+            "value": 2,
+            "function_variable": "x"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "function": "'3x^2 + 2x - 1'",
+            "value": "2",
+            "function_variable": "'x'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"function\": \"3x^2 + 2x - 1\", \"value\": 2, \"function_variable\": \"x\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "function": "3x^2 + 2x - 1",
+          "value": 2,
+          "function_variable": "x"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "function": "3x^2 + 2x - 1",
+          "value": 2,
+          "function_variable": "x"
+        },
+        "arguments_after_contract": {
+          "function": "3x^2 + 2x - 1",
+          "value": 2,
+          "function_variable": "x"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the derivative of the function '5y^3 - 4y + 2' at the value of 3 where 'y' is the function variable.",
+          "tool": "calculus.derivative",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "function": "5y^3 - 4y + 2",
+            "value": 3,
+            "function_variable": "y"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "function": "'5y^3 - 4y + 2'",
+            "value": "3",
+            "function_variable": "'y'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"function\": \"5y^3 - 4y + 2\", \"value\": 3, \"function_variable\": \"y\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "function": "5y^3 - 4y + 2",
+          "value": 3,
+          "function_variable": "y"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "function": "5y^3 - 4y + 2",
+          "value": 3,
+          "function_variable": "y"
+        },
+        "arguments_after_contract": {
+          "function": "5y^3 - 4y + 2",
+          "value": 3,
+          "function_variable": "y"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Retrieve the strengths and weaknesses of the personality type 'INTJ'",
+          "tool": "get_personality_traits",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "type": "INTJ"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "type": "'INTJ'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"type\": \"INTJ\", \"traits\": [\"strengths\", \"weaknesses\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "type": "INTJ",
+          "traits": [
+            "strengths",
+            "weaknesses"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "type": "INTJ",
+          "traits": [
+            "strengths",
+            "weaknesses"
+          ]
+        },
+        "arguments_after_contract": {
+          "type": "INTJ",
+          "traits": [
+            "strengths",
+            "weaknesses"
+          ]
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Could you first calculate the derivative of the function '3x^2 + 2x - 1' at the value of 2 where 'x' is the function variable, then calculate the derivative of the function '5y^3 - 4y + 2' at the value of 3 where 'y' is the function variable, and finally retrieve the strengths and weaknesses of the personality type 'INTJ'?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

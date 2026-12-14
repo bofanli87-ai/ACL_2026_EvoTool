@@ -1,0 +1,44 @@
+{
+  "id": "parallel_139",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 466,
+  "truncated": 0,
+  "seconds": 3.7723826999990706,
+  "calls": [
+    {
+      "tool": "employee.fetch_data",
+      "args": {
+        "company_name": "Tech Solutions",
+        "employee_id": 12345,
+        "data_field": [
+          "Personal Info",
+          "Job History",
+          "Payroll",
+          "Attendance"
+        ]
+      }
+    },
+    {
+      "tool": "employee.fetch_data",
+      "args": {
+        "company_name": "Tech Solutions",
+        "employee_id": 67890,
+        "data_field": [
+          "Personal Info",
+          "Job History",
+          "Payroll",
+          "Attendance"
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

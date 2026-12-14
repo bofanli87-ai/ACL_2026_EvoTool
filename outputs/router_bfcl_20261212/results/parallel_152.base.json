@@ -1,0 +1,169 @@
+{
+  "id": "parallel_152",
+  "arm": "base",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 1516,
+  "truncated": 0,
+  "seconds": 4.940357900000436,
+  "calls": [
+    {
+      "tool": "math.power",
+      "args": {
+        "base": 3,
+        "exponent": 5
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "math.power",
+      "args": {
+        "base": 2,
+        "exponent": 3
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate 3 raised to the power of 5.",
+        "tool": "math.power",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "base": 3,
+          "exponent": 5
+        },
+        "omitted_args": [
+          "mod"
+        ],
+        "source_spans": {
+          "base": "3",
+          "exponent": "5"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate 2 raised to the power of 3.",
+        "tool": "math.power",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "base": 2,
+          "exponent": 3
+        },
+        "omitted_args": [
+          "mod"
+        ],
+        "source_spans": {
+          "base": "2",
+          "exponent": "3"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate 3 raised to the power of 5.",
+          "tool": "math.power",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "base": 3,
+            "exponent": 5
+          },
+          "omitted_args": [
+            "mod"
+          ],
+          "source_spans": {
+            "base": "3",
+            "exponent": "5"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"base\": 3, \"exponent\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "base": 3,
+          "exponent": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "base": 3,
+          "exponent": 5
+        },
+        "arguments_after_contract": {
+          "base": 3,
+          "exponent": 5
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate 2 raised to the power of 3.",
+          "tool": "math.power",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "base": 2,
+            "exponent": 3
+          },
+          "omitted_args": [
+            "mod"
+          ],
+          "source_spans": {
+            "base": "2",
+            "exponent": "3"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"base\": 2, \"exponent\": 3}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "base": 2,
+          "exponent": 3
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "base": 2,
+          "exponent": 3
+        },
+        "arguments_after_contract": {
+          "base": 2,
+          "exponent": 3
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,175 @@
+{
+  "id": "bfcl_145",
+  "arm": "state_case",
+  "split": "dev",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 3,
+  "tokens": 2129,
+  "truncated": 0,
+  "seconds": 6.09438519999992,
+  "calls": [
+    {
+      "tool": "math_gcd",
+      "args": {
+        "a": 36,
+        "b": 48
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "estimate_derivative",
+      "args": {
+        "function": "lambda x: x**2",
+        "x": 5
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the greatest common divisor of the numbers 36 and 48",
+        "tool": "math_gcd",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "a": 36,
+          "b": 48
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "a": "36",
+          "b": "48"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Estimate the derivative of the function f(x) = x^2 at the point x = 5",
+        "tool": "estimate_derivative",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "function": "lambda x: x**2",
+          "x": 5
+        },
+        "omitted_args": [
+          "dx",
+          "method"
+        ],
+        "source_spans": {
+          "function": "f(x) = x^2",
+          "x": "x = 5"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the greatest common divisor of the numbers 36 and 48",
+          "tool": "math_gcd",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "a": 36,
+            "b": 48
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "a": "36",
+            "b": "48"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"a\": 36, \"b\": 48}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "a": 36,
+          "b": 48
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "a": 36,
+          "b": 48
+        },
+        "arguments_after_contract": {
+          "a": 36,
+          "b": 48
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Estimate the derivative of the function f(x) = x^2 at the point x = 5",
+          "tool": "estimate_derivative",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "function": "lambda x: x**2",
+            "x": 5
+          },
+          "omitted_args": [
+            "dx",
+            "method"
+          ],
+          "source_spans": {
+            "function": "f(x) = x^2",
+            "x": "x = 5"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"function\": \"lambda x: x**2\", \"x\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "function": "lambda x: x**2",
+          "x": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "function": "lambda x: x**2",
+          "x": 5
+        },
+        "arguments_after_contract": {
+          "function": "lambda x: x**2",
+          "x": 5
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "Can you first calculate the greatest common divisor of the numbers 36 and 48",
+      "estimate the derivative of the function f(x) = x^2 at the point x = 5?"
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "parallel_multiple_197",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 782,
+  "truncated": 0,
+  "seconds": 4.527972500000033,
+  "calls": [
+    {
+      "tool": "recipe_search",
+      "args": {
+        "dietary_restriction": "Vegetarian",
+        "ingredients": [
+          "potatoes",
+          "carrots",
+          "onions"
+        ],
+        "servings": 4
+      }
+    },
+    {
+      "tool": "detailed_weather_forecast",
+      "args": {
+        "location": "New York",
+        "duration": 12,
+        "include_precipitation": true
+      }
+    },
+    {
+      "tool": "get_time_difference",
+      "args": {
+        "place1": "New York",
+        "place2": "Tokyo"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

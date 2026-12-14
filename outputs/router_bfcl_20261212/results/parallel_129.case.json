@@ -1,0 +1,416 @@
+{
+  "id": "parallel_129",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 3590,
+  "truncated": 0,
+  "seconds": 18.09467410000252,
+  "calls": [
+    {
+      "tool": "create_histogram",
+      "args": {
+        "data": [
+          12,
+          15,
+          11,
+          14,
+          18,
+          19,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "bins": 5
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "create_histogram",
+      "args": {
+        "data": [
+          32,
+          35,
+          31,
+          34,
+          38,
+          39,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "bins": 5
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Create a histogram for the first data set with 5 bins.",
+        "tool": "create_histogram",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "data": [
+            12,
+            15,
+            11,
+            14,
+            18,
+            19,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "bins": 5
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "data": "[12, 15, 11, 14, 18, 19, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]",
+          "bins": "5"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Create a histogram for the second data set with 5 bins.",
+        "tool": "create_histogram",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "data": [
+            32,
+            35,
+            31,
+            34,
+            38,
+            39,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "bins": 5
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "data": "[32, 35, 31, 34, 38, 39, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]",
+          "bins": "5"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Create a histogram for the first data set with 5 bins.",
+          "tool": "create_histogram",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "data": [
+              12,
+              15,
+              11,
+              14,
+              18,
+              19,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ],
+            "bins": 5
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "data": "[12, 15, 11, 14, 18, 19, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]",
+            "bins": "5"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"data\": [12, 15, 11, 14, 18, 19, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], \"bins\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "data": [
+            12,
+            15,
+            11,
+            14,
+            18,
+            19,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "bins": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "data": [
+            12,
+            15,
+            11,
+            14,
+            18,
+            19,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "bins": 5
+        },
+        "arguments_after_contract": {
+          "data": [
+            12,
+            15,
+            11,
+            14,
+            18,
+            19,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "bins": 5
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Create a histogram for the second data set with 5 bins.",
+          "tool": "create_histogram",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "data": [
+              32,
+              35,
+              31,
+              34,
+              38,
+              39,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ],
+            "bins": 5
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "data": "[32, 35, 31, 34, 38, 39, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]",
+            "bins": "5"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"data\": [32, 35, 31, 34, 38, 39, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46], \"bins\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "data": [
+            32,
+            35,
+            31,
+            34,
+            38,
+            39,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "bins": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "data": [
+            32,
+            35,
+            31,
+            34,
+            38,
+            39,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "bins": 5
+        },
+        "arguments_after_contract": {
+          "data": [
+            32,
+            35,
+            31,
+            34,
+            38,
+            39,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "bins": 5
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": [
+    "binding_success_01",
+    "binding_failure_02"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "parallel_multiple_148",
+  "arm": "base",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 956,
+  "truncated": 0,
+  "seconds": 9.39368690000083,
+  "calls": [],
+  "error": "step_3 has invalid schema bindings: [{\"field\":\"unit\",\"issue\":\"source_without_binding\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Can you tell me the net worth of the famous footballer Lionel Messi in Euros? After that, I would like to know the net worth of the basketball player LeBron James in British Pounds. Also, I'm curious about the Body Mass Index (BMI) of a person who weighs 85 kilograms and is 180 centimeters tall using the metric system. Lastly, could you calculate the BMI of another person who weighs 200 pounds and is 6 feet 2 inches tall using the imperial system?\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"calculate_bmi\",\"description\":\"Calculate the Body Mass Index (BMI) of a person.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"weight\":{\"type\":\"integer\",\"description\":\"Weight of the person in kilograms.\"},\"height\":{\"type\":\"integer\",\"description\":\"Height of the person in centimeters.\"},\"unit\":{\"type\":\"string\",\"description\":\"Optional parameter to choose between 'imperial' and 'metric' systems. Default is 'metric'.\"}},\"required\":[\"weight\",\"height\"]}},{\"name\":\"celebrity_net_worth.get\",\"description\":\"Get the total net worth of a sports celebrity based on most recent data.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"The full name of the sports celebrity.\"},\"currency\":{\"type\":\"string\",\"description\":\"The currency in which the net worth will be returned. Default is 'USD'.\"}},\"required\":[\"name\",\"currency\"]}}]"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Get the net worth of Lionel Messi in Euros.\",\"tool\":\"celebrity_net_worth.get\",\"locked_args\":{\"name\":\"Lionel Messi\",\"currency\":\"EUR\"},\"omitted_args\":[],\"source_spans\":{\"name\":\"Lionel Messi\",\"currency\":\"Euros\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Get the net worth of LeBron James in British Pounds.\",\"tool\":\"celebrity_net_worth.get\",\"locked_args\":{\"name\":\"LeBron James\",\"currency\":\"GBP\"},\"omitted_args\":[],\"source_spans\":{\"name\":\"LeBron James\",\"currency\":\"British Pounds\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Calculate the BMI of a person who weighs 85 kg and is 180 cm tall using the metric system.\",\"tool\":\"calculate_bmi\",\"locked_args\":{\"weight\":85,\"height\":180},\"omitted_args\":[],\"source_spans\":{\"weight\":85,\"height\":18,\"unit\":\"metric system\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_4\",\"goal\":\"Calculate the BMI of a person who weighs 200 pounds and is 6 feet 2 inches tall using the imperial system.\",\"tool\":\"calculate_bmi\",\"locked_args\":{\"weight\":200,\"height\":74},\"omitted_args\":[],\"source_spans\":{\"weight\":200,\"height\":6,\"unit\":\"imperial system\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Get the net worth of Lionel Messi in Euros.",
+              "tool": "celebrity_net_worth.get",
+              "locked_args": {
+                "name": "Lionel Messi",
+                "currency": "EUR"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "name": "Lionel Messi",
+                "currency": "Euros"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Get the net worth of LeBron James in British Pounds.",
+              "tool": "celebrity_net_worth.get",
+              "locked_args": {
+                "name": "LeBron James",
+                "currency": "GBP"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "name": "LeBron James",
+                "currency": "British Pounds"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Calculate the BMI of a person who weighs 85 kg and is 180 cm tall using the metric system.",
+              "tool": "calculate_bmi",
+              "locked_args": {
+                "weight": 85,
+                "height": 180
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "weight": 85,
+                "height": 18,
+                "unit": "metric system"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_4",
+              "goal": "Calculate the BMI of a person who weighs 200 pounds and is 6 feet 2 inches tall using the imperial system.",
+              "tool": "calculate_bmi",
+              "locked_args": {
+                "weight": 200,
+                "height": 74
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "weight": 200,
+                "height": 6,
+                "unit": "imperial system"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_3 has invalid schema bindings: [{\"field\":\"unit\",\"issue\":\"source_without_binding\"}]"
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

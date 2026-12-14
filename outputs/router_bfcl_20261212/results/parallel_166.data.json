@@ -1,0 +1,311 @@
+{
+  "id": "parallel_166",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3679,
+  "truncated": 0,
+  "seconds": 14.006541799999468,
+  "calls": [
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "area": 2500,
+        "rooms": 3,
+        "year": 2000,
+        "location": "New York"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "area": 3000,
+        "rooms": 3,
+        "year": 2005,
+        "location": "Los Angeles"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "area": 2000,
+        "rooms": 2,
+        "year": 1995,
+        "location": "Chicago"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Predict the price of a house with an area of 2500 square feet, 3 rooms, constructed in the year 2000, and located in New York.",
+        "tool": "predict_house_price",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "area": 2500,
+          "rooms": 3,
+          "year": 2000,
+          "location": "New York"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "area": "2500",
+          "rooms": "3",
+          "year": "2000",
+          "location": "New York"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Predict the price of a house with an area of 3000 square feet, constructed in the year 2005, and located in Los Angeles.",
+        "tool": "predict_house_price",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "area": 3000,
+          "year": 2005,
+          "location": "Los Angeles"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "area": "3000",
+          "year": "2005",
+          "location": "Los Angeles"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Predict the price of a house with an area of 2000 square feet, 2 rooms, constructed in the year 1995, and located in Chicago.",
+        "tool": "predict_house_price",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "area": 2000,
+          "rooms": 2,
+          "year": 1995,
+          "location": "Chicago"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "area": "2000",
+          "rooms": "2",
+          "year": "1995",
+          "location": "Chicago"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Predict the price of a house with an area of 2500 square feet, 3 rooms, constructed in the year 2000, and located in New York.",
+          "tool": "predict_house_price",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "area": 2500,
+            "rooms": 3,
+            "year": 2000,
+            "location": "New York"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "area": "2500",
+            "rooms": "3",
+            "year": "2000",
+            "location": "New York"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"area\": 2500, \"rooms\": 3, \"year\": 2000, \"location\": \"New York\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "area": 2500,
+          "rooms": 3,
+          "year": 2000,
+          "location": "New York"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "area": 2500,
+          "rooms": 3,
+          "year": 2000,
+          "location": "New York"
+        },
+        "arguments_after_contract": {
+          "area": 2500,
+          "rooms": 3,
+          "year": 2000,
+          "location": "New York"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Predict the price of a house with an area of 3000 square feet, constructed in the year 2005, and located in Los Angeles.",
+          "tool": "predict_house_price",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "area": 3000,
+            "year": 2005,
+            "location": "Los Angeles"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "area": "3000",
+            "year": "2005",
+            "location": "Los Angeles"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"area\": 3000, \"rooms\": 3, \"year\": 2005, \"location\": \"Los Angeles\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "area": 3000,
+          "rooms": 3,
+          "year": 2005,
+          "location": "Los Angeles"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "area": 3000,
+          "rooms": 3,
+          "year": 2005,
+          "location": "Los Angeles"
+        },
+        "arguments_after_contract": {
+          "area": 3000,
+          "rooms": 3,
+          "year": 2005,
+          "location": "Los Angeles"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Predict the price of a house with an area of 2000 square feet, 2 rooms, constructed in the year 1995, and located in Chicago.",
+          "tool": "predict_house_price",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "area": 2000,
+            "rooms": 2,
+            "year": 1995,
+            "location": "Chicago"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "area": "2000",
+            "rooms": "2",
+            "year": "1995",
+            "location": "Chicago"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"area\": 2000, \"rooms\": 2, \"year\": 1995, \"location\": \"Chicago\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "area": 2000,
+          "rooms": 2,
+          "year": 1995,
+          "location": "Chicago"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "area": 2000,
+          "rooms": 2,
+          "year": 1995,
+          "location": "Chicago"
+        },
+        "arguments_after_contract": {
+          "area": 2000,
+          "rooms": 2,
+          "year": 1995,
+          "location": "Chicago"
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "2500",
+        "offset": 53
+      },
+      {
+        "text": "3",
+        "offset": 71
+      },
+      {
+        "text": "2000",
+        "offset": 104
+      },
+      {
+        "text": "3000",
+        "offset": 209
+      },
+      {
+        "text": "2005",
+        "offset": 251
+      },
+      {
+        "text": "2000",
+        "offset": 345
+      },
+      {
+        "text": "2",
+        "offset": 363
+      },
+      {
+        "text": "1995",
+        "offset": 396
+      }
+    ],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

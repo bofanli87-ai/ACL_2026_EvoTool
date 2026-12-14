@@ -1,0 +1,122 @@
+{
+  "id": "parallel_multiple_112",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1280,
+  "truncated": 0,
+  "seconds": 12.960336000000098,
+  "calls": [],
+  "error": "step_2.platform source_span is not in the user query: \"'Christy'\"",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Could you please help me find the price of the artwork named 'Starry Night' by the artist 'Vincent Van Gogh' on the 'Sotheby' auction platform, and then fetch the price of another artwork called 'The Scream' by 'Edvard Munch' on the 'Christie' platform? After that, I would like to search for a book titled 'To Kill a Mockingbird' by the author 'Harper Lee' in the 'New York Public Library', and then look for another book named '1984' by 'George Orwell' in the 'British Library'.\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"library.search_book\",\"description\":\"Search for a specific book in the library.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"title\":{\"type\":\"string\",\"description\":\"The title of the book to be searched.\"},\"author\":{\"type\":\"string\",\"description\":\"The author of the book to ensure the precise book is fetched.\"},\"platform\":{\"type\":\"string\",\"description\":\"The library where the book should be fetched from.\",\"default\":\"all\"}},\"required\":[\"title\",\"author\"]}},{\"name\":\"art_auction.fetch_artwork_price\",\"description\":\"Fetch the price of a specific artwork on the auction platform.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"artwork_name\":{\"type\":\"string\",\"description\":\"The name of the artwork to be searched.\"},\"artist\":{\"type\":\"string\",\"description\":\"The artist's name to ensure the precise artwork is fetched.\"},\"platform\":{\"type\":\"string\",\"description\":\"The platform where the artwork's price should be fetched from.\",\"default\":\"all\"}},\"required\":[\"artwork_name\",\"artist\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"source_literals\":[{\"text\":\"\\\"Could you please help me find the price of the artwork named 'Starry Night' by the artist 'Vincent Van Gogh' on the 'Sotheby' auction platform, and then fetch the price of another artwork called 'The Scream' by 'Edvard Munch' on the 'Christie' platform? After that, I would like to search for a book titled 'To Kill a Mockingbird' by the author 'Harper Lee' in the 'New York Public Library', and then look for another book named '1984' by 'George Orwell' in the 'British Library'.\\\"\",\"offset\":0}],\"schema_field_candidates\":[],\"binding_instruction\":\"For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Fetch the price of the artwork 'Starry Night' by Vincent Van Gogh on Sotheby.\",\"tool\":\"art_auction.fetch_artwork_price\",\"locked_args\":{\"artwork_name\":\"Starry Night\",\"artist\":\"Vincent Van Gogh\",\"platform\":\"Sotheby\"},\"omitted_args\":[],\"source_spans\":{\"artwork_name\":\"'Starry Night'\",\"artist\":\"'Vincent Van Gogh'\",\"platform\":\"'Sotheby'\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Fetch the price of the artwork 'The Scream' by Edvard Munch on Christie.\",\"tool\":\"art_auction.fetch_artwork_price\",\"locked_args\":{\"artwork_name\":\"The Scream\",\"artist\":\"Edvard Munch\",\"platform\":\"Christie\"},\"omitted_args\":[],\"source_spans\":{\"artwork_name\":\"'The Scream'\",\"artist\":\"'Edvard Munch'\",\"platform\":\"'Christy'\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Search for the book 'To Kill a Mockingbird' by Harper Lee in the New York Public Library.\",\"tool\":\"library.search_book\",\"locked_args\":{\"title\":\"To Kill a Mockingbird\",\"author\":\"Harper Lee\",\"platform\":\"New York Public Library\"},\"omitted_args\":[],\"source_spans\":{\"title\":\"'To Kill a Mockingbird'\",\"author\":\"'Harper Lee'\",\"platform\":\"'New York Public Library'\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_4\",\"goal\":\"Search for the book '1984' by George Orwell in the British Library.\",\"tool\":\"library.search_book\",\"locked_args\":{\"title\":\"1984\",\"author\":\"George Orwell\",\"platform\":\"British Library\"},\"omitted_args\":[],\"source_spans\":{\"title\":\"'1984'\",\"author\":\"'George Orwell'\",\"platform\":\"'British Library'\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Fetch the price of the artwork 'Starry Night' by Vincent Van Gogh on Sotheby.",
+              "tool": "art_auction.fetch_artwork_price",
+              "locked_args": {
+                "artwork_name": "Starry Night",
+                "artist": "Vincent Van Gogh",
+                "platform": "Sotheby"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "artwork_name": "'Starry Night'",
+                "artist": "'Vincent Van Gogh'",
+                "platform": "'Sotheby'"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Fetch the price of the artwork 'The Scream' by Edvard Munch on Christie.",
+              "tool": "art_auction.fetch_artwork_price",
+              "locked_args": {
+                "artwork_name": "The Scream",
+                "artist": "Edvard Munch",
+                "platform": "Christie"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "artwork_name": "'The Scream'",
+                "artist": "'Edvard Munch'",
+                "platform": "'Christy'"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Search for the book 'To Kill a Mockingbird' by Harper Lee in the New York Public Library.",
+              "tool": "library.search_book",
+              "locked_args": {
+                "title": "To Kill a Mockingbird",
+                "author": "Harper Lee",
+                "platform": "New York Public Library"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "title": "'To Kill a Mockingbird'",
+                "author": "'Harper Lee'",
+                "platform": "'New York Public Library'"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_4",
+              "goal": "Search for the book '1984' by George Orwell in the British Library.",
+              "tool": "library.search_book",
+              "locked_args": {
+                "title": "1984",
+                "author": "George Orwell",
+                "platform": "British Library"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "title": "'1984'",
+                "author": "'George Orwell'",
+                "platform": "'British Library'"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_2.platform source_span is not in the user query: \"'Christy'\""
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"Could you please help me find the price of the artwork named 'Starry Night' by the artist 'Vincent Van Gogh' on the 'Sotheby' auction platform, and then fetch the price of another artwork called 'The Scream' by 'Edvard Munch' on the 'Christie' platform? After that, I would like to search for a book titled 'To Kill a Mockingbird' by the author 'Harper Lee' in the 'New York Public Library', and then look for another book named '1984' by 'George Orwell' in the 'British Library'.\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

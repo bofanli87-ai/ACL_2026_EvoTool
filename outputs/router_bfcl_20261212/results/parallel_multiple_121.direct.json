@@ -1,0 +1,50 @@
+{
+  "id": "parallel_multiple_121",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 923,
+  "truncated": 0,
+  "seconds": 5.695436500000142,
+  "calls": [
+    {
+      "tool": "BoardGameGeek.recommend",
+      "args": {
+        "numPlayers": 6,
+        "category": "strategy",
+        "difficulty": "beginner"
+      }
+    },
+    {
+      "tool": "BoardGameGeek.recommend",
+      "args": {
+        "numPlayers": 4,
+        "category": "party",
+        "difficulty": "intermediate"
+      }
+    },
+    {
+      "tool": "AmazonGameStore.recommend",
+      "args": {
+        "numOfPlayers": 6,
+        "category": "strategy",
+        "priceRange": "$20-$30"
+      }
+    },
+    {
+      "tool": "AmazonGameStore.recommend",
+      "args": {
+        "numOfPlayers": 4,
+        "category": "party",
+        "priceRange": "$20-$30"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

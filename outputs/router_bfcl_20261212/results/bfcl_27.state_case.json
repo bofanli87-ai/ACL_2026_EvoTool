@@ -1,0 +1,186 @@
+{
+  "id": "bfcl_27",
+  "arm": "state_case",
+  "split": "dev",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 2092,
+  "truncated": 0,
+  "seconds": 6.805897100000038,
+  "calls": [
+    {
+      "tool": "bank.get_transaction_history",
+      "args": {
+        "account": "00125648",
+        "days": 7
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "bank.calculate_balance",
+      "args": {
+        "account": "00125648",
+        "transactions": []
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Retrieve transaction history for account '00125648' for the past 7 days.",
+        "tool": "bank.get_transaction_history",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "account": "00125648",
+          "days": 7
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "account": "'00125648'",
+          "days": "7 days"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the total balance for account '00125648' using the retrieved transactions.",
+        "tool": "bank.calculate_balance",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "account": "00125648"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "account": "'00125648'"
+        },
+        "argument_refs": {
+          "transactions": {
+            "step_id": "step_1",
+            "path": "output.transactions"
+          }
+        },
+        "depends_on": [
+          "step_1"
+        ]
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Retrieve transaction history for account '00125648' for the past 7 days.",
+          "tool": "bank.get_transaction_history",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "account": "00125648",
+            "days": 7
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "account": "'00125648'",
+            "days": "7 days"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"account\": \"00125648\", \"days\": 7}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "account": "00125648",
+          "days": 7
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "account": "00125648",
+          "days": 7
+        },
+        "arguments_after_contract": {
+          "account": "00125648",
+          "days": 7
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the total balance for account '00125648' using the retrieved transactions.",
+          "tool": "bank.calculate_balance",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "account": "00125648"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "account": "'00125648'"
+          },
+          "argument_refs": {
+            "transactions": {
+              "step_id": "step_1",
+              "path": "output.transactions"
+            }
+          },
+          "depends_on": [
+            "step_1"
+          ]
+        },
+        "raw_output": "{\"arguments\": {\"account\": \"00125648\", \"transactions\": []}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "account": "00125648",
+          "transactions": []
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [
+          {
+            "field": "transactions",
+            "issue": "unresolved_reference",
+            "step_id": "step_1",
+            "path": "output.transactions"
+          }
+        ],
+        "contract_accepted": false,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "account": "00125648",
+          "transactions": []
+        },
+        "arguments_after_contract": {
+          "account": "00125648",
+          "transactions": []
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "Get me the transaction history for my account '00125648' for the past 7 days and",
+      "calculate the total balance."
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

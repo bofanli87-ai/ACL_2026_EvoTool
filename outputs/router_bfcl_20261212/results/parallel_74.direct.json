@@ -1,0 +1,32 @@
+{
+  "id": "parallel_74",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 291,
+  "truncated": 0,
+  "seconds": 2.3173331000016333,
+  "calls": [
+    {
+      "tool": "get_prime_factors",
+      "args": {
+        "number": 4567,
+        "formatted": true
+      }
+    },
+    {
+      "tool": "get_prime_factors",
+      "args": {
+        "number": 7890,
+        "formatted": true
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

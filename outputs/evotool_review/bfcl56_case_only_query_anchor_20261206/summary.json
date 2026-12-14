@@ -1,0 +1,12 @@
+{
+  "completed": 3,
+  "successes": 3,
+  "planner_valids": 3,
+  "contract_changed_episodes": 3,
+  "by_case": {
+    "bfcl_56": {
+      "successes": 3,
+      "attempts": 3
+    }
+  }
+}

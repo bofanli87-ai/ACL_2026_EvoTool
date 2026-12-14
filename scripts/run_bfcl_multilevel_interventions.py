@@ -8,6 +8,7 @@ are loaded only after calls are produced, for BFCL AST scoring.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import sys
@@ -23,7 +24,12 @@ from src.eval_bfcl_ast import bfcl_ast_success
 from src.env import registry
 from src.llm.client import LLMClient
 from src.policy import modules
-from src.policy.structured_contract import PlanStepContract, enforce_plan_step
+from src.policy.shared_state import SharedAgentState
+from src.policy.structured_contract import (
+    PlanStepContract,
+    enforce_plan_step,
+    validate_plan_step_schema,
+)
 from src.prompts import INITIAL_CALLER, INITIAL_PLANNER
 
 
@@ -78,10 +84,74 @@ class StructuredPlanError(ValueError):
         self.trace = trace
 
 
+def _validate_query_enum_coverage(
+    steps: list[PlanStepContract],
+    catalog: list[dict],
+    query: str,
+) -> None:
+    """Require all explicitly mentioned enum alternatives to appear in the plan."""
+    query_lower = query.lower()
+    for card in catalog:
+        properties = (card.get("parameter_schema") or {}).get("properties") or {}
+        card_steps = [step for step in steps if step.tool == card.get("name")]
+        if not card_steps:
+            continue
+        for field, field_schema in properties.items():
+            enum = field_schema.get("enum") if isinstance(field_schema, dict) else None
+            if not isinstance(enum, list):
+                continue
+            mentioned = [
+                value for value in enum
+                if isinstance(value, str) and value.lower() in query_lower
+            ]
+            if len(mentioned) < 2:
+                continue
+            planned = {step.locked_args.get(field) for step in card_steps}
+            missing = [value for value in mentioned if value not in planned]
+            if missing:
+                raise ValueError(
+                    f"query enum coverage missing for {card['name']}.{field}: {missing}"
+                )
+
+
+def _canonicalize_generated_step(raw_step: dict) -> tuple[dict, list[dict]]:
+    """Remove contradictory declarations without inventing argument values."""
+    normalized = copy.deepcopy(raw_step)
+    locked = normalized.get("locked_args") or {}
+    refs = normalized.get("argument_refs") or {}
+    omitted = list(normalized.get("omitted_args") or [])
+    source_spans = normalized.get("source_spans") or {}
+    edits = []
+
+    lock_omit = sorted(set(locked) & set(omitted))
+    if lock_omit:
+        normalized["omitted_args"] = [name for name in omitted if name not in locked]
+        edits.append({
+            "action": "prefer_locked_over_omitted",
+            "fields": lock_omit,
+        })
+
+    lock_ref = sorted(set(locked) & set(refs))
+    if lock_ref:
+        normalized["locked_args"] = {
+            name: value for name, value in locked.items() if name not in refs
+        }
+        normalized["source_spans"] = {
+            name: value for name, value in source_spans.items() if name not in refs
+        }
+        edits.append({
+            "action": "prefer_reference_over_locked",
+            "fields": lock_ref,
+        })
+    return normalized, edits
+
+
 def _generate_structured_plan(
     client,
     instance: dict,
     max_retries: int = 0,
+    max_tokens: int = 1536,
+    task_state: dict | None = None,
 ) -> tuple[list[PlanStepContract], dict]:
     catalog = [
         {
@@ -94,18 +164,22 @@ def _generate_structured_plan(
     system = INITIAL_PLANNER + """
 
 Return JSON only with this shape:
-{"plan":[{"step_id":"step_1","goal":"...","tool":"exact tool name","entity_id":"...","argument_intent":{},"locked_args":{},"omitted_args":[],"source_spans":{},"argument_refs":{},"depends_on":[]}]}
+{"plan":[{"step_id":"step_1","goal":"...","tool":"exact tool name","locked_args":{},"omitted_args":[],"source_spans":{},"argument_refs":{},"depends_on":[]}]}
 
 Each PlanStep must represent exactly one executable tool call. Use only tool names
 from AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,
 number, constraint, and normalized date from the user task into the matching
-step. Put values already determined by the task into locked_args. Put optional
-fields that must not be carried into this intent into omitted_args. source_spans
-must be exact substrings of the user task. For a downstream argument that must
+step. Put values already determined by the task into locked_args. Every optional
+field not requested for that exact step belongs in omitted_args; never copy a
+schema default unless the user requested it. source_spans values must be scalar
+exact substrings of the user task, including the raw text behind normalized
+values. For a downstream argument that must
 come from an earlier tool result, use argument_refs in the form
 {"arg":{"step_id":"step_1","path":"output.name"}}. A fallback is allowed only
-when it is an exact minimal entity from the user task. Never invent tool results,
-never include simulated_output, and never use benchmark answers or gold labels.
+when it is the exact minimal entity from the user task; never use placeholders
+such as "found_item". Keep JSON compact: omit empty optional keys, entity_id, and
+argument_intent. Never invent tool results, never include simulated_output, and
+never use benchmark answers or gold labels.
 """
     messages = [
         {"role": "system", "content": system},
@@ -115,17 +189,27 @@ never include simulated_output, and never use benchmark answers or gold labels.
             + json.dumps(catalog, ensure_ascii=False, separators=(",", ":"))
         )},
     ]
+    if task_state is not None:
+        messages[1]["content"] += (
+            "\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n"
+            + json.dumps(task_state, ensure_ascii=False, separators=(",", ":"))
+        )
+    base_messages = copy.deepcopy(messages)
     tool_names = {tool["name"] for tool in catalog}
     query_lower = instance["query"].lower()
     attempts = []
     last_error = "structured planner failed"
     for attempt in range(max_retries + 1):
-        parsed, call_trace = client.generate_json_with_trace(messages)
+        parsed, call_trace = client.generate_json_with_trace(
+            messages,
+            max_tokens=max_tokens,
+        )
         attempt_trace = {
             "attempt": attempt + 1,
             "raw_output": call_trace.get("raw_output"),
             "parse_success": call_trace.get("parse_success"),
             "parsed_output": parsed,
+            "canonicalization_edits": [],
         }
         try:
             raw_plan = parsed.get("plan") if isinstance(parsed, dict) else None
@@ -139,11 +223,25 @@ never include simulated_output, and never use benchmark answers or gold labels.
                     raise ValueError(f"plan item {index} is not an object")
                 if "simulated_output" in raw_step:
                     raise ValueError("generated plans may not provide simulated_output")
-                step = PlanStepContract.from_dict(raw_step)
+                normalized_step, normalization_edits = _canonicalize_generated_step(raw_step)
+                attempt_trace["canonicalization_edits"].extend(
+                    {"step_index": index, **edit} for edit in normalization_edits
+                )
+                step = PlanStepContract.from_dict(normalized_step)
                 if step.step_id in seen:
                     raise ValueError(f"duplicate step_id: {step.step_id}")
                 if step.tool not in tool_names:
                     raise ValueError(f"unknown tool in {step.step_id}: {step.tool}")
+                card = next(tool for tool in catalog if tool["name"] == step.tool)
+                schema_errors = validate_plan_step_schema(
+                    step,
+                    card.get("parameter_schema"),
+                )
+                if schema_errors:
+                    raise ValueError(
+                        f"{step.step_id} has invalid schema bindings: "
+                        + json.dumps(schema_errors, ensure_ascii=False, separators=(",", ":"))
+                    )
                 missing_dependencies = set(step.depends_on) - seen
                 if missing_dependencies:
                     raise ValueError(
@@ -169,6 +267,7 @@ never include simulated_output, and never use benchmark answers or gold labels.
                             )
                 seen.add(step.step_id)
                 steps.append(step)
+            _validate_query_enum_coverage(steps, catalog, instance["query"])
         except Exception as exc:
             last_error = str(exc)
             attempt_trace["validation_error"] = last_error
@@ -178,16 +277,18 @@ never include simulated_output, and never use benchmark answers or gold labels.
                     "messages": messages,
                     "attempts": attempts,
                 }) from exc
-            messages.extend([
-                {"role": "assistant", "content": call_trace.get("raw_output") or "{}"},
+            messages = base_messages + [
                 {"role": "user", "content": (
                     "The previous JSON plan was rejected by deterministic validation: "
                     + last_error
                     + "\nReturn the complete corrected JSON object only. Keep source_spans "
                       "as scalar exact substrings from USER_TASK; normalized values belong in "
-                      "locked_args, not source_spans."
+                      "locked_args, not source_spans. Each argument must have exactly one "
+                      "authoritative source: locked_args or argument_refs, never both. If the "
+                      "error reports missing enum coverage, add one executable step for every "
+                      "explicitly mentioned enum value."
                 )},
-            ])
+            ]
             continue
 
         attempts.append(attempt_trace)
@@ -208,11 +309,24 @@ def _run_contract(
     condition: str,
     client=None,
     state_mode: str = "query_anchor",
+    plan_source: str = "contract_input",
+    tool_executor=None,
+    task_state: dict | None = None,
 ) -> tuple[list[dict], list[dict], dict]:
     predicted = []
     traces = []
-    state: dict[str, dict] = {}
+    shared_state = SharedAgentState(
+        task=instance["query"],
+        constraints=([copy.deepcopy(task_state)] if task_state is not None else []),
+    )
+    for step in steps:
+        shared_state.register_plan_step(
+            step,
+            written_by="planner",
+            source=plan_source,
+        )
     accepted = True
+    predicted_before_contract = []
 
     for step in steps:
         card = registry.find_tool(instance["available_tools"], step.tool)
@@ -234,13 +348,18 @@ def _run_contract(
                 if condition == "runtime_contract_only"
                 else _structured_subgoal(step)
             )
+            if task_state is not None:
+                subgoal += (
+                    "\n\nSHARED_TASK_STATE:\n"
+                    + json.dumps(task_state, ensure_ascii=False, separators=(",", ":"))
+                )
             generated = modules.run_caller(
                 client,
                 G15_CALLER,
                 card,
                 instance["query"],
                 subgoal,
-                state,
+                shared_state.caller_view(),
                 use_schema=True,
                 trace_out=trace,
             )
@@ -252,7 +371,7 @@ def _run_contract(
             step,
             generated,
             card.get("parameter_schema"),
-            state,
+            shared_state.contract_view(),
         )
         contract_applied = condition != "structured_prompt_only"
         would_change = generated != result.arguments
@@ -270,27 +389,97 @@ def _run_contract(
         trace["arguments_after_contract"] = final_arguments
         accepted = accepted and step_accepted
 
+        predicted_before_contract.append({
+            "tool": step.tool,
+            "args": generated,
+            "status": "no_execution",
+        })
         predicted.append({"tool": step.tool, "args": final_arguments, "status": "no_execution"})
         output = None
         status = "no_execution"
-        if state_mode == "simulated" and step.has_simulated_output:
+        execution_error = None
+        if tool_executor is not None:
+            try:
+                output = tool_executor(step.tool, final_arguments)
+                status = "success"
+            except Exception as exc:  # noqa: BLE001 - preserve runtime error in state
+                status = "error"
+                execution_error = str(exc)
+        elif state_mode == "simulated" and step.has_simulated_output:
             output = step.simulated_output
             status = "simulated_success"
-        state[step.step_id] = {
-            "subgoal": step.goal,
-            "tool": step.tool,
-            "arguments": final_arguments,
-            "status": status,
-            "output": output,
-        }
+        predicted[-1]["status"] = status
+        shared_state.record_tool_call(
+            step.step_id,
+            tool=step.tool,
+            arguments=final_arguments,
+            source=("contract_enforced" if contract_applied else "model_output"),
+        )
+        shared_state.record_tool_result(
+            step.step_id,
+            status=status,
+            output=output,
+            source=(
+                "runtime"
+                if status in {"success", "error"}
+                else "simulated_fixture"
+                if status == "simulated_success"
+                else "no_execution"
+            ),
+        )
+        if result.errors:
+            shared_state.record_error(
+                step.step_id,
+                stage="contract_validation",
+                details=result.errors,
+                written_by="contract_runtime",
+            )
+        if execution_error is not None:
+            shared_state.record_error(
+                step.step_id,
+                stage="tool_execution",
+                details={"message": execution_error},
+                written_by="tool_runtime",
+            )
         traces.append(trace)
 
-    return predicted, traces, {"contract_accepted": accepted, "state": state}
+    return predicted, traces, {
+        "contract_accepted": accepted,
+        "state": shared_state.snapshot(),
+        "predicted_before_contract": predicted_before_contract,
+        "caller_generated": condition != "contract_deterministic",
+    }
 def _baseline_record(row: dict) -> tuple[list[dict], list[dict], dict]:
     return row["predicted_calls"], row.get("caller_traces") or [], {
         "contract_accepted": None,
         "state": None,
+        "predicted_before_contract": row["predicted_calls"],
+        "caller_generated": True,
     }
+
+
+def _planner_failure_kind(error: str | None, trace: dict | None) -> str | None:
+    if not error:
+        return None
+    attempts = (trace or {}).get("attempts") or []
+    if attempts and not any(item.get("parse_success") for item in attempts):
+        return "serialization"
+    lowered = error.lower()
+    if "source_span" in lowered or "fallback is not in" in lowered:
+        return "grounding"
+    if "schema bindings" in lowered:
+        return "schema_binding"
+    if "enum coverage" in lowered:
+        return "query_coverage"
+    if "overlap" in lowered:
+        return "binding_conflict"
+    if "unknown tool" in lowered:
+        return "tool_selection"
+    if "depends on" in lowered or "references unavailable" in lowered:
+        return "dependency"
+    if "no non-empty plan" in lowered:
+        return "empty_plan"
+    return "other_validation"
 
 
 def main() -> None:
@@ -320,12 +509,18 @@ def main() -> None:
         ],
     )
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--planner-max-tokens", type=int, default=1536)
+    parser.add_argument("--planner-max-retries", type=int, default=3)
     parser.add_argument("--state-mode", choices=["query_anchor", "simulated"], default="query_anchor")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
     if args.repeats < 1:
         raise SystemExit("--repeats must be positive")
+    if args.planner_max_tokens < 1:
+        raise SystemExit("--planner-max-tokens must be positive")
+    if args.planner_max_retries < 0:
+        raise SystemExit("--planner-max-retries must be non-negative")
     unknown = set(args.cases) - set(CASE_IDS)
     if unknown:
         raise SystemExit(f"unsupported cases: {sorted(unknown)}")
@@ -368,6 +563,7 @@ def main() -> None:
         client = LLMClient(cfg.llm)
 
     records = []
+    generated_plan_cache = {}
     for repeat in range(1, args.repeats + 1):
         for case_id in args.cases:
             instance = instances[case_id]
@@ -388,14 +584,36 @@ def main() -> None:
                         "generated_plan_retry_contract",
                     }:
                         plan_source = "generated_contract"
-                        try:
-                            executed_steps, planner_trace = _generate_structured_plan(
-                                client,
-                                instance,
-                                max_retries=(1 if condition == "generated_plan_retry_contract" else 0),
-                            )
-                        except Exception as exc:
-                            planner_trace = getattr(exc, "trace", planner_trace)
+                        retry_count = (
+                            args.planner_max_retries
+                            if condition == "generated_plan_retry_contract"
+                            else 0
+                        )
+                        cache_key = (repeat, case_id, retry_count)
+                        if cache_key not in generated_plan_cache:
+                            try:
+                                cached_steps, cached_trace = _generate_structured_plan(
+                                    client,
+                                    instance,
+                                    max_retries=retry_count,
+                                    max_tokens=args.planner_max_tokens,
+                                )
+                                generated_plan_cache[cache_key] = {
+                                    "steps": cached_steps,
+                                    "trace": cached_trace,
+                                    "error": None,
+                                }
+                            except Exception as exc:
+                                generated_plan_cache[cache_key] = {
+                                    "steps": None,
+                                    "trace": getattr(exc, "trace", None),
+                                    "error": str(exc),
+                                }
+                        cached_plan = generated_plan_cache[cache_key]
+                        executed_steps = cached_plan["steps"]
+                        planner_trace = cached_plan["trace"]
+                        if cached_plan["error"]:
+                            planner_error = cached_plan["error"]
                             records.append({
                                 "sample_id": case_id,
                                 "repeat": repeat,
@@ -410,9 +628,19 @@ def main() -> None:
                                 "runtime_state": None,
                                 "caller_traces": [],
                                 "planner_trace": planner_trace,
-                                "planner_error": str(exc),
+                                "planner_valid": False,
+                                "planner_error": planner_error,
+                                "planner_error_type": _planner_failure_kind(
+                                    planner_error,
+                                    planner_trace,
+                                ),
+                                "planner_attempt_count": len(
+                                    (planner_trace or {}).get("attempts") or []
+                                ),
+                                "caller_success_before_contract": None,
+                                "contract_changed_episode": False,
                             })
-                            print(f"  planner_error={exc}", flush=True)
+                            print(f"  planner_error={planner_error}", flush=True)
                             continue
                         run_condition = (
                             "structured_prompt_only"
@@ -425,8 +653,18 @@ def main() -> None:
                         run_condition,
                         client=client,
                         state_mode=args.state_mode,
+                        plan_source=plan_source,
                     )
                 success = bfcl_ast_success(instance, predicted)
+                caller_success_before_contract = (
+                    bfcl_ast_success(instance, runtime["predicted_before_contract"])
+                    if runtime["caller_generated"]
+                    else None
+                )
+                contract_changed_episode = any(
+                    trace.get("contract_applied") and trace.get("contract_would_change")
+                    for trace in traces
+                )
                 records.append({
                     "sample_id": case_id,
                     "repeat": repeat,
@@ -441,10 +679,20 @@ def main() -> None:
                     ),
                     "predicted_calls": predicted,
                     "success": success,
+                    "caller_success_before_contract": caller_success_before_contract,
+                    "contract_changed_episode": contract_changed_episode,
                     "contract_accepted": runtime["contract_accepted"],
                     "runtime_state": runtime["state"],
                     "caller_traces": traces,
                     "planner_trace": planner_trace,
+                    "planner_valid": (
+                        True if plan_source == "generated_contract" else None
+                    ),
+                    "planner_error": None,
+                    "planner_error_type": None,
+                    "planner_attempt_count": len(
+                        (planner_trace or {}).get("attempts") or []
+                    ),
                 })
                 print(f"  success={success} accepted={runtime['contract_accepted']}", flush=True)
 
@@ -471,6 +719,39 @@ def main() -> None:
                         item["contract_accepted"] is True
                         for item in grouped[(case_id, condition)]
                     ),
+                    "planner_valids": sum(
+                        item.get("planner_valid") is True
+                        for item in grouped[(case_id, condition)]
+                    ),
+                    "caller_successes_before_contract": sum(
+                        item.get("caller_success_before_contract") is True
+                        for item in grouped[(case_id, condition)]
+                    ),
+                    "contract_changed_episodes": sum(
+                        item.get("contract_changed_episode") is True
+                        for item in grouped[(case_id, condition)]
+                    ),
+                    "contract_rescues": sum(
+                        item.get("caller_success_before_contract") is False
+                        and item.get("success") is True
+                        for item in grouped[(case_id, condition)]
+                    ),
+                    "contract_regressions": sum(
+                        item.get("caller_success_before_contract") is True
+                        and item.get("success") is False
+                        for item in grouped[(case_id, condition)]
+                    ),
+                    "planner_error_types": dict(sorted({
+                        error_type: sum(
+                            item.get("planner_error_type") == error_type
+                            for item in grouped[(case_id, condition)]
+                        )
+                        for error_type in {
+                            item.get("planner_error_type")
+                            for item in grouped[(case_id, condition)]
+                            if item.get("planner_error_type")
+                        }
+                    }.items())),
                 }
                 for condition in args.conditions
             }
@@ -486,6 +767,9 @@ def main() -> None:
         "conditions": args.conditions,
         "cases": args.cases,
         "state_mode": args.state_mode,
+        "planner_max_tokens": args.planner_max_tokens,
+        "planner_max_retries": args.planner_max_retries,
+        "shared_state_schema": "shared-agent-state-v1",
         "repeats": args.repeats,
         "inputs": {
             str(config_path.relative_to(ROOT)): _sha256(config_path),

@@ -1,0 +1,45 @@
+{
+  "version": "case-content-ablation-v2",
+  "conditions": [
+    "A_no_case",
+    "B_cases_both",
+    "C_plus_schema",
+    "D_plus_guidance"
+  ],
+  "cases": [
+    "bfcl_55",
+    "bfcl_109",
+    "bfcl_149",
+    "bfcl_29",
+    "bfcl_56"
+  ],
+  "repeats": 1,
+  "repeat_start": 1,
+  "model": "evotool-qwen3:8b",
+  "temperature": 0.0,
+  "max_tokens_all_modules": 512,
+  "manual_oracle_routing": true,
+  "held_out_claim": false,
+  "both_modules_receive_same_case_ids": true,
+  "base_policy": "initial planner/selector/synthesizer + g15 caller",
+  "caller_schema": true,
+  "caller_repair": false,
+  "planner_tool_context": true,
+  "structured_history": true,
+  "state_mode": "no_execution",
+  "case_selection": "two failure corrections and boundary when available; reject concrete-output examples for BOTH modules; max 3",
+  "order": "deterministically shuffled within each case/repeat, seed 20261205",
+  "context_overflow": "infrastructure error; no silent truncation",
+  "source_sha256": {
+    "outputs\\case_library_v2\\run_experiment.py": "400827acdbc2f44264ab968550379988e3774c4d7e569ce7e8a3f3123e05746b",
+    "outputs\\case_library_v2\\case_library_enriched.jsonl": "e7a9b06d15627fcbde5e72d324f69c3031905def0c0f96dd79b2fdb8314cf585",
+    "outputs\\case_library_v2\\build_library.py": "da9efe27800dfc1b972a0021619a20120ef6837c89ce485e2d3050550005e273",
+    "tmp\\evotool_latest_audit\\scripts\\run_bfcl_case_injection.py": "a5b1f7365c928a44fded81c4cdc433505747cd59118aec47c759fe67dfd29f8c",
+    "tmp\\evotool_latest_audit\\src\\policy\\agent.py": "5023b801e8fbb6982bc869758b7bdfc0ede6c373cabc464eefe4093ed2f0babe",
+    "tmp\\evotool_latest_audit\\src\\policy\\modules.py": "fd59c9a5e22079506afebeb05c168e072b946a5360829c2c1923ad997cbab6f7",
+    "tmp\\evotool_latest_audit\\src\\prompts.py": "fbd43cd1f6bf111ed03f6d08af5a59918c49d7ae277ac041191448092cc8447b",
+    "tmp\\evotool_latest_audit\\configs\\base.yaml": "b8bdc86818ff5f54ea6fe97648648ed83180677f89a1da5d277c319fe660cd7c",
+    "tmp\\evotool_latest_audit\\configs\\bfcl_aligned_evolution.yaml": "5d1035e148d9c13aadc2dba0ad3922d9b34f17c272e5fc6a46e73ba0413ae207",
+    "tmp\\evotool_latest_audit\\data_schema\\bfcl\\samples.json": "420de7de354868067b77cee605507fa424232b4f612eb5e5d5a8698df5f86d1d"
+  }
+}

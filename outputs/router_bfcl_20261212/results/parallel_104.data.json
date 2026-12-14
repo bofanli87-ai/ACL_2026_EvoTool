@@ -1,0 +1,117 @@
+{
+  "id": "parallel_104",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 2,
+  "tokens": 1529,
+  "truncated": 0,
+  "seconds": 4.608039400000052,
+  "calls": [
+    {
+      "tool": "calculate_entropy_change",
+      "args": {
+        "initial_temp": 300,
+        "final_temp": 350,
+        "heat_capacity": 4.18,
+        "isothermal": true
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the entropy change for an isothermal process.",
+        "tool": "calculate_entropy_change",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "initial_temp": 300,
+          "final_temp": 350,
+          "heat_capacity": 4.18,
+          "isothermal": true
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "initial_temp": "300 Kelvin",
+          "final_temp": "350 Kelvin",
+          "heat_capacity": "4.18 J/K",
+          "isothermal": "isothermal"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the entropy change for an isothermal process.",
+          "tool": "calculate_entropy_change",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "initial_temp": 300,
+            "final_temp": 350,
+            "heat_capacity": 4.18,
+            "isothermal": true
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "initial_temp": "300 Kelvin",
+            "final_temp": "350 Kelvin",
+            "heat_capacity": "4.18 J/K",
+            "isothermal": "isothermal"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"initial_temp\": 300, \"final_temp\": 350, \"heat_capacity\": 4.18, \"isothermal\": true}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "initial_temp": 300,
+          "final_temp": 350,
+          "heat_capacity": 4.18,
+          "isothermal": true
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "initial_temp": 300,
+          "final_temp": 350,
+          "heat_capacity": 4.18,
+          "isothermal": true
+        },
+        "arguments_after_contract": {
+          "initial_temp": 300,
+          "final_temp": 350,
+          "heat_capacity": 4.18,
+          "isothermal": true
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"In a thermodynamics experiment, you are tasked with calculating the entropy change for a process. The process starts at an initial temperature of 300 Kelvin and ends at a final temperature of 350 Kelvin. The heat capacity of the system is 4.18 J/K. The process is isothermal. Can you calculate the entropy change for this process? What if the process is not isothermal, how does the entropy change?\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

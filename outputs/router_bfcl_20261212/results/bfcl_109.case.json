@@ -1,0 +1,257 @@
+{
+  "id": "bfcl_109",
+  "arm": "case",
+  "split": "dev",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3313,
+  "truncated": 0,
+  "seconds": 12.902256199999783,
+  "calls": [
+    {
+      "tool": "financials.calculate_future_value",
+      "args": {
+        "present_value": 1000,
+        "annual_interest_rate": 0.05,
+        "number_of_years": 1
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "financials.calculate_future_value",
+      "args": {
+        "present_value": 1000,
+        "annual_interest_rate": 0.05,
+        "number_of_years": 5
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "financials.calculate_future_value",
+      "args": {
+        "present_value": 1000,
+        "annual_interest_rate": 0.05,
+        "number_of_years": 10
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the Future Value for 1 year",
+        "tool": "financials.calculate_future_value",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 1
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "present_value": "$1000",
+          "annual_interest_rate": "5%",
+          "number_of_years": "1,5 and 10 years."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the Future Value for 5 years",
+        "tool": "financials.calculate_future_value",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 5
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "present_value": "$1000",
+          "annual_interest_rate": "5%",
+          "number_of_years": "1,5 and 10 years."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Calculate the Future Value for 10 years",
+        "tool": "financials.calculate_future_value",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 10
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "present_value": "$1000",
+          "annual_interest_rate": "5%",
+          "number_of_years": "1,5 and 10 years."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the Future Value for 1 year",
+          "tool": "financials.calculate_future_value",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "present_value": 1000,
+            "annual_interest_rate": 0.05,
+            "number_of_years": 1
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "present_value": "$1000",
+            "annual_interest_rate": "5%",
+            "number_of_years": "1,5 and 10 years."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"present_value\": 1000, \"annual_interest_rate\": 0.05, \"number_of_years\": 1}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 1
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 1
+        },
+        "arguments_after_contract": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 1
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the Future Value for 5 years",
+          "tool": "financials.calculate_future_value",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "present_value": 1000,
+            "annual_interest_rate": 0.05,
+            "number_of_years": 5
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "present_value": "$1000",
+            "annual_interest_rate": "5%",
+            "number_of_years": "1,5 and 10 years."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"present_value\": 1000, \"annual_interest_rate\": 0.05, \"number_of_years\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 5
+        },
+        "arguments_after_contract": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 5
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Calculate the Future Value for 10 years",
+          "tool": "financials.calculate_future_value",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "present_value": 1000,
+            "annual_interest_rate": 0.05,
+            "number_of_years": 10
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "present_value": "$1000",
+            "annual_interest_rate": "5%",
+            "number_of_years": "1,5 and 10 years."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"present_value\": 1000, \"annual_interest_rate\": 0.05, \"number_of_years\": 10}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 10
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 10
+        },
+        "arguments_after_contract": {
+          "present_value": 1000,
+          "annual_interest_rate": 0.05,
+          "number_of_years": 10
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": [
+    "numeric_success_01",
+    "numeric_failure_01"
+  ]
+}

@@ -1,0 +1,1442 @@
+[
+  {
+    "episode_key": "bfcl_55:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_55:A_no_case:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:A_no_case:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_109:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_109:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_149:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_149:A_no_case:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_149:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_149:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_149:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_29:A_no_case:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_56:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_56:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_56:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_56:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_56:A_no_case:r1",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_55:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_55:A_no_case:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_109:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:A_no_case:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_109:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_149:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_149:A_no_case:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_149:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_149:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_149:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_29:A_no_case:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_29:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_56:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_56:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_56:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_56:A_no_case:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_56:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_55:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_55:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_55:A_no_case:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_109:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_109:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:A_no_case:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_109:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_109:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_149:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_149:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_149:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_149:A_no_case:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_149:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_149:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_29:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_29:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_29:A_no_case:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_56:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_56:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_56:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_56:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 3
+  },
+  {
+    "episode_key": "bfcl_56:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_56:A_no_case:r3",
+    "stage": "caller",
+    "calls": 3,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_44:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_44:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_44:A_no_case:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_44:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_44:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_63:A_no_case:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_58:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_58:A_no_case:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_145:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_145:A_no_case:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_145:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:D_plus_guidance:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:D_plus_guidance:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:C_plus_schema:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:C_plus_schema:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:A_no_case:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_27:A_no_case:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_27:B_cases_both:r1",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:B_cases_both:r1",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_44:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_44:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_44:A_no_case:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_44:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_44:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_63:A_no_case:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_63:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_58:A_no_case:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_58:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_145:A_no_case:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_27:C_plus_schema:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:C_plus_schema:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:D_plus_guidance:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:D_plus_guidance:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:B_cases_both:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:B_cases_both:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:A_no_case:r2",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_27:A_no_case:r2",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_44:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_44:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_44:A_no_case:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_44:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_44:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_44:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_63:A_no_case:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_63:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_63:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_63:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_58:A_no_case:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_58:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_58:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_58:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_145:A_no_case:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_145:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_145:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_145:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:B_cases_both:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:B_cases_both:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:C_plus_schema:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:C_plus_schema:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  },
+  {
+    "episode_key": "bfcl_27:A_no_case:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_27:A_no_case:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 0
+  },
+  {
+    "episode_key": "bfcl_27:D_plus_guidance:r3",
+    "stage": "planner",
+    "calls": 1,
+    "case_context_present": 1
+  },
+  {
+    "episode_key": "bfcl_27:D_plus_guidance:r3",
+    "stage": "caller",
+    "calls": 2,
+    "case_context_present": 2
+  }
+]

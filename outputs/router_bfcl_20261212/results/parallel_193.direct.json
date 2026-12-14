@@ -1,0 +1,38 @@
+{
+  "id": "parallel_193",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 618,
+  "truncated": 0,
+  "seconds": 5.3357732000004034,
+  "calls": [
+    {
+      "tool": "send_email",
+      "args": {
+        "to": "john.doe@example.com",
+        "subject": "Project Update",
+        "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex",
+        "cc": "manager@example.com",
+        "bcc": "hr@example.com"
+      }
+    },
+    {
+      "tool": "send_email",
+      "args": {
+        "to": "jane.doe@example.com",
+        "subject": "Meeting Reminder",
+        "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex",
+        "cc": "assistant@example.com",
+        "bcc": "hr@example.com"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

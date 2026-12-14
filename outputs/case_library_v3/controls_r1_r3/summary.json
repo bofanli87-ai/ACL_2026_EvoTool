@@ -1,0 +1,132 @@
+{
+  "bfcl_44": {
+    "A_no_case": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 5934,
+      "seconds": 15.800411600000189
+    },
+    "C_failure_only": {
+      "successes": 0,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 19350,
+      "seconds": 22.957321999999976
+    },
+    "B_success_only": {
+      "successes": 0,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 25281,
+      "seconds": 39.89564210000003
+    }
+  },
+  "bfcl_63": {
+    "B_success_only": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 21919,
+      "seconds": 24.920013299999937
+    },
+    "C_failure_only": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 23170,
+      "seconds": 22.50826230000007
+    },
+    "A_no_case": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 7950,
+      "seconds": 16.08913080000002
+    }
+  },
+  "bfcl_58": {
+    "B_success_only": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 21129,
+      "seconds": 30.086114400000042
+    },
+    "C_failure_only": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 19182,
+      "seconds": 19.118563499999937
+    },
+    "A_no_case": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 6327,
+      "seconds": 14.279937100000097
+    }
+  },
+  "bfcl_145": {
+    "A_no_case": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 6123,
+      "seconds": 13.618124500000022
+    },
+    "C_failure_only": {
+      "successes": 0,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 20547,
+      "seconds": 21.767057499999964
+    },
+    "B_success_only": {
+      "successes": 0,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 17391,
+      "seconds": 19.585241600000018
+    }
+  },
+  "bfcl_27": {
+    "B_success_only": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 23766,
+      "seconds": 30.70514849999995
+    },
+    "C_failure_only": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 18936,
+      "seconds": 24.448422100000016
+    },
+    "A_no_case": {
+      "successes": 3,
+      "attempts": 3,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 5847,
+      "seconds": 14.808871799999679
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "post_hoc_case_specific_pilot": true,
+  "automatic_generalization_claim": false,
+  "model": null,
+  "state_mode": "query_anchor",
+  "repeats": 1,
+  "results": {
+    "bfcl_55": {
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 1,
+        "contract_rescues": 1,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      }
+    },
+    "bfcl_109": {
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 1,
+        "contract_rescues": 1,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      }
+    },
+    "bfcl_149": {
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 1,
+        "contract_rescues": 1,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      }
+    },
+    "bfcl_29": {
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 1,
+        "contract_rescues": 1,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      }
+    },
+    "bfcl_56": {
+      "contract_deterministic": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 1,
+        "contract_rescues": 1,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      }
+    }
+  }
+}

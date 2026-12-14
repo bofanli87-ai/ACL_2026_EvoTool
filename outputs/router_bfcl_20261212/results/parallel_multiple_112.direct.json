@@ -1,0 +1,50 @@
+{
+  "id": "parallel_multiple_112",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 753,
+  "truncated": 0,
+  "seconds": 6.689523400000326,
+  "calls": [
+    {
+      "tool": "art_auction.fetch_artwork_price",
+      "args": {
+        "artwork_name": "Starry Night",
+        "artist": "Vincent Van Gogh",
+        "platform": "Sotheby"
+      }
+    },
+    {
+      "tool": "art_auction.fetch_artwork_price",
+      "args": {
+        "artwork_name": "The Scream",
+        "artist": "Edvard Munch",
+        "platform": "Christie"
+      }
+    },
+    {
+      "tool": "library.search_book",
+      "args": {
+        "title": "To Kill a Mockingbird",
+        "author": "Harper Lee",
+        "platform": "New York Public Library"
+      }
+    },
+    {
+      "tool": "library.search_book",
+      "args": {
+        "title": "1984",
+        "author": "George Orwell",
+        "platform": "British Library"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

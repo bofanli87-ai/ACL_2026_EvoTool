@@ -1,0 +1,97 @@
+{
+  "id": "parallel_193",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1191,
+  "truncated": 0,
+  "seconds": 10.641126100000292,
+  "calls": [],
+  "error": "step_1 has invalid schema bindings: [{\"field\":\"bcc\",\"issue\":\"source_without_binding\"},{\"field\":\"cc\",\"issue\":\"source_without_binding\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\nCan you send an email to my colleague at john.doe@example.com with the subject \"Project Update\" and the body content \"Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex\", then carbon copy the email to my manager at manager@example.com and blind carbon copy it to the HR at hr@example.com? After that, can you send another email to my other colleague at jane.doe@example.com with the subject \"Meeting Reminder\" and the body content \"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex\", and carbon copy it to my assistant at assistant@example.com and blind carbon copy it to the HR at hr@example.com?\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"send_email\",\"description\":\"Send an email to the specified email address.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"to\":{\"type\":\"string\",\"description\":\"The email address to send to.\"},\"subject\":{\"type\":\"string\",\"description\":\"The subject of the email.\"},\"body\":{\"type\":\"string\",\"description\":\"The body content of the email.\"},\"cc\":{\"type\":\"string\",\"description\":\"The email address to carbon copy. default is ''.\"},\"bcc\":{\"type\":\"string\",\"description\":\"The email address to blind carbon copy. the value is set to '' for default.\"}},\"required\":[\"to\",\"subject\",\"body\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"Can you send an email to my colleague at john.doe@example.com with the subject \\\"Project Update\\\" and the body content \\\"Dear John, The project is progressing as planned and we are on track to meet our deadlines.\",\"Best, Alex\\\", then carbon copy the email to my manager at manager@example.com and blind carbon copy it to the HR at hr@example.com?\",\"After that, can you send another email to my other colleague at jane.doe@example.com with the subject \\\"Meeting Reminder\\\" and the body content \\\"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM.\",\"Best, Alex\\\", and carbon copy it to my assistant at assistant@example.com and blind carbon copy it to the HR at hr@example.com?\"],\"result_dependency_cue\":false,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Send an email to john.doe@example.com with the subject 'Project Update' and the body content 'Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex', carbon copy to manager@example.com, and blind carbon copy to hr@example.com.\",\"tool\":\"send_email\",\"locked_args\":{\"to\":\"john.doe@example.com\",\"subject\":\"Project Update\",\"body\":\"Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex\"},\"omitted_args\":[\"cc\",\"bcc\"],\"source_spans\":{\"to\":\"john.doe@example.com\",\"subject\":\"Project Update\",\"body\":\"Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex\",\"cc\":\"manager@example.com\",\"bcc\":\"hr@example.com\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Send an email to jane.doe@example.com with the subject 'Meeting Reminder' and the body content 'Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex', carbon copy to assistant@example.com, and blind carbon copy to hr@example.com.\",\"tool\":\"send_email\",\"locked_args\":{\"to\":\"jane.doe@example.com\",\"subject\":\"Meeting Reminder\",\"body\":\"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex\"},\"omitted_args\":[\"cc\",\"bcc\"],\"source_spans\":{\"to\":\"jane.doe@example.com\",\"subject\":\"Meeting Reminder\",\"body\":\"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex\",\"cc\":\"assistant@example.com\",\"bcc\":\"hr@example.com\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Send an email to john.doe@example.com with the subject 'Project Update' and the body content 'Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex', carbon copy to manager@example.com, and blind carbon copy to hr@example.com.",
+              "tool": "send_email",
+              "locked_args": {
+                "to": "john.doe@example.com",
+                "subject": "Project Update",
+                "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex"
+              },
+              "omitted_args": [
+                "cc",
+                "bcc"
+              ],
+              "source_spans": {
+                "to": "john.doe@example.com",
+                "subject": "Project Update",
+                "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex",
+                "cc": "manager@example.com",
+                "bcc": "hr@example.com"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Send an email to jane.doe@example.com with the subject 'Meeting Reminder' and the body content 'Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex', carbon copy to assistant@example.com, and blind carbon copy to hr@example.com.",
+              "tool": "send_email",
+              "locked_args": {
+                "to": "jane.doe@example.com",
+                "subject": "Meeting Reminder",
+                "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex"
+              },
+              "omitted_args": [
+                "cc",
+                "bcc"
+              ],
+              "source_spans": {
+                "to": "jane.doe@example.com",
+                "subject": "Meeting Reminder",
+                "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex",
+                "cc": "assistant@example.com",
+                "bcc": "hr@example.com"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_1 has invalid schema bindings: [{\"field\":\"bcc\",\"issue\":\"source_without_binding\"},{\"field\":\"cc\",\"issue\":\"source_without_binding\"}]"
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "Can you send an email to my colleague at john.doe@example.com with the subject \"Project Update\" and the body content \"Dear John, The project is progressing as planned and we are on track to meet our deadlines.",
+      "Best, Alex\", then carbon copy the email to my manager at manager@example.com and blind carbon copy it to the HR at hr@example.com?",
+      "After that, can you send another email to my other colleague at jane.doe@example.com with the subject \"Meeting Reminder\" and the body content \"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM.",
+      "Best, Alex\", and carbon copy it to my assistant at assistant@example.com and blind carbon copy it to the HR at hr@example.com?"
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

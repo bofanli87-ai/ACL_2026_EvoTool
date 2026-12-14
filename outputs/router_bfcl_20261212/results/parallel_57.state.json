@@ -1,0 +1,97 @@
+{
+  "id": "parallel_57",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1087,
+  "truncated": 0,
+  "seconds": 10.336187499999141,
+  "calls": [],
+  "error": "step_2 has invalid schema bindings: [{\"field\":\"check-out\",\"issue\":\"unknown_contract_field\"},{\"field\":\"check-out\",\"issue\":\"source_without_binding\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\nBook a room for 2 adults and a child at the Sheraton Hotel in New York with check-in on May 1, 2022 and check-out on May 5, 2022. Also, Book a room for 1 adult and 2 children at the Marriott in Los Angeles with check-in on June 1, 2022 and check-out on June 10, 2022.\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"hotel_booking.book\",\"description\":\"Book a hotel room at the specified location for the specified number of adults and children.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"hotel_name\":{\"type\":\"string\",\"description\":\"The name of the hotel.\"},\"location\":{\"type\":\"string\",\"description\":\"The city where the hotel is located.\"},\"check_in\":{\"type\":\"string\",\"description\":\"The check-in date in the format yyyy-mm-dd.\"},\"check_out\":{\"type\":\"string\",\"description\":\"The check-out date in the format yyyy-mm-dd.\"},\"adults\":{\"type\":\"integer\",\"description\":\"The number of adults for the booking.\"},\"children\":{\"type\":\"integer\",\"description\":\"The number of children for the booking.\"}},\"required\":[\"hotel_name\",\"location\",\"check_in\",\"check_out\",\"adults\",\"children\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"Book a room for 2 adults and a child at the Sheraton Hotel in New York with check-in on May 1, 2022 and check-out on May 5, 2022.\",\"Also, Book a room for 1 adult and 2 children at the Marriott in Los Angeles with check-in on June 1, 2022 and check-out on June 10, 2022.\"],\"result_dependency_cue\":false,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Book a room for 2 adults and a child at the Sheraton Hotel in New York with check-in on May 1, 2022 and check-out on May 5, 2022.\",\"tool\":\"hotel_booking.book\",\"locked_args\":{\"hotel_name\":\"Sheraton Hotel\",\"location\":\"New York\",\"check_in\":\"2022-05-01\",\"check_out\":\"2022-05-05\",\"adults\":2,\"children\":1},\"omitted_args\":[],\"source_spans\":{\"hotel_name\":\"Sheraton Hotel\",\"location\":\"New York\",\"check_in\":\"May 1, 2022\",\"check_out\":\"May 5, 2022\",\"adults\":2,\"children\":1},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Book a room for 1 adult and 2 children at the Marriott in Los Angeles with check-in on June 1, 2022 and check-out on June 10, 2022.\",\"tool\":\"hotel_booking.book\",\"locked_args\":{\"hotel_name\":\"Marriott\",\"location\":\"Los Angeles\",\"check_in\":\"2022-06-01\",\"check_out\":\"2022-06-10\",\"adults\":1,\"children\":2},\"omitted_args\":[],\"source_spans\":{\"hotel_name\":\"Marriott\",\"location\":\"Los Angeles\",\"check_in\":\"June 1, 2022\",\"check-out\":\"June 10, 2022\",\"adults\":1,\"children\":2},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Book a room for 2 adults and a child at the Sheraton Hotel in New York with check-in on May 1, 2022 and check-out on May 5, 2022.",
+              "tool": "hotel_booking.book",
+              "locked_args": {
+                "hotel_name": "Sheraton Hotel",
+                "location": "New York",
+                "check_in": "2022-05-01",
+                "check_out": "2022-05-05",
+                "adults": 2,
+                "children": 1
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "hotel_name": "Sheraton Hotel",
+                "location": "New York",
+                "check_in": "May 1, 2022",
+                "check_out": "May 5, 2022",
+                "adults": 2,
+                "children": 1
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Book a room for 1 adult and 2 children at the Marriott in Los Angeles with check-in on June 1, 2022 and check-out on June 10, 2022.",
+              "tool": "hotel_booking.book",
+              "locked_args": {
+                "hotel_name": "Marriott",
+                "location": "Los Angeles",
+                "check_in": "2022-06-01",
+                "check_out": "2022-06-10",
+                "adults": 1,
+                "children": 2
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "hotel_name": "Marriott",
+                "location": "Los Angeles",
+                "check_in": "June 1, 2022",
+                "check-out": "June 10, 2022",
+                "adults": 1,
+                "children": 2
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_2 has invalid schema bindings: [{\"field\":\"check-out\",\"issue\":\"unknown_contract_field\"},{\"field\":\"check-out\",\"issue\":\"source_without_binding\"}]"
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "Book a room for 2 adults and a child at the Sheraton Hotel in New York with check-in on May 1, 2022 and check-out on May 5, 2022.",
+      "Also, Book a room for 1 adult and 2 children at the Marriott in Los Angeles with check-in on June 1, 2022 and check-out on June 10, 2022."
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

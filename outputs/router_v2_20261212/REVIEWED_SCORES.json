@@ -1,0 +1,3000 @@
+{
+  "protocol_sha256": "127d82c60869ff4da67a697c8af833e9560430b1c795ade17bca0bdc21b9c690",
+  "date": "2026-12-13",
+  "columns": [
+    "original_ast",
+    "manual_review"
+  ],
+  "decisions": {
+    "parallel_multiple_97": {
+      "reason": "前两个工具按百分数传入 4 和 3.5，第三个工具按小数传入 0.05。接受按各自参数说明填写的结果。",
+      "accepted_calls": [
+        {
+          "args": {
+            "annual_rate": 4,
+            "duration": 5,
+            "principle_amount": 5000
+          },
+          "tool": "calc_Simple_Interest"
+        },
+        {
+          "args": {
+            "annual_rate": 3.5,
+            "compound_freq": 1,
+            "duration": 5,
+            "principle_amount": 5000
+          },
+          "tool": "calc_Compound_Interest"
+        },
+        {
+          "args": {
+            "initial_investment": 3000,
+            "interest_rate": 0.05,
+            "num_compoundings": 2,
+            "time": 6
+          },
+          "tool": "future_value"
+        }
+      ],
+      "arms": [
+        "direct",
+        "schema",
+        "coverage",
+        "data",
+        "format",
+        "constraint",
+        "state",
+        "review",
+        "router"
+      ]
+    },
+    "parallel_100": {
+      "reason": "题干使用 respectively，接受水对应 0 米、铁对应 1000 米的一一配对解释。",
+      "accepted_calls": [
+        {
+          "args": {
+            "sea_level": 0,
+            "substance": "water"
+          },
+          "tool": "get_boiling_melting_points"
+        },
+        {
+          "args": {
+            "sea_level": 1000,
+            "substance": "iron"
+          },
+          "tool": "get_boiling_melting_points"
+        }
+      ],
+      "arms": [
+        "direct",
+        "schema",
+        "coverage",
+        "data",
+        "format",
+        "constraint",
+        "state",
+        "review",
+        "router"
+      ]
+    },
+    "parallel_142": {
+      "reason": "两位用户的姓名、邮箱和数据库均符合原文。接受嵌套对象中的标量值，参考答案内层以列表表示候选值。",
+      "accepted_calls": [
+        {
+          "args": {
+            "database": "CustomerInfo",
+            "update_info": {
+              "email": "example@.com",
+              "name": "John"
+            },
+            "user_id": 12345
+          },
+          "tool": "update_user_info"
+        },
+        {
+          "args": {
+            "database": "CustomerInfo",
+            "update_info": {
+              "email": "example@.com",
+              "name": "John"
+            },
+            "user_id": 67890
+          },
+          "tool": "update_user_info"
+        }
+      ],
+      "arms": [
+        "direct",
+        "schema",
+        "coverage",
+        "data",
+        "format",
+        "constraint",
+        "state",
+        "review",
+        "router"
+      ]
+    }
+  },
+  "scores": {
+    "bfcl": {
+      "direct": [
+        86,
+        89
+      ],
+      "schema": [
+        86,
+        89
+      ],
+      "coverage": [
+        84,
+        87
+      ],
+      "data": [
+        84,
+        87
+      ],
+      "format": [
+        87,
+        90
+      ],
+      "constraint": [
+        88,
+        91
+      ],
+      "state": [
+        87,
+        90
+      ],
+      "review": [
+        87,
+        90
+      ],
+      "router": [
+        82,
+        85
+      ],
+      "oracle": [
+        88,
+        91
+      ]
+    },
+    "synthetic": {
+      "direct": [
+        128,
+        128
+      ],
+      "schema": [
+        128,
+        128
+      ],
+      "coverage": [
+        121,
+        121
+      ],
+      "data": [
+        127,
+        127
+      ],
+      "format": [
+        122,
+        122
+      ],
+      "constraint": [
+        128,
+        128
+      ],
+      "state": [
+        121,
+        121
+      ],
+      "review": [
+        125,
+        125
+      ],
+      "router": [
+        128,
+        128
+      ],
+      "oracle": [
+        135,
+        135
+      ]
+    },
+    "combined": {
+      "direct": [
+        214,
+        217
+      ],
+      "schema": [
+        214,
+        217
+      ],
+      "coverage": [
+        205,
+        208
+      ],
+      "data": [
+        211,
+        214
+      ],
+      "format": [
+        209,
+        212
+      ],
+      "constraint": [
+        216,
+        219
+      ],
+      "state": [
+        208,
+        211
+      ],
+      "review": [
+        212,
+        215
+      ],
+      "router": [
+        210,
+        213
+      ],
+      "oracle": [
+        223,
+        226
+      ]
+    }
+  },
+  "reviewed": {
+    "parallel_112": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_142": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_41": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_141": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_191": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_64": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_52": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_111": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": false
+    },
+    "parallel_148": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_132": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_85": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_143": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_170": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_120": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_95": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_102": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_97": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_135": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_144": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_151": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_140": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_174": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_108": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_196": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_140": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_58": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_182": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_84": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_141": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_117": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_66": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_82": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_91": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_126": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_134": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_128": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_109": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_153": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_42": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_72": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_165": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_110": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_177": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_187": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_131": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_159": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_169": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_145": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_172": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_105": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_109": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_90": {
+      "direct": false,
+      "schema": false,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": false
+    },
+    "parallel_multiple_195": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_103": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": false,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": false
+    },
+    "parallel_127": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_97": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_95": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": false,
+      "router": false
+    },
+    "parallel_multiple_166": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_49": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_181": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_multiple_104": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_89": {
+      "direct": false,
+      "schema": false,
+      "coverage": true,
+      "data": false,
+      "format": false,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": false
+    },
+    "parallel_77": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_100": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_161": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_46": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_194": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_61": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_134": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_178": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_147": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_102": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_107": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_163": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_118": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_79": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_197": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_116": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_136": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_127": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_124": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_54": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_146": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_158": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_165": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_195": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_67": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_133": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": false,
+      "format": true,
+      "constraint": true,
+      "state": false,
+      "review": true,
+      "router": false
+    },
+    "parallel_196": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_71": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_94": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_70": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_198": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_164": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_93": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_111": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_162": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": false,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_multiple_94": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "parallel_173": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "parallel_98": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_000": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_001": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_002": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_003": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_004": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_005": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_006": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_007": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_008": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_009": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_010": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_011": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_012": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_013": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_014": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_015": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_016": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_017": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_018": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": false,
+      "format": false,
+      "constraint": true,
+      "state": false,
+      "review": false,
+      "router": true
+    },
+    "challenge_019": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_020": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_021": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_022": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_023": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_024": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_025": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_026": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_027": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_028": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_029": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_030": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_031": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_032": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_033": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_034": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": true,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": true
+    },
+    "challenge_035": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_036": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_037": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_038": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": true,
+      "format": false,
+      "constraint": true,
+      "state": false,
+      "review": false,
+      "router": true
+    },
+    "challenge_039": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_040": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_041": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": true,
+      "format": false,
+      "constraint": true,
+      "state": false,
+      "review": false,
+      "router": true
+    },
+    "challenge_042": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_043": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_044": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": true,
+      "format": false,
+      "constraint": true,
+      "state": false,
+      "review": false,
+      "router": true
+    },
+    "challenge_045": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_046": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_047": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": true,
+      "format": false,
+      "constraint": true,
+      "state": false,
+      "review": false,
+      "router": true
+    },
+    "challenge_048": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_049": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_050": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": true,
+      "format": false,
+      "constraint": true,
+      "state": false,
+      "review": true,
+      "router": true
+    },
+    "challenge_051": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_052": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_053": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_054": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_055": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_056": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_057": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_058": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_059": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_060": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_061": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_062": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_063": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_064": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_065": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_066": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_067": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_068": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_069": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_070": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_071": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_072": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_073": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_074": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_075": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_076": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_077": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_078": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_079": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_080": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_081": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_082": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_083": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_084": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_085": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_086": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_087": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_088": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_089": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_090": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_091": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_092": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_093": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_094": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_095": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_096": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_097": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_098": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_099": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_100": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_101": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_102": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": false,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_103": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_104": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_105": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_106": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_107": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_108": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_109": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_110": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_111": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_112": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_113": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_114": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_115": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_116": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_117": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_118": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_119": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_120": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_121": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_122": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_123": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_124": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_125": {
+      "direct": false,
+      "schema": false,
+      "coverage": true,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_126": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_127": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_128": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_129": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": false,
+      "review": true,
+      "router": false
+    },
+    "challenge_130": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_131": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_132": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": true,
+      "router": false
+    },
+    "challenge_133": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_134": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_135": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_136": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": true,
+      "router": false
+    },
+    "challenge_137": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_138": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_139": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_140": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_141": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_142": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_143": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_144": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_145": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_146": {
+      "direct": true,
+      "schema": true,
+      "coverage": true,
+      "data": true,
+      "format": true,
+      "constraint": true,
+      "state": true,
+      "review": true,
+      "router": true
+    },
+    "challenge_147": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_148": {
+      "direct": true,
+      "schema": true,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    },
+    "challenge_149": {
+      "direct": false,
+      "schema": false,
+      "coverage": false,
+      "data": false,
+      "format": false,
+      "constraint": false,
+      "state": false,
+      "review": false,
+      "router": false
+    }
+  }
+}

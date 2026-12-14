@@ -1,0 +1,359 @@
+{
+  "id": "parallel_multiple_139",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 6285,
+  "truncated": 0,
+  "seconds": 16.694598999999926,
+  "calls": [
+    {
+      "tool": "group_dynamics.pattern",
+      "args": {
+        "total": 30,
+        "extroverts": 15,
+        "introverts": 15
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "mix_paint_color",
+      "args": {
+        "color1": "blue",
+        "color2": "yellow",
+        "lightness": 70
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "cooking_conversion.convert",
+      "args": {
+        "quantity": 2,
+        "from_unit": "cups",
+        "to_unit": "milliliters",
+        "item": "flour"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "calculate_electric_field_strength",
+      "args": {
+        "charge": 1e-06,
+        "distance": 0.02,
+        "medium": "vacuum"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Analyze the social dynamics and interactions within groups based on personality traits and group size.",
+        "tool": "group_dynamics.pattern",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "total": 30,
+          "extroverts": 15,
+          "introverts": 15
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "total": "30 students",
+          "extroverts": "15 of your students are extroverts",
+          "introverts": "15 are introverts"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Predict the resulting color when mixing blue and yellow paint with a lightness level of 70%.",
+        "tool": "mix_paint_color",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "color1": "blue",
+          "color2": "yellow",
+          "lightness": 70
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "color1": "blue",
+          "color2": "yellow",
+          "lightness": "adjusted to 70%"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Convert 2 cups of flour to milliliters.",
+        "tool": "cooking_conversion.convert",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "quantity": 2,
+          "from_unit": "cups",
+          "to_unit": "milliliters",
+          "item": "flour"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "quantity": "2 cups",
+          "from_unit": "cups",
+          "to_unit": "milliliters",
+          "item": "flour"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Calculate the electric field strength at a distance of 0.02 meters from a charge of 0.000001 Coulombs in a vacuum.",
+        "tool": "calculate_electric_field_strength",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "charge": 1e-06,
+          "distance": 0.02,
+          "medium": "vacuum"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "charge": "0.000001 Coulombs",
+          "distance": "0.02 meters away",
+          "medium": "in a vacuum"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Analyze the social dynamics and interactions within groups based on personality traits and group size.",
+          "tool": "group_dynamics.pattern",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "total": 30,
+            "extroverts": 15,
+            "introverts": 15
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "total": "30 students",
+            "extroverts": "15 of your students are extroverts",
+            "introverts": "15 are introverts"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"total\": 30, \"extroverts\": 15, \"introverts\": 15}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "total": 30,
+          "extroverts": 15,
+          "introverts": 15
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "total": 30,
+          "extroverts": 15,
+          "introverts": 15
+        },
+        "arguments_after_contract": {
+          "total": 30,
+          "extroverts": 15,
+          "introverts": 15
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Predict the resulting color when mixing blue and yellow paint with a lightness level of 70%.",
+          "tool": "mix_paint_color",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "color1": "blue",
+            "color2": "yellow",
+            "lightness": 70
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "color1": "blue",
+            "color2": "yellow",
+            "lightness": "adjusted to 70%"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"color1\": \"blue\", \"color2\": \"yellow\", \"lightness\": 70}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "color1": "blue",
+          "color2": "yellow",
+          "lightness": 70
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "color1": "blue",
+          "color2": "yellow",
+          "lightness": 70
+        },
+        "arguments_after_contract": {
+          "color1": "blue",
+          "color2": "yellow",
+          "lightness": 70
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Convert 2 cups of flour to milliliters.",
+          "tool": "cooking_conversion.convert",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "quantity": 2,
+            "from_unit": "cups",
+            "to_unit": "milliliters",
+            "item": "flour"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "quantity": "2 cups",
+            "from_unit": "cups",
+            "to_unit": "milliliters",
+            "item": "flour"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"quantity\": 2, \"from_unit\": \"cups\", \"to_unit\": \"milliliters\", \"item\": \"flour\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "quantity": 2,
+          "from_unit": "cups",
+          "to_unit": "milliliters",
+          "item": "flour"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "quantity": 2,
+          "from_unit": "cups",
+          "to_unit": "milliliters",
+          "item": "flour"
+        },
+        "arguments_after_contract": {
+          "quantity": 2,
+          "from_unit": "cups",
+          "to_unit": "milliliters",
+          "item": "flour"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Calculate the electric field strength at a distance of 0.02 meters from a charge of 0.000001 Coulombs in a vacuum.",
+          "tool": "calculate_electric_field_strength",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "charge": 1e-06,
+            "distance": 0.02,
+            "medium": "vacuum"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "charge": "0.000001 Coulombs",
+            "distance": "0.02 meters away",
+            "medium": "in a vacuum"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"charge\": 1e-06, \"distance\": 0.02, \"medium\": \"vacuum\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "charge": 1e-06,
+          "distance": 0.02,
+          "medium": "vacuum"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "charge": 1e-06,
+          "distance": 0.02,
+          "medium": "vacuum"
+        },
+        "arguments_after_contract": {
+          "charge": 1e-06,
+          "distance": 0.02,
+          "medium": "vacuum"
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Imagine you are a teacher preparing for a science and art themed day at school.",
+      "You have planned a series of activities for your students.",
+      "First, you want to divide your class of 30 students into smaller groups for a group dynamics activity.",
+      "You know that 15 of your students are extroverts and 15 are introverts.",
+      "Can you analyze the social dynamics and interactions within these groups based on these personality traits and group size?",
+      "Next, you plan an art activity where students will mix two primary paint colors.",
+      "You have chosen blue and yellow for this activity.",
+      "Can you predict the resulting color if the lightness level is adjusted to 70%?",
+      "Then, you plan a cooking activity where students will convert cooking measurements.",
+      "You have a recipe that calls for 2 cups of flour, but your measuring cup is in milliliters.",
+      "Can you convert this measurement from cups to milliliters for flour?",
+      "Finally, you plan a physics experiment where students will calculate the electric field strength at a certain distance from a point charge.",
+      "You have a charge of 0.000001 Coulombs and want to calculate the electric field strength 0.02 meters away from the charge in a vacuum.",
+      "Can you calculate this for me?\""
+    ],
+    "result_dependency_cue": true,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,124 @@
+{
+  "id": "parallel_multiple_162",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1700,
+  "truncated": 0,
+  "seconds": 10.80921859999944,
+  "calls": [],
+  "error": "step_1 has invalid schema bindings: [{\"field\":\"contribution\",\"issue\":\"source_without_binding\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Imagine you are planning your finances and you want to calculate the future value of your investments. You have an initial investment of $5000, an annual rate of return of 7%, and you plan to invest for 10 years. Additionally, you will be making regular contributions of $200. After calculating the future value, you want to visualize your annual returns over the past 10 years. The returns are as follows: [7, 8, 9, 6, 7, 8, 10, 9, 8, 7] and you want to create a histogram with 5 bins to better understand the distribution of returns. Later, you decide to take a break and engage in some art. You want to mix two primary paint colors, blue and yellow, and adjust the resulting color's lightness level to 70%. Can you calculate the future value of your investment, create the histogram, and mix the paint colors accordingly?\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"create_histogram\",\"description\":\"Create a histogram based on provided data.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"data\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"},\"description\":\"The data for which histogram needs to be plotted.\"},\"bins\":{\"type\":\"integer\",\"description\":\"The number of equal-width bins in the range. Default is 10.\"}},\"required\":[\"data\",\"bins\"]}},{\"name\":\"mix_paint_color\",\"description\":\"Combine two primary paint colors and adjust the resulting color's lightness level.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"color1\":{\"type\":\"string\",\"description\":\"The first primary color to be mixed.\"},\"color2\":{\"type\":\"string\",\"description\":\"The second primary color to be mixed.\"},\"lightness\":{\"type\":\"integer\",\"description\":\"The desired lightness level of the resulting color in percentage. The default level is set to 50.\"}},\"required\":[\"color1\",\"color2\"]}},{\"name\":\"finance.calculate_future_value\",\"description\":\"Calculate the future value of an investment given an initial investment, annual rate of return, and a time frame.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"initial_investment\":{\"type\":\"integer\",\"description\":\"The initial investment amount.\"},\"rate_of_return\":{\"type\":\"float\",\"description\":\"The annual rate of return.\"},\"years\":{\"type\":\"integer\",\"description\":\"The time frame of the investment in years.\"},\"contribution\":{\"type\":\"integer\",\"description\":\"Optional: Additional regular contributions. Default is 0.\"}},\"required\":[\"initial_investment\",\"rate_of_return\",\"years\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"\\\"Imagine you are planning your finances and you want to calculate the future value of your investments.\",\"You have an initial investment of $5000, an annual rate of return of 7%, and you plan to invest for 10 years.\",\"Additionally, you will be making regular contributions of $200.\",\"After calculating the future value, you want to visualize your annual returns over the past 10 years.\",\"The returns are as follows: [7, 8, 9, 6, 7, 8, 10, 9, 8, 7] and you want to create a histogram with 5 bins to better understand the distribution of returns.\",\"Later, you decide to take a break and engage in some art.\",\"You want to mix two primary paint colors, blue and yellow, and adjust the resulting color's lightness level to 70%.\",\"Can you calculate the future value of your investment, create the histogram, and mix the paint colors accordingly?\\\"\"],\"result_dependency_cue\":true,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Calculate the future value of the investment.\",\"tool\":\"finance.calculate_future_value\",\"locked_args\":{\"initial_investment\":5000,\"rate_of_return\":0.07,\"years\":10},\"omitted_args\":[\"contribution\"],\"source_spans\":{\"initial_investment\":\"You have an initial investment of $5000\",\"rate_of_return\":\"an annual rate of return of 7%\",\"years\":\"you plan to invest for 10 years\",\"contribution\":\"Additionally, you will be making regular contributions of $200\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Create a histogram for the annual returns.\",\"tool\":\"create_histogram\",\"locked_args\":{\"data\":[7,8,9,6,7,8,10,9,8,7],\"bins\":5},\"omitted_args\":[],\"source_spans\":{\"data\":\"The returns are as follows: [7, 8, 9, 6, 7, 8, 10, 9, 8, 7]\",\"bins\":\"create a histogram with 5 bins\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Mix the paint colors blue and yellow with a lightness level of 70%.\",\"tool\":\"mix_paint_color\",\"locked_args\":{\"color1\":\"blue\",\"color2\":\"yellow\",\"lightness\":70},\"omitted_args\":[],\"source_spans\":{\"color1\":\"mix two primary paint colors, blue and yellow\",\"color2\":\"mix two primary paint colors, blue and yellow\",\"lightness\":\"adjust the resulting color's lightness level to 70%\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Calculate the future value of the investment.",
+              "tool": "finance.calculate_future_value",
+              "locked_args": {
+                "initial_investment": 5000,
+                "rate_of_return": 0.07,
+                "years": 10
+              },
+              "omitted_args": [
+                "contribution"
+              ],
+              "source_spans": {
+                "initial_investment": "You have an initial investment of $5000",
+                "rate_of_return": "an annual rate of return of 7%",
+                "years": "you plan to invest for 10 years",
+                "contribution": "Additionally, you will be making regular contributions of $200"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Create a histogram for the annual returns.",
+              "tool": "create_histogram",
+              "locked_args": {
+                "data": [
+                  7,
+                  8,
+                  9,
+                  6,
+                  7,
+                  8,
+                  10,
+                  9,
+                  8,
+                  7
+                ],
+                "bins": 5
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "data": "The returns are as follows: [7, 8, 9, 6, 7, 8, 10, 9, 8, 7]",
+                "bins": "create a histogram with 5 bins"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Mix the paint colors blue and yellow with a lightness level of 70%.",
+              "tool": "mix_paint_color",
+              "locked_args": {
+                "color1": "blue",
+                "color2": "yellow",
+                "lightness": 70
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "color1": "mix two primary paint colors, blue and yellow",
+                "color2": "mix two primary paint colors, blue and yellow",
+                "lightness": "adjust the resulting color's lightness level to 70%"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_1 has invalid schema bindings: [{\"field\":\"contribution\",\"issue\":\"source_without_binding\"}]"
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Imagine you are planning your finances and you want to calculate the future value of your investments.",
+      "You have an initial investment of $5000, an annual rate of return of 7%, and you plan to invest for 10 years.",
+      "Additionally, you will be making regular contributions of $200.",
+      "After calculating the future value, you want to visualize your annual returns over the past 10 years.",
+      "The returns are as follows: [7, 8, 9, 6, 7, 8, 10, 9, 8, 7] and you want to create a histogram with 5 bins to better understand the distribution of returns.",
+      "Later, you decide to take a break and engage in some art.",
+      "You want to mix two primary paint colors, blue and yellow, and adjust the resulting color's lightness level to 70%.",
+      "Can you calculate the future value of your investment, create the histogram, and mix the paint colors accordingly?\""
+    ],
+    "result_dependency_cue": true,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": [
+    "state_success_direct_name_01",
+    "state_failure_02"
+  ]
+}

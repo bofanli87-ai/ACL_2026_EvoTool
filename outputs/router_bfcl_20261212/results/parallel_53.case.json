@@ -1,0 +1,161 @@
+{
+  "id": "parallel_53",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 1622,
+  "truncated": 0,
+  "seconds": 7.178895900000498,
+  "calls": [
+    {
+      "tool": "get_cooking_recipe",
+      "args": {
+        "dish_name": "Lasagne Bolognese",
+        "serving_size": 4
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_cooking_recipe",
+      "args": {
+        "dish_name": "Caesar Salad",
+        "serving_size": 2
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Retrieve the cooking recipe for 'Lasagne Bolognese' for serving 4 people.",
+        "tool": "get_cooking_recipe",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "dish_name": "Lasagne Bolognese",
+          "serving_size": 4
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "dish_name": "'Lasagne Bolognese'",
+          "serving_size": "serving 4 people"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Retrieve the cooking recipe for 'Caesar Salad' for serving 2 people.",
+        "tool": "get_cooking_recipe",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "dish_name": "Caesar Salad",
+          "serving_size": 2
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "dish_name": "'Caesar Salad'",
+          "serving_size": "serving 2 people"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Retrieve the cooking recipe for 'Lasagne Bolognese' for serving 4 people.",
+          "tool": "get_cooking_recipe",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "dish_name": "Lasagne Bolognese",
+            "serving_size": 4
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "dish_name": "'Lasagne Bolognese'",
+            "serving_size": "serving 4 people"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"dish_name\": \"Lasagne Bolognese\", \"serving_size\": 4}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "dish_name": "Lasagne Bolognese",
+          "serving_size": 4
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "dish_name": "Lasagne Bolognese",
+          "serving_size": 4
+        },
+        "arguments_after_contract": {
+          "dish_name": "Lasagne Bolognese",
+          "serving_size": 4
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Retrieve the cooking recipe for 'Caesar Salad' for serving 2 people.",
+          "tool": "get_cooking_recipe",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "dish_name": "Caesar Salad",
+            "serving_size": 2
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "dish_name": "'Caesar Salad'",
+            "serving_size": "serving 2 people"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"dish_name\": \"Caesar Salad\", \"serving_size\": 2}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "dish_name": "Caesar Salad",
+          "serving_size": 2
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "dish_name": "Caesar Salad",
+          "serving_size": 2
+        },
+        "arguments_after_contract": {
+          "dish_name": "Caesar Salad",
+          "serving_size": 2
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

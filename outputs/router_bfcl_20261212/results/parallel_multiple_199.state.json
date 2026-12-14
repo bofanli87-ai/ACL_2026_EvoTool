@@ -1,0 +1,108 @@
+{
+  "id": "parallel_multiple_199",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1065,
+  "truncated": 0,
+  "seconds": 7.307293400000162,
+  "calls": [],
+  "error": "step_1 has invalid schema bindings: [{\"field\":\"to_timezone\",\"issue\":\"required_field_omitted\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Can you help me with two things? First, I am currently in New York and it's 2pm here. I have a meeting scheduled with a client in London and another one in Tokyo. I need to know what time it will be in both these cities when it's 2pm in New York. Second, I am considering switching to solar energy for my home in California and I want to understand the potential greenhouse gas emissions I could save. I plan to use it for 12 months. Can you calculate the emission savings for me?\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"timezone.convert\",\"description\":\"Convert time from one time zone to another.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"time\":{\"type\":\"string\",\"description\":\"The local time you want to convert, e.g. 3pm\"},\"from_timezone\":{\"type\":\"string\",\"description\":\"The time zone you want to convert from.\"},\"to_timezone\":{\"type\":\"string\",\"description\":\"The time zone you want to convert to.\"}},\"required\":[\"time\",\"from_timezone\",\"to_timezone\"]}},{\"name\":\"calculate_emission_savings\",\"description\":\"Calculate potential greenhouse gas emissions saved by switching to renewable energy sources.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"energy_type\":{\"type\":\"string\",\"description\":\"Type of the renewable energy source.\"},\"usage_duration\":{\"type\":\"integer\",\"description\":\"Usage duration in months.\"},\"region\":{\"type\":\"string\",\"description\":\"The region where you use energy. Default is 'global'.\"}},\"required\":[\"energy_type\",\"usage_duration\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"\\\"Can you help me with two things?\",\"First, I am currently in New York and it's 2pm here.\",\"I have a meeting scheduled with a client in London and another one in Tokyo.\",\"I need to know what time it will be in both these cities when it's 2pm in New York.\",\"Second, I am considering switching to solar energy for my home in California and I want to understand the potential greenhouse gas emissions I could save.\",\"I plan to use it for 12 months.\",\"Can you calculate the emission savings for me?\\\"\"],\"result_dependency_cue\":false,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Convert 2pm New York time to London time.\",\"tool\":\"timezone.convert\",\"locked_args\":{\"time\":\"2pm\",\"from_timezone\":\"New York\"},\"omitted_args\":[\"to_timezone\"],\"source_spans\":{\"time\":\"it's 2pm here\",\"from_timezone\":\"I am currently in New York\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Convert 2pm New York time to Tokyo time.\",\"tool\":\"timezone.convert\",\"locked_args\":{\"time\":\"2pm\",\"from_timezone\":\"New York\"},\"omitted_args\":[\"to_timezone\"],\"source_spans\":{\"time\":\"it's 2pm here\",\"from_timezone\":\"I am currently in New York\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Calculate greenhouse gas emissions saved by switching to solar energy in California for 12 months.\",\"tool\":\"calculate_emission_savings\",\"locked_args\":{\"energy_type\":\"solar\",\"usage_duration\":12,\"region\":\"California\"},\"omitted_args\":[],\"source_spans\":{\"energy_type\":\"switching to solar energy\",\"usage_duration\":\"I plan to use it for 12 months.\",\"region\":\"my home in California\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Convert 2pm New York time to London time.",
+              "tool": "timezone.convert",
+              "locked_args": {
+                "time": "2pm",
+                "from_timezone": "New York"
+              },
+              "omitted_args": [
+                "to_timezone"
+              ],
+              "source_spans": {
+                "time": "it's 2pm here",
+                "from_timezone": "I am currently in New York"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Convert 2pm New York time to Tokyo time.",
+              "tool": "timezone.convert",
+              "locked_args": {
+                "time": "2pm",
+                "from_timezone": "New York"
+              },
+              "omitted_args": [
+                "to_timezone"
+              ],
+              "source_spans": {
+                "time": "it's 2pm here",
+                "from_timezone": "I am currently in New York"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Calculate greenhouse gas emissions saved by switching to solar energy in California for 12 months.",
+              "tool": "calculate_emission_savings",
+              "locked_args": {
+                "energy_type": "solar",
+                "usage_duration": 12,
+                "region": "California"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "energy_type": "switching to solar energy",
+                "usage_duration": "I plan to use it for 12 months.",
+                "region": "my home in California"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_1 has invalid schema bindings: [{\"field\":\"to_timezone\",\"issue\":\"required_field_omitted\"}]"
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you help me with two things?",
+      "First, I am currently in New York and it's 2pm here.",
+      "I have a meeting scheduled with a client in London and another one in Tokyo.",
+      "I need to know what time it will be in both these cities when it's 2pm in New York.",
+      "Second, I am considering switching to solar energy for my home in California and I want to understand the potential greenhouse gas emissions I could save.",
+      "I plan to use it for 12 months.",
+      "Can you calculate the emission savings for me?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

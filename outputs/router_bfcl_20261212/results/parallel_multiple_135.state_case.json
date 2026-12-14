@@ -1,0 +1,421 @@
+{
+  "id": "parallel_multiple_135",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 4,
+  "tokens": 4854,
+  "truncated": 0,
+  "seconds": 13.727299600000151,
+  "calls": [
+    {
+      "tool": "poker_game_winner",
+      "args": {
+        "players": [
+          "John",
+          "Sarah",
+          "Mike"
+        ],
+        "cards": {
+          "John": [
+            "2 of hearts",
+            "3 of diamonds",
+            "4 of spades",
+            "5 of clubs",
+            "6 of diamonds"
+          ],
+          "Sarah": [
+            "3 of hearts",
+            "4 of diamonds",
+            "5 of spades",
+            "6 of clubs",
+            "7 of diamonds"
+          ],
+          "Mike": [
+            "4 of hearts",
+            "5 of diamonds",
+            "6 of spades",
+            "7 of clubs",
+            "8 of diamonds"
+          ]
+        },
+        "type": "Texas Holdem"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "musical_scale",
+      "args": {
+        "key": "C"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "calculate_displacement",
+      "args": {
+        "initial_velocity": 10,
+        "time": 5
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Identify the winner in a poker game based on the cards.",
+        "tool": "poker_game_winner",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "players": [
+            "John",
+            "Sarah",
+            "Mike"
+          ],
+          "cards": {
+            "John": [
+              "2 of hearts",
+              "3 of diamonds",
+              "4 of spades",
+              "5 of clubs",
+              "6 of diamonds"
+            ],
+            "Sarah": [
+              "3 of hearts",
+              "4 of diamonds",
+              "5 of spades",
+              "6 of clubs",
+              "7 of diamonds"
+            ],
+            "Mike": [
+              "4 of hearts",
+              "5 of diamonds",
+              "6 of spades",
+              "7 of clubs",
+              "8 of diamonds"
+            ]
+          },
+          "type": "Texas Holdem"
+        },
+        "omitted_args": [],
+        "source_spans": {},
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Get the musical scale of a specific key in music theory.",
+        "tool": "musical_scale",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "key": "C"
+        },
+        "omitted_args": [
+          "scale_type"
+        ],
+        "source_spans": {
+          "key": "You picked up your guitar and started to play a song in the key of C."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Calculate the displacement of an object in motion given initial velocity, time, and acceleration.",
+        "tool": "calculate_displacement",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "initial_velocity": 10,
+          "time": 5
+        },
+        "omitted_args": [
+          "acceleration"
+        ],
+        "source_spans": {
+          "initial_velocity": "You launched a small object with an initial velocity of 10 m/s.",
+          "time": "After 5 seconds, you noticed that the object had stopped accelerating."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Identify the winner in a poker game based on the cards.",
+          "tool": "poker_game_winner",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "players": [
+              "John",
+              "Sarah",
+              "Mike"
+            ],
+            "cards": {
+              "John": [
+                "2 of hearts",
+                "3 of diamonds",
+                "4 of spades",
+                "5 of clubs",
+                "6 of diamonds"
+              ],
+              "Sarah": [
+                "3 of hearts",
+                "4 of diamonds",
+                "5 of spades",
+                "6 of clubs",
+                "7 of diamonds"
+              ],
+              "Mike": [
+                "4 of hearts",
+                "5 of diamonds",
+                "6 of spades",
+                "7 of clubs",
+                "8 of diamonds"
+              ]
+            },
+            "type": "Texas Holdem"
+          },
+          "omitted_args": [],
+          "source_spans": {},
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"players\": [\"John\", \"Sarah\", \"Mike\"], \"cards\": {\"John\": [\"2 of hearts\", \"3 of diamonds\", \"4 of spades\", \"5 of clubs\", \"6 of diamonds\"], \"Sarah\": [\"3 of hearts\", \"4 of diamonds\", \"5 of spades\", \"6 of clubs\", \"7 of diamonds\"], \"Mike\": [\"4 of hearts\", \"5 of diamonds\", \"6 of spades\", \"7 of clubs\", \"8 of diamonds\"]}, \"type\": \"Texas Holdem\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "players": [
+            "John",
+            "Sarah",
+            "Mike"
+          ],
+          "cards": {
+            "John": [
+              "2 of hearts",
+              "3 of diamonds",
+              "4 of spades",
+              "5 of clubs",
+              "6 of diamonds"
+            ],
+            "Sarah": [
+              "3 of hearts",
+              "4 of diamonds",
+              "5 of spades",
+              "6 of clubs",
+              "7 of diamonds"
+            ],
+            "Mike": [
+              "4 of hearts",
+              "5 of diamonds",
+              "6 of spades",
+              "7 of clubs",
+              "8 of diamonds"
+            ]
+          },
+          "type": "Texas Holdem"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "players": [
+            "John",
+            "Sarah",
+            "Mike"
+          ],
+          "cards": {
+            "John": [
+              "2 of hearts",
+              "3 of diamonds",
+              "4 of spades",
+              "5 of clubs",
+              "6 of diamonds"
+            ],
+            "Sarah": [
+              "3 of hearts",
+              "4 of diamonds",
+              "5 of spades",
+              "6 of clubs",
+              "7 of diamonds"
+            ],
+            "Mike": [
+              "4 of hearts",
+              "5 of diamonds",
+              "6 of spades",
+              "7 of clubs",
+              "8 of diamonds"
+            ]
+          },
+          "type": "Texas Holdem"
+        },
+        "arguments_after_contract": {
+          "players": [
+            "John",
+            "Sarah",
+            "Mike"
+          ],
+          "cards": {
+            "John": [
+              "2 of hearts",
+              "3 of diamonds",
+              "4 of spades",
+              "5 of clubs",
+              "6 of diamonds"
+            ],
+            "Sarah": [
+              "3 of hearts",
+              "4 of diamonds",
+              "5 of spades",
+              "6 of clubs",
+              "7 of diamonds"
+            ],
+            "Mike": [
+              "4 of hearts",
+              "5 of diamonds",
+              "6 of spades",
+              "7 of clubs",
+              "8 of diamonds"
+            ]
+          },
+          "type": "Texas Holdem"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Get the musical scale of a specific key in music theory.",
+          "tool": "musical_scale",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "key": "C"
+          },
+          "omitted_args": [
+            "scale_type"
+          ],
+          "source_spans": {
+            "key": "You picked up your guitar and started to play a song in the key of C."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"key\": \"C\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "key": "C"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "key": "C"
+        },
+        "arguments_after_contract": {
+          "key": "C"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Calculate the displacement of an object in motion given initial velocity, time, and acceleration.",
+          "tool": "calculate_displacement",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "initial_velocity": 10,
+            "time": 5
+          },
+          "omitted_args": [
+            "acceleration"
+          ],
+          "source_spans": {
+            "initial_velocity": "You launched a small object with an initial velocity of 10 m/s.",
+            "time": "After 5 seconds, you noticed that the object had stopped accelerating."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"initial_velocity\": 10, \"time\": 5, \"acceleration\": 0}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "initial_velocity": 10,
+          "time": 5,
+          "acceleration": 0
+        },
+        "contract_applied": true,
+        "contract_would_change": true,
+        "contract_edits": [
+          {
+            "field": "acceleration",
+            "action": "omit",
+            "before": 0
+          }
+        ],
+        "contract_preview_edits": [
+          {
+            "field": "acceleration",
+            "action": "omit",
+            "before": 0
+          }
+        ],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "initial_velocity": 10,
+          "time": 5
+        },
+        "arguments_after_contract": {
+          "initial_velocity": 10,
+          "time": 5
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Imagine you're a musician who",
+      "loves to play poker with friends.",
+      "One day, you decided to host a poker game at your house.",
+      "You invited three friends named John, Sarah, and Mike.",
+      "In the game of Texas Holdem, John had the cards 2 of hearts, 3 of diamonds, 4 of spades, 5 of clubs, and 6 of diamonds.",
+      "Sarah had the cards 3 of hearts, 4 of diamonds, 5 of spades, 6 of clubs, and 7 of diamonds.",
+      "Mike had the cards 4 of hearts, 5 of diamonds, 6 of spades, 7 of clubs, and 8 of diamonds.",
+      "Who won the game?",
+      "After the game, you all decided to play some music.",
+      "You picked up your guitar and started to play a song in the key of C.",
+      "However, you forgot the notes in the C major scale.",
+      "Could you tell me what they are?",
+      "Later, you decided to do a physics experiment.",
+      "You launched a small object with an initial velocity of 10 m/s.",
+      "After 5 seconds, you noticed that the object had stopped accelerating.",
+      "How far did the object travel during this time?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

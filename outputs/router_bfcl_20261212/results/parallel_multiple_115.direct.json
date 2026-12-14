@@ -1,0 +1,43 @@
+{
+  "id": "parallel_multiple_115",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 710,
+  "truncated": 0,
+  "seconds": 4.244197500000155,
+  "calls": [
+    {
+      "tool": "artwork_search.find",
+      "args": {
+        "type": "installation",
+        "location": "New York",
+        "era": "contemporary"
+      }
+    },
+    {
+      "tool": "park_search.find",
+      "args": {
+        "facilities": [
+          "playground",
+          "picnic area"
+        ],
+        "location": "New York"
+      }
+    },
+    {
+      "tool": "tourist_attraction.find",
+      "args": {
+        "attractionType": "monument",
+        "location": "New York"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

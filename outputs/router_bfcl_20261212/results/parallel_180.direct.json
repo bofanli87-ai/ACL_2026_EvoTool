@@ -1,0 +1,82 @@
+{
+  "id": "parallel_180",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 623,
+  "truncated": 0,
+  "seconds": 9.86063490000015,
+  "calls": [
+    {
+      "tool": "stock_price",
+      "args": {
+        "company": "Microsoft",
+        "days": 30,
+        "data_type": "Open"
+      }
+    },
+    {
+      "tool": "stock_price",
+      "args": {
+        "company": "Microsoft",
+        "days": 30,
+        "data_type": "Close"
+      }
+    },
+    {
+      "tool": "stock_price",
+      "args": {
+        "company": "Microsoft",
+        "days": 30,
+        "data_type": "High"
+      }
+    },
+    {
+      "tool": "stock_price",
+      "args": {
+        "company": "Microsoft",
+        "days": 30,
+        "data_type": "Low"
+      }
+    },
+    {
+      "tool": "stock_price",
+      "args": {
+        "company": "Apple",
+        "days": 30,
+        "data_type": "Open"
+      }
+    },
+    {
+      "tool": "stock_price",
+      "args": {
+        "company": "Apple",
+        "days": 30,
+        "data_type": "Close"
+      }
+    },
+    {
+      "tool": "stock_price",
+      "args": {
+        "company": "Apple",
+        "days": 30,
+        "data_type": "High"
+      }
+    },
+    {
+      "tool": "stock_price",
+      "args": {
+        "company": "Apple",
+        "days": 30,
+        "data_type": "Low"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

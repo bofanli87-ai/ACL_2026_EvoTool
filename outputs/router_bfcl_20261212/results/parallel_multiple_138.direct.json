@@ -1,0 +1,41 @@
+{
+  "id": "parallel_multiple_138",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 872,
+  "truncated": 0,
+  "seconds": 4.2731303999989905,
+  "calls": [
+    {
+      "tool": "calculate_magnetic_field",
+      "args": {
+        "current": 5,
+        "radius": 0.02
+      }
+    },
+    {
+      "tool": "concert_booking.book_ticket",
+      "args": {
+        "artist": "Taylor Swift",
+        "city": "New York",
+        "num_tickets": 3
+      }
+    },
+    {
+      "tool": "lawsuit_details.find",
+      "args": {
+        "company_name": "Apple Inc.",
+        "year": 2010,
+        "case_type": "Patent"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

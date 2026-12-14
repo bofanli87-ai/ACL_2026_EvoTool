@@ -1,0 +1,104 @@
+{
+  "id": "parallel_multiple_197",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1277,
+  "truncated": 0,
+  "seconds": 7.6271990000004735,
+  "calls": [],
+  "error": "step_1.ingredients source_span is not in the user query: \"['potatoes', 'carrots', 'onions']\"",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Could you help me plan a dinner party? I need to find a Vegetarian recipe that uses potatoes, carrots, and onions and serves 4 people. Also, I'm hosting this party in New York and I would like to know the detailed weather forecast for the next 12 hours, including precipitation details. Lastly, my friend is joining from Tokyo and I need to know the time difference between New York and Tokyo to schedule the party at a convenient time for both of us.\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"recipe_search\",\"description\":\"Search for a recipe given dietary restriction, ingredients, and number of servings.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"dietary_restriction\":{\"type\":\"string\",\"description\":\"The dietary restriction, e.g., 'Vegetarian'.\"},\"ingredients\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"The list of ingredients.\"},\"servings\":{\"type\":\"integer\",\"description\":\"The number of servings the recipe should make\"}},\"required\":[\"dietary_restriction\",\"ingredients\",\"servings\"]}},{\"name\":\"get_time_difference\",\"description\":\"Get the time difference between two places.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"place1\":{\"type\":\"string\",\"description\":\"The first place for time difference.\"},\"place2\":{\"type\":\"string\",\"description\":\"The second place for time difference.\"}},\"required\":[\"place1\",\"place2\"]}},{\"name\":\"detailed_weather_forecast\",\"description\":\"Retrieve a detailed weather forecast for a specific location and duration including optional precipitation details.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"location\":{\"type\":\"string\",\"description\":\"The city that you want to get the weather for.\"},\"duration\":{\"type\":\"integer\",\"description\":\"Duration in hours for the detailed forecast.\"},\"include_precipitation\":{\"type\":\"boolean\",\"description\":\"Whether to include precipitation data in the forecast. Default is false.\"}},\"required\":[\"location\",\"duration\"]}}]"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Find a Vegetarian recipe that uses potatoes, carrots, and onions and serves 4 people.\",\"tool\":\"recipe_search\",\"locked_args\":{\"dietary_restriction\":\"Vegetarian\",\"ingredients\":[\"potatoes\",\"carrots\",\"onions\"],\"servings\":4},\"omitted_args\":[],\"source_spans\":{\"dietary_restriction\":\"Vegetarian\",\"ingredients\":[\"potatoes\",\"carrots\",\"onions\"],\"servings\":\"4\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Get the detailed weather forecast for New York for the next 12 hours, including precipitation details.\",\"tool\":\"detailed_weather_forecast\",\"locked_args\":{\"location\":\"New York\",\"duration\":12,\"include_precipitation\":true},\"omitted_args\":[],\"source_spans\":{\"location\":\"New York\",\"duration\":\"12\",\"include_precipitation\":\"including precipitation details\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Get the time difference between New York and Tokyo.\",\"tool\":\"get_time_difference\",\"locked_args\":{\"place1\":\"New York\",\"place2\":\"Tokyo\"},\"omitted_args\":[],\"source_spans\":{\"place1\":\"New York\",\"place2\":\"Tokyo\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Find a Vegetarian recipe that uses potatoes, carrots, and onions and serves 4 people.",
+              "tool": "recipe_search",
+              "locked_args": {
+                "dietary_restriction": "Vegetarian",
+                "ingredients": [
+                  "potatoes",
+                  "carrots",
+                  "onions"
+                ],
+                "servings": 4
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "dietary_restriction": "Vegetarian",
+                "ingredients": [
+                  "potatoes",
+                  "carrots",
+                  "onions"
+                ],
+                "servings": "4"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Get the detailed weather forecast for New York for the next 12 hours, including precipitation details.",
+              "tool": "detailed_weather_forecast",
+              "locked_args": {
+                "location": "New York",
+                "duration": 12,
+                "include_precipitation": true
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "location": "New York",
+                "duration": "12",
+                "include_precipitation": "including precipitation details"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Get the time difference between New York and Tokyo.",
+              "tool": "get_time_difference",
+              "locked_args": {
+                "place1": "New York",
+                "place2": "Tokyo"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "place1": "New York",
+                "place2": "Tokyo"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_1.ingredients source_span is not in the user query: \"['potatoes', 'carrots', 'onions']\""
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": [
+    "binding_success_01",
+    "binding_failure_02"
+  ]
+}

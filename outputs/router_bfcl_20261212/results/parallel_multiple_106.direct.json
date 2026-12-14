@@ -1,0 +1,48 @@
+{
+  "id": "parallel_multiple_106",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 755,
+  "truncated": 0,
+  "seconds": 5.1266333000003215,
+  "calls": [
+    {
+      "tool": "traffic_estimate",
+      "args": {
+        "start_location": "San Francisco",
+        "end_location": "Palo Alto",
+        "time_period": "now"
+      }
+    },
+    {
+      "tool": "calculate_distance",
+      "args": {
+        "start_point": "San Francisco",
+        "end_point": "Palo Alto"
+      }
+    },
+    {
+      "tool": "traffic_estimate",
+      "args": {
+        "start_location": "Palo Alto",
+        "end_location": "Los Angeles",
+        "time_period": "weekend"
+      }
+    },
+    {
+      "tool": "weather_forecast",
+      "args": {
+        "location": "Los Angeles",
+        "days": 5
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

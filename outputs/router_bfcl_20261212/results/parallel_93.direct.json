@@ -1,0 +1,51 @@
+{
+  "id": "parallel_93",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 473,
+  "truncated": 0,
+  "seconds": 4.572621899998921,
+  "calls": [
+    {
+      "tool": "route.estimate_time",
+      "args": {
+        "start_location": "New York",
+        "end_location": "Miami",
+        "stops": [
+          "Philadelphia",
+          "Washington D.C.",
+          "Atlanta"
+        ]
+      }
+    },
+    {
+      "tool": "route.estimate_time",
+      "args": {
+        "start_location": "New York",
+        "end_location": "Miami",
+        "stops": [
+          "Philadelphia",
+          "Washington D.C."
+        ]
+      }
+    },
+    {
+      "tool": "route.estimate_time",
+      "args": {
+        "start_location": "Philadelphia",
+        "end_location": "Miami",
+        "stops": [
+          "Washington D.C."
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

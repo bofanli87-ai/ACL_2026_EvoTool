@@ -1,0 +1,129 @@
+{
+  "id": "parallel_40",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 940,
+  "truncated": 0,
+  "seconds": 11.706545400000323,
+  "calls": [],
+  "error": "step_2 has invalid schema bindings: [{\"field\":\"museum,\",\"issue\":\"unknown_contract_field\"},{\"field\":\"museum,\",\"issue\":\"source_without_binding\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\nGive me the detail of the exhibition named 'Wonder of Nature' in the Louvre museum, and 'Age of Reptiles' in the British Museum. Plus their cost per visit for children and adult.\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"museum.exhibition_detail\",\"description\":\"Provides details of a particular exhibition in a museum, including the cost per visit for different age groups.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"exhibition_name\":{\"type\":\"string\",\"description\":\"The name of the exhibition.\"},\"museum_name\":{\"type\":\"string\",\"description\":\"The name of the museum.\"},\"visitor_type\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"child\",\"adult\"]},\"description\":\"Age group of the visitor. Default is: ['adult']\"}},\"required\":[\"exhibition_name\",\"museum_name\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"source_literals\":[],\"schema_field_candidates\":[],\"binding_instruction\":\"For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Get details of the exhibition 'Wonder of Nature' in the Louvre museum.\",\"tool\":\"museum.exhibition_detail\",\"locked_args\":{\"exhibition_name\":\"Wonder of Nature\",\"museum_name\":\"Louvre\"},\"omitted_args\":[],\"source_spans\":{\"exhibition_name\":\"'Wonder of Nature'\",\"museum_name\":\"Louvre\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Get details of the exhibition 'Age of Reptiles' in the British Museum.\",\"tool\":\"museum.exhibition_detail\",\"locked_args\":{\"exhibition_name\":\"Age of Reptiles\",\"museum_name\":\"British Museum\"},\"omitted_args\":[],\"source_spans\":{\"exhibition_name\":\"'Age of Reptiles'\",\"museum,\": \"British Museum\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Get cost per visit for children and adults for both exhibitions.\",\"tool\":\"museum.exhibition_detail\",\"locked_args\":{\"exhibition_name\":\"Wonder of Nature\",\"museum_name\":\"Louvre\",\"visitor_type\":[\"child\",\"adult\"]},\"omitted_args\":[],\"source_spans\":{\"exhibition_name\":\"'Wonder of Nature'\",\"museum_name\":\"Louvre\",\"visitor_type\":[\"child\",\"adult\"]},\"argument_refs\":{},\"depends_on\":[\"step_1\"]},{\"step_id\":\"step_4\",\"goal\":\"Get cost per visit for children and adults for both exhibitions.\",\"tool\":\"museum.exhibition_detail\",\"locked_args\":{\"exhibition_name\":\"Age of Reptiles\",\"museum_name\":\"British Museum\",\"visitor_type\":[\"child\",\"adult\"]},\"omitted_args\":[],\"source_spans\":{\"exhibition_name\":\"'Age of Reptiles'\",\"museum_name\":\"British Museum\",\"visitor_type\":[\"child\",\"adult\"]},\"argument_refs\":{},\"depends_on\":[\"step_2\"]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Get details of the exhibition 'Wonder of Nature' in the Louvre museum.",
+              "tool": "museum.exhibition_detail",
+              "locked_args": {
+                "exhibition_name": "Wonder of Nature",
+                "museum_name": "Louvre"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "exhibition_name": "'Wonder of Nature'",
+                "museum_name": "Louvre"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Get details of the exhibition 'Age of Reptiles' in the British Museum.",
+              "tool": "museum.exhibition_detail",
+              "locked_args": {
+                "exhibition_name": "Age of Reptiles",
+                "museum_name": "British Museum"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "exhibition_name": "'Age of Reptiles'",
+                "museum,": "British Museum"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Get cost per visit for children and adults for both exhibitions.",
+              "tool": "museum.exhibition_detail",
+              "locked_args": {
+                "exhibition_name": "Wonder of Nature",
+                "museum_name": "Louvre",
+                "visitor_type": [
+                  "child",
+                  "adult"
+                ]
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "exhibition_name": "'Wonder of Nature'",
+                "museum_name": "Louvre",
+                "visitor_type": [
+                  "child",
+                  "adult"
+                ]
+              },
+              "argument_refs": {},
+              "depends_on": [
+                "step_1"
+              ]
+            },
+            {
+              "step_id": "step_4",
+              "goal": "Get cost per visit for children and adults for both exhibitions.",
+              "tool": "museum.exhibition_detail",
+              "locked_args": {
+                "exhibition_name": "Age of Reptiles",
+                "museum_name": "British Museum",
+                "visitor_type": [
+                  "child",
+                  "adult"
+                ]
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "exhibition_name": "'Age of Reptiles'",
+                "museum_name": "British Museum",
+                "visitor_type": [
+                  "child",
+                  "adult"
+                ]
+              },
+              "argument_refs": {},
+              "depends_on": [
+                "step_2"
+              ]
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_2 has invalid schema bindings: [{\"field\":\"museum,\",\"issue\":\"unknown_contract_field\"},{\"field\":\"museum,\",\"issue\":\"source_without_binding\"}]"
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

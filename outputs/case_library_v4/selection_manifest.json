@@ -1,0 +1,21 @@
+{
+  "source_v3_sha256": {
+    "failure_cases.jsonl": "7e23c99a1a143de7ad70004c4e7a565598a897ba43bbfde08579519fb8bd0cad",
+    "success_cases.jsonl": "898757a0a499d0f52db737e9e6266eb9059047afc709b07c7489f55f7a5b410f"
+  },
+  "selected_failure_ids": [
+    "binding_failure_02",
+    "numeric_failure_01",
+    "coverage_failure_01",
+    "optional_failure_01",
+    "state_failure_02"
+  ],
+  "selected_success_ids": [
+    "binding_success_01",
+    "numeric_success_01",
+    "coverage_success_01",
+    "optional_success_01"
+  ],
+  "new_success_id": "state_success_direct_name_01",
+  "reason": "One independent success and failure per mechanism, plus a direct-name success example for state fallback. Removes concrete output-ID examples. No target answer used."
+}

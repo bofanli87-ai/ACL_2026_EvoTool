@@ -1,0 +1,251 @@
+{
+  "id": "parallel_183",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3178,
+  "truncated": 0,
+  "seconds": 9.791132800000923,
+  "calls": [
+    {
+      "tool": "math.hypot",
+      "args": {
+        "x": 5,
+        "y": 7
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "math.hypot",
+      "args": {
+        "x": 10,
+        "y": 15
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "math.hypot",
+      "args": {
+        "x": 20,
+        "y": 25
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the Euclidean distance between the first two points (5, 7) and (10, 15).",
+        "tool": "math.hypot",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "x": 5,
+          "y": 7
+        },
+        "omitted_args": [
+          "z"
+        ],
+        "source_spans": {
+          "x": "5",
+          "y": "7"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the Euclidean distance between the second two points (10, 15) and (20, 25).",
+        "tool": "math.hypot",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "x": 10,
+          "y": 15
+        },
+        "omitted_args": [
+          "z"
+        ],
+        "source_spans": {
+          "x": "10",
+          "y": "15"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Sum the distances calculated in steps 1 and 2 to find the total distance traveled.",
+        "tool": "math.hypot",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "x": 20,
+          "y": 25
+        },
+        "omitted_args": [
+          "z"
+        ],
+        "source_spans": {
+          "x": "20",
+          "y": "25"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the Euclidean distance between the first two points (5, 7) and (10, 15).",
+          "tool": "math.hypot",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "x": 5,
+            "y": 7
+          },
+          "omitted_args": [
+            "z"
+          ],
+          "source_spans": {
+            "x": "5",
+            "y": "7"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"x\": 5, \"y\": 7}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "x": 5,
+          "y": 7
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "x": 5,
+          "y": 7
+        },
+        "arguments_after_contract": {
+          "x": 5,
+          "y": 7
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the Euclidean distance between the second two points (10, 15) and (20, 25).",
+          "tool": "math.hypot",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "x": 10,
+            "y": 15
+          },
+          "omitted_args": [
+            "z"
+          ],
+          "source_spans": {
+            "x": "10",
+            "y": "15"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"x\": 10, \"y\": 15}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "x": 10,
+          "y": 15
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "x": 10,
+          "y": 15
+        },
+        "arguments_after_contract": {
+          "x": 10,
+          "y": 15
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Sum the distances calculated in steps 1 and 2 to find the total distance traveled.",
+          "tool": "math.hypot",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "x": 20,
+            "y": 25
+          },
+          "omitted_args": [
+            "z"
+          ],
+          "source_spans": {
+            "x": "20",
+            "y": "25"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"x\": 20, \"y\": 25}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "x": 20,
+          "y": 25
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "x": 20,
+          "y": 25
+        },
+        "arguments_after_contract": {
+          "x": 20,
+          "y": 25
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"Imagine you are a drone operator. You are currently operating a drone that is at a point (5, 7) in the sky. You are asked to move the drone to a new point (10, 15). After reaching the new point, you are again asked to move the drone to another point (20, 25). Can you calculate the total distance the drone has traveled using the Euclidean norm method?\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

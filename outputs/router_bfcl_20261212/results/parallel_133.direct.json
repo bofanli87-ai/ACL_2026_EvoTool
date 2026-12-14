@@ -1,0 +1,60 @@
+{
+  "id": "parallel_133",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 605,
+  "truncated": 0,
+  "seconds": 6.27598769999986,
+  "calls": [
+    {
+      "tool": "calculate_distance",
+      "args": {
+        "coord1": [
+          48.8584,
+          2.2945
+        ],
+        "coord2": [
+          41.8902,
+          12.4922
+        ],
+        "unit": "kilometers"
+      }
+    },
+    {
+      "tool": "calculate_distance",
+      "args": {
+        "coord1": [
+          41.8902,
+          12.4922
+        ],
+        "coord2": [
+          37.9715,
+          23.7257
+        ],
+        "unit": "kilometers"
+      }
+    },
+    {
+      "tool": "calculate_distance",
+      "args": {
+        "coord1": [
+          37.9715,
+          23.7257
+        ],
+        "coord2": [
+          29.9792,
+          31.1342
+        ],
+        "unit": "kilometers"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

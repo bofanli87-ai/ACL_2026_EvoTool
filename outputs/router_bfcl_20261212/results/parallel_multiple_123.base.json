@@ -1,0 +1,115 @@
+{
+  "id": "parallel_multiple_123",
+  "arm": "base",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1111,
+  "truncated": 0,
+  "seconds": 13.920189599999503,
+  "calls": [],
+  "error": "step_4 has invalid schema bindings: [{\"field\":\",\",\"issue\":\"unknown_contract_field\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Can you tell me how many active players were engaged with the video game 'Call of Duty: Modern Warfare' in the year 2019 on the 'Playstation' platform, and then compare that with the number of active players for the same game in the year 2020 on the 'PC' platform? Also, could you provide the sales figures for 'Call of Duty: Modern Warfare' for the year 2019 on the 'Playstation' platform and then for the year 2020 on the 'PC' platform?\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"video_games.get_player_count\",\"description\":\"Retrieves the number of active players for a specified video game and year.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"game_title\":{\"type\":\"string\",\"description\":\"The title of the video game.\"},\"year\":{\"type\":\"integer\",\"description\":\"The year in question.\"},\"platform\":{\"type\":\"string\",\"optional\":true,\"description\":\"The gaming platform (e.g. 'PC', 'Xbox', 'Playstation'). Default is all if not specified.\"}},\"required\":[\"game_title\",\"year\"]}},{\"name\":\"video_games.get_sales\",\"description\":\"Retrieves the sales figures for a specified video game and year.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"game_title\":{\"type\":\"string\",\"description\":\"The title of the video game.\"},\"year\":{\"type\":\"integer\",\"description\":\"The year in question.\"},\"platform\":{\"type\":\"string\",\"optional\":true,\"description\":\"The gaming platform (e.g. 'PC', 'Xbox', 'Playstation'). Default is all if not specified.\"}},\"required\":[\"game_title\",\"year\"]}}]"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Retrieve the number of active players for 'Call of Duty: Modern Warfare' in 2019 on the 'Playstation' platform.\",\"tool\":\"video_games.get_player_count\",\"locked_args\":{\"game_title\":\"Call of Duty: Modern Warfare\",\"year\":2019,\"platform\":\"Playstation\"},\"omitted_args\":[],\"source_spans\":{\"game_title\":\"Call of Duty: Modern Warfare\",\"year\":2019,\"platform\":\"Playstation\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Retrieve the number of active players for 'Call of Duty: Modern Warfare' in 2020 on the 'PC' platform.\",\"tool\":\"video_games.get_player_count\",\"locked_args\":{\"game_title\":\"Call of Duty: Modern Warfare\",\"year\":2020,\"platform\":\"PC\"},\"omitted_args\":[],\"source_spans\":{\"game_title\":\"Call of Duty: Modern Warfare\",\"year\":2020,\"platform\":\"PC\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Retrieve the sales figures for 'Call of Duty: Modern Warfare' in 2019 on the 'Playstation' platform.\",\"tool\":\"video_games.get_sales\",\"locked_args\":{\"game_title\":\"Call of Duty: Modern Warfare\",\"year\":2019,\"platform\":\"Playstation\"},\"omitted_args\":[],\"source_spans\":{\"game_title\":\"Call of Duty: Modern Warfare\",\"year\":2019,\"platform\":\"Playstation\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_4\",\"goal\":\"Retrieve the sales figures for 'Call of Duty: Modern Warfare' in 2020 on the 'PC' platform.\",\"tool\":\"video_games.get_sales\",\"locked_args\":{\"game_title\":\"Call of Duty: Modern Warfare\",\"year\":2020,\"platform\":\"PC\"},\"omitted_args\":[\",\"],\"source_spans\":{\"game_title\":\"Call of Duty: Modern Warfare\",\"year\":2020,\"platform\":\"PC\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Retrieve the number of active players for 'Call of Duty: Modern Warfare' in 2019 on the 'Playstation' platform.",
+              "tool": "video_games.get_player_count",
+              "locked_args": {
+                "game_title": "Call of Duty: Modern Warfare",
+                "year": 2019,
+                "platform": "Playstation"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "game_title": "Call of Duty: Modern Warfare",
+                "year": 2019,
+                "platform": "Playstation"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Retrieve the number of active players for 'Call of Duty: Modern Warfare' in 2020 on the 'PC' platform.",
+              "tool": "video_games.get_player_count",
+              "locked_args": {
+                "game_title": "Call of Duty: Modern Warfare",
+                "year": 2020,
+                "platform": "PC"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "game_title": "Call of Duty: Modern Warfare",
+                "year": 2020,
+                "platform": "PC"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Retrieve the sales figures for 'Call of Duty: Modern Warfare' in 2019 on the 'Playstation' platform.",
+              "tool": "video_games.get_sales",
+              "locked_args": {
+                "game_title": "Call of Duty: Modern Warfare",
+                "year": 2019,
+                "platform": "Playstation"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "game_title": "Call of Duty: Modern Warfare",
+                "year": 2019,
+                "platform": "Playstation"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_4",
+              "goal": "Retrieve the sales figures for 'Call of Duty: Modern Warfare' in 2020 on the 'PC' platform.",
+              "tool": "video_games.get_sales",
+              "locked_args": {
+                "game_title": "Call of Duty: Modern Warfare",
+                "year": 2020,
+                "platform": "PC"
+              },
+              "omitted_args": [
+                ","
+              ],
+              "source_spans": {
+                "game_title": "Call of Duty: Modern Warfare",
+                "year": 2020,
+                "platform": "PC"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_4 has invalid schema bindings: [{\"field\":\",\",\"issue\":\"unknown_contract_field\"}]"
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "parallel_80",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 308,
+  "truncated": 0,
+  "seconds": 2.3809349000000566,
+  "calls": [
+    {
+      "tool": "math.gcd",
+      "args": {
+        "num1": 36,
+        "num2": 48
+      }
+    },
+    {
+      "tool": "math.gcd",
+      "args": {
+        "num1": 60,
+        "num2": 96
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

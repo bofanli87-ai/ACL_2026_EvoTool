@@ -1,0 +1,45 @@
+{
+  "id": "parallel_175",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 607,
+  "truncated": 0,
+  "seconds": 5.692431099999794,
+  "calls": [
+    {
+      "tool": "portfolio_future_value",
+      "args": {
+        "stock": "AAPL",
+        "invested_amount": 5000,
+        "expected_annual_return": 0.07,
+        "years": 5
+      }
+    },
+    {
+      "tool": "portfolio_future_value",
+      "args": {
+        "stock": "MSFT",
+        "invested_amount": 8000,
+        "expected_annual_return": 0.06,
+        "years": 7
+      }
+    },
+    {
+      "tool": "portfolio_future_value",
+      "args": {
+        "stock": "AMZN",
+        "invested_amount": 10000,
+        "expected_annual_return": 0.08,
+        "years": 10
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

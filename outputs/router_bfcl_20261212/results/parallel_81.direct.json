@@ -1,0 +1,50 @@
+{
+  "id": "parallel_81",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 597,
+  "truncated": 0,
+  "seconds": 5.558164300000044,
+  "calls": [
+    {
+      "tool": "calculate_final_velocity",
+      "args": {
+        "height": 10,
+        "initial_velocity": 0,
+        "gravity": 9.81
+      }
+    },
+    {
+      "tool": "calculate_final_velocity",
+      "args": {
+        "height": 20,
+        "initial_velocity": 0,
+        "gravity": 9.81
+      }
+    },
+    {
+      "tool": "calculate_final_velocity",
+      "args": {
+        "height": 15,
+        "initial_velocity": 0,
+        "gravity": 9.81
+      }
+    },
+    {
+      "tool": "calculate_final_velocity",
+      "args": {
+        "height": 25,
+        "initial_velocity": 0,
+        "gravity": 9.81
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

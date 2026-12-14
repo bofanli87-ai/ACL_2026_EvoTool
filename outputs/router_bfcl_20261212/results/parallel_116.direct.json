@@ -1,0 +1,39 @@
+{
+  "id": "parallel_116",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 413,
+  "truncated": 0,
+  "seconds": 3.686540700000023,
+  "calls": [
+    {
+      "tool": "calculate_genotype_frequency",
+      "args": {
+        "allele_frequency": 0.7,
+        "genotype": "AA"
+      }
+    },
+    {
+      "tool": "calculate_genotype_frequency",
+      "args": {
+        "allele_frequency": 0.7,
+        "genotype": "Aa"
+      }
+    },
+    {
+      "tool": "calculate_genotype_frequency",
+      "args": {
+        "allele_frequency": 0.7,
+        "genotype": "aa"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

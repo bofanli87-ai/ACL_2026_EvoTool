@@ -1,0 +1,373 @@
+{
+  "id": "parallel_multiple_189",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 5455,
+  "truncated": 0,
+  "seconds": 16.34913830000005,
+  "calls": [
+    {
+      "tool": "vegan_restaurant.find_nearby",
+      "args": {
+        "location": "San Francisco, CA",
+        "operating_hours": 22
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "hotel_booking",
+      "args": {
+        "location": "San Francisco, CA",
+        "room_type": "deluxe",
+        "duration": 3,
+        "start_date": "July 1st",
+        "preferences": [
+          "pet_friendly",
+          "gym"
+        ]
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "sports_team.get_schedule",
+      "args": {
+        "team_name": "Golden State Warriors",
+        "num_of_games": 5,
+        "league": "NBA"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "find_card_in_deck",
+      "args": {
+        "rank": "Queen",
+        "suit": "Hearts"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Find a vegan restaurant in San Francisco, CA that operates until at least 22:00.",
+        "tool": "vegan_restaurant.find_nearby",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "San Francisco, CA",
+          "operating_hours": 22
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "San Francisco, CA",
+          "operating_hours": "at least 22:00."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Book a hotel in San Francisco, CA with a deluxe room for 3 nights starting from July 1st, and with pet-friendly and gym preferences.",
+        "tool": "hotel_booking",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "San Francisco, CA",
+          "room_type": "deluxe",
+          "duration": 3,
+          "start_date": "July 1st",
+          "preferences": [
+            "pet_friendly",
+            "gym"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "San Francisco, CA",
+          "room_type": "deluxe",
+          "duration": "3 nights",
+          "start_date": "July 1st",
+          "preferences": "pet-friendly and have a gym."
+        },
+        "argument_refs": {},
+        "depends_on": [
+          "step_1"
+        ]
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Find the schedule of the Golden State Warriors for the next 5 games in the NBA.",
+        "tool": "sports_team.get_schedule",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "team_name": "Golden State Warriors",
+          "num_of_games": 5,
+          "league": "NBA"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "team_name": "Golden State Warriors",
+          "num_of_games": "next 5 games",
+          "league": "NBA"
+        },
+        "argument_refs": {},
+        "depends_on": [
+          "step_2"
+        ]
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Find the Queen of Hearts in a deck of cards.",
+        "tool": "find_card_in_deck",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "rank": "Queen",
+          "suit": "Hearts"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "rank": "Queen",
+          "suit": "Hearts"
+        },
+        "argument_refs": {},
+        "depends_on": [
+          "step_3"
+        ]
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Find a vegan restaurant in San Francisco, CA that operates until at least 22:00.",
+          "tool": "vegan_restaurant.find_nearby",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "San Francisco, CA",
+            "operating_hours": 22
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "San Francisco, CA",
+            "operating_hours": "at least 22:00."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"San Francisco, CA\", \"operating_hours\": 22}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "San Francisco, CA",
+          "operating_hours": 22
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "San Francisco, CA",
+          "operating_hours": 22
+        },
+        "arguments_after_contract": {
+          "location": "San Francisco, CA",
+          "operating_hours": 22
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Book a hotel in San Francisco, CA with a deluxe room for 3 nights starting from July 1st, and with pet-friendly and gym preferences.",
+          "tool": "hotel_booking",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "San Francisco, CA",
+            "room_type": "deluxe",
+            "duration": 3,
+            "start_date": "July 1st",
+            "preferences": [
+              "pet_friendly",
+              "gym"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "San Francisco, CA",
+            "room_type": "deluxe",
+            "duration": "3 nights",
+            "start_date": "July 1st",
+            "preferences": "pet-friendly and have a gym."
+          },
+          "argument_refs": {},
+          "depends_on": [
+            "step_1"
+          ]
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"San Francisco, CA\", \"room_type\": \"deluxe\", \"duration\": 3, \"start_date\": \"July 1st\", \"preferences\": [\"pet_friendly\", \"gym\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "San Francisco, CA",
+          "room_type": "deluxe",
+          "duration": 3,
+          "start_date": "July 1st",
+          "preferences": [
+            "pet_friendly",
+            "gym"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "San Francisco, CA",
+          "room_type": "deluxe",
+          "duration": 3,
+          "start_date": "July 1st",
+          "preferences": [
+            "pet_friendly",
+            "gym"
+          ]
+        },
+        "arguments_after_contract": {
+          "location": "San Francisco, CA",
+          "room_type": "deluxe",
+          "duration": 3,
+          "start_date": "July 1st",
+          "preferences": [
+            "pet_friendly",
+            "gym"
+          ]
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Find the schedule of the Golden State Warriors for the next 5 games in the NBA.",
+          "tool": "sports_team.get_schedule",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "team_name": "Golden State Warriors",
+            "num_of_games": 5,
+            "league": "NBA"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "team_name": "Golden State Warriors",
+            "num_of_games": "next 5 games",
+            "league": "NBA"
+          },
+          "argument_refs": {},
+          "depends_on": [
+            "step_2"
+          ]
+        },
+        "raw_output": "{\"arguments\": {\"team_name\": \"Golden State Warriors\", \"num_of_games\": 5, \"league\": \"NBA\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "team_name": "Golden State Warriors",
+          "num_of_games": 5,
+          "league": "NBA"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "team_name": "Golden State Warriors",
+          "num_of_games": 5,
+          "league": "NBA"
+        },
+        "arguments_after_contract": {
+          "team_name": "Golden State Warriors",
+          "num_of_games": 5,
+          "league": "NBA"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Find the Queen of Hearts in a deck of cards.",
+          "tool": "find_card_in_deck",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "rank": "Queen",
+            "suit": "Hearts"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "rank": "Queen",
+            "suit": "Hearts"
+          },
+          "argument_refs": {},
+          "depends_on": [
+            "step_3"
+          ]
+        },
+        "raw_output": "{\"arguments\": {\"rank\": \"Queen\", \"suit\": \"Hearts\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "rank": "Queen",
+          "suit": "Hearts"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "rank": "Queen",
+          "suit": "Hearts"
+        },
+        "arguments_after_contract": {
+          "rank": "Queen",
+          "suit": "Hearts"
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you help me plan a trip?",
+      "I want to start by finding a vegan restaurant in San Francisco, CA that operates until at least 22:00.",
+      "Then, I want to book a hotel in the same city.",
+      "I prefer a deluxe room for 3 nights starting from July 1st, and I would like the hotel to be pet-friendly and have a gym.",
+      "After that, I want to find the schedule of the Golden State Warriors for the next 5 games in the NBA.",
+      "Lastly, I have a deck of cards and I want to find the Queen of Hearts in it.\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

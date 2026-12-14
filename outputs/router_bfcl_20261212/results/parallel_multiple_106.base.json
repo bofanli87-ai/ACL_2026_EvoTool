@@ -1,0 +1,315 @@
+{
+  "id": "parallel_multiple_106",
+  "arm": "base",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 5,
+  "tokens": 3413,
+  "truncated": 0,
+  "seconds": 12.779341900000873,
+  "calls": [
+    {
+      "tool": "calculate_distance",
+      "args": {
+        "start_point": "San Francisco",
+        "end_point": "Palo Alto"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "traffic_estimate",
+      "args": {
+        "start_location": "San Francisco",
+        "end_location": "Palo Alto",
+        "time_period": "now"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "traffic_estimate",
+      "args": {
+        "start_location": "Palo Alto",
+        "end_location": "Los Angeles",
+        "time_period": "weekend"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "weather_forecast",
+      "args": {
+        "location": "Los Angeles",
+        "days": 5
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the distance between San Francisco and Palo Alto.",
+        "tool": "calculate_distance",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "start_point": "San Francisco",
+          "end_point": "Palo Alto"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "start_point": "my home in San Francisco",
+          "end_point": "my office in Palo Alto"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Estimate traffic from San Francisco to Palo Alto on a typical weekday.",
+        "tool": "traffic_estimate",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "start_location": "San Francisco",
+          "end_location": "Palo Alto",
+          "time_period": "now"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "start_location": "my home in San Francisco",
+          "end_location": "my office in Palo Alto",
+          "time_period": "a typical weekday"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Estimate traffic from Palo Alto to Los Angeles for the coming weekend.",
+        "tool": "traffic_estimate",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "start_location": "Palo Alto",
+          "end_location": "Los Angeles",
+          "time_period": "weekend"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "start_location": "Palo Alto",
+          "end_location": "Los Angeles",
+          "time_period": "the coming weekend"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Provide a 5-day weather forecast for Los Angeles.",
+        "tool": "weather_forecast",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "Los Angeles",
+          "days": 5
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "Los Angeles",
+          "days": "5-day"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the distance between San Francisco and Palo Alto.",
+          "tool": "calculate_distance",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "start_point": "San Francisco",
+            "end_point": "Palo Alto"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "start_point": "my home in San Francisco",
+            "end_point": "my office in Palo Alto"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"start_point\": \"San Francisco\", \"end_point\": \"Palo Alto\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "start_point": "San Francisco",
+          "end_point": "Palo Alto"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "start_point": "San Francisco",
+          "end_point": "Palo Alto"
+        },
+        "arguments_after_contract": {
+          "start_point": "San Francisco",
+          "end_point": "Palo Alto"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Estimate traffic from San Francisco to Palo Alto on a typical weekday.",
+          "tool": "traffic_estimate",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "start_location": "San Francisco",
+            "end_location": "Palo Alto",
+            "time_period": "now"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "start_location": "my home in San Francisco",
+            "end_location": "my office in Palo Alto",
+            "time_period": "a typical weekday"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"start_location\": \"San Francisco\", \"end_location\": \"Palo Alto\", \"time_period\": \"now\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "start_location": "San Francisco",
+          "end_location": "Palo Alto",
+          "time_period": "now"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "start_location": "San Francisco",
+          "end_location": "Palo Alto",
+          "time_period": "now"
+        },
+        "arguments_after_contract": {
+          "start_location": "San Francisco",
+          "end_location": "Palo Alto",
+          "time_period": "now"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Estimate traffic from Palo Alto to Los Angeles for the coming weekend.",
+          "tool": "traffic_estimate",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "start_location": "Palo Alto",
+            "end_location": "Los Angeles",
+            "time_period": "weekend"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "start_location": "Palo Alto",
+            "end_location": "Los Angeles",
+            "time_period": "the coming weekend"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"start_location\": \"Palo Alto\", \"end_location\": \"Los Angeles\", \"time_period\": \"weekend\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "start_location": "Palo Alto",
+          "end_location": "Los Angeles",
+          "time_period": "weekend"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "start_location": "Palo Alto",
+          "end_location": "Los Angeles",
+          "time_period": "weekend"
+        },
+        "arguments_after_contract": {
+          "start_location": "Palo Alto",
+          "end_location": "Los Angeles",
+          "time_period": "weekend"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Provide a 5-day weather forecast for Los Angeles.",
+          "tool": "weather_forecast",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "Los Angeles",
+            "days": 5
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "Los Angeles",
+            "days": "5-day"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"Los Angeles\", \"days\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "Los Angeles",
+          "days": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "Los Angeles",
+          "days": 5
+        },
+        "arguments_after_contract": {
+          "location": "Los Angeles",
+          "days": 5
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

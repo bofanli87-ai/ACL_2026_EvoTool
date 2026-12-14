@@ -1,0 +1,77 @@
+{
+  "id": "parallel_179",
+  "arm": "base",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 731,
+  "truncated": 0,
+  "seconds": 7.4898349000013695,
+  "calls": [],
+  "error": "step_2.days source_span is not in the user query: 'past 15'",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\nWhat were the stock prices of Apple Inc. listed on NASDAQ and Microsoft Corporation listed on NYSE for the past 10 and 15 days respectively?\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"get_stock_price\",\"description\":\"Retrieve the stock price for a specific company and time frame.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"company\":{\"type\":\"string\",\"description\":\"The ticker symbol of the company.\"},\"days\":{\"type\":\"integer\",\"description\":\"Number of past days for which the stock price is required.\"},\"exchange\":{\"type\":\"string\",\"description\":\"The stock exchange where the company is listed, default is NYSE\"}},\"required\":[\"company\",\"days\"]}}]"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\n  \"plan\": [\n    {\n      \"step_id\": \"step_1\",\n      \"goal\": \"Retrieve the stock price of Apple Inc. listed on NASDAQ for the past 10 days.\",\n      \"tool\": \"get_stock_price\",\n      \"locked_args\": {\n        \"company\": \"AAPL\",\n        \"days\": 10,\n        \"exchange\": \"NASDAQ\"\n      },\n      \"omitted_args\": [],\n      \"source_spans\": {\n        \"company\": \"Apple Inc.\",\n        \"days\": \"past 10\",\n        \"exchange\": \"NASDAQ\"\n      },\n      \"argument_refs\": {},\n      \"depends_on\": []\n    },\n    {\n      \"step_id\": \"step_2\",\n      \"goal\": \"Retrieve the stock price of Microsoft Corporation listed on NYSE for the past 15 days.\",\n      \"tool\": \"get_stock_price\",\n      \"locked_args\": {\n        \"company\": \"MSFT\",\n        \"days\": 15,\n        \"exchange\": \"NYSE\"\n      },\n      \"omitted_args\": [],\n      \"source_spans\": {\n        \"company\": \"Microsoft Corporation\",\n        \"days\": \"past 15\",\n        \"exchange\": \"NYSE\"\n      },\n      \"argument_refs\": {},\n      \"depends_on\": []\n    }\n  ]\n}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Retrieve the stock price of Apple Inc. listed on NASDAQ for the past 10 days.",
+              "tool": "get_stock_price",
+              "locked_args": {
+                "company": "AAPL",
+                "days": 10,
+                "exchange": "NASDAQ"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "company": "Apple Inc.",
+                "days": "past 10",
+                "exchange": "NASDAQ"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Retrieve the stock price of Microsoft Corporation listed on NYSE for the past 15 days.",
+              "tool": "get_stock_price",
+              "locked_args": {
+                "company": "MSFT",
+                "days": 15,
+                "exchange": "NYSE"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "company": "Microsoft Corporation",
+                "days": "past 15",
+                "exchange": "NYSE"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_2.days source_span is not in the user query: 'past 15'"
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

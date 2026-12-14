@@ -1,0 +1,42 @@
+{
+  "id": "parallel_multiple_146",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 955,
+  "truncated": 0,
+  "seconds": 5.646960399999443,
+  "calls": [
+    {
+      "tool": "modify_painting",
+      "args": {
+        "size": "30x40",
+        "medium": "oil",
+        "dominant_color": "red"
+      }
+    },
+    {
+      "tool": "prediction.evolution",
+      "args": {
+        "species": "African elephant",
+        "years": 100,
+        "model": "Darwin"
+      }
+    },
+    {
+      "tool": "calculate_probability",
+      "args": {
+        "total_outcomes": 52,
+        "favorable_outcomes": 4,
+        "round_to": 3
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

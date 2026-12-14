@@ -1,0 +1,164 @@
+{
+  "id": "parallel_51",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 1552,
+  "truncated": 0,
+  "seconds": 5.163012600000002,
+  "calls": [
+    {
+      "tool": "recipe_search.find",
+      "args": {
+        "dish": "Chicken Noodle Soup"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "recipe_search.find",
+      "args": {
+        "dish": "Vegan Salad",
+        "diet": "Vegan"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Search for a Chicken Noodle Soup recipe",
+        "tool": "recipe_search.find",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "dish": "Chicken Noodle Soup"
+        },
+        "omitted_args": [
+          "diet"
+        ],
+        "source_spans": {
+          "dish": "Chicken Noodle Soup"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Search for a Vegan Salad recipe",
+        "tool": "recipe_search.find",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "dish": "Vegan Salad",
+          "diet": "Vegan"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "dish": "Vegan Salad",
+          "diet": "Vegan"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Search for a Chicken Noodle Soup recipe",
+          "tool": "recipe_search.find",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "dish": "Chicken Noodle Soup"
+          },
+          "omitted_args": [
+            "diet"
+          ],
+          "source_spans": {
+            "dish": "Chicken Noodle Soup"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"dish\": \"Chicken Noodle Soup\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "dish": "Chicken Noodle Soup"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "dish": "Chicken Noodle Soup"
+        },
+        "arguments_after_contract": {
+          "dish": "Chicken Noodle Soup"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Search for a Vegan Salad recipe",
+          "tool": "recipe_search.find",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "dish": "Vegan Salad",
+            "diet": "Vegan"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "dish": "Vegan Salad",
+            "diet": "Vegan"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"dish\": \"Vegan Salad\", \"diet\": \"Vegan\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "dish": "Vegan Salad",
+          "diet": "Vegan"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "dish": "Vegan Salad",
+          "diet": "Vegan"
+        },
+        "arguments_after_contract": {
+          "dish": "Vegan Salad",
+          "diet": "Vegan"
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "Search for a Chicken Noodle Soup recipe and a Vegan Salad recipe."
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

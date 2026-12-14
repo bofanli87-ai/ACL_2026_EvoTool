@@ -1,0 +1,315 @@
+{
+  "id": "parallel_multiple_171",
+  "arm": "base",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 3524,
+  "truncated": 0,
+  "seconds": 13.36393629999975,
+  "calls": [
+    {
+      "tool": "sports_ranking",
+      "args": {
+        "team": "New York Yankees",
+        "league": "Major League Baseball",
+        "season": 2019
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "sports_ranking",
+      "args": {
+        "team": "Los Angeles Lakers",
+        "league": "National Basketball Association",
+        "season": 2020
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "air_quality",
+      "args": {
+        "location": "Los Angeles",
+        "date": "December 25, 2020"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "air_quality",
+      "args": {
+        "location": "New York",
+        "date": "January 1, 2021"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Get the ranking of the New York Yankees in the Major League Baseball for the 2019 season",
+        "tool": "sports_ranking",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "team": "New York Yankees",
+          "league": "Major League Baseball",
+          "season": 2019
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "team": "New York Yankees",
+          "league": "Major League Baseball",
+          "season": "2019"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Check the ranking of the Los Angeles Lakers in the National Basketball Association for the 2020 season",
+        "tool": "sports_ranking",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "team": "Los Angeles Lakers",
+          "league": "National Basketball Association",
+          "season": 2020
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "team": "Los Angeles Lakers",
+          "league": "National Basketball Association",
+          "season": "2020"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Provide the air quality index for Los Angeles on December 25, 2020",
+        "tool": "air_quality",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "Los Angeles",
+          "date": "December 25, 2020"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "Los Angeles",
+          "date": "December 25, 2020"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Provide the air quality index for New York on January 1, 2021",
+        "tool": "air_quality",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "New York",
+          "date": "January 1, 2021"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "New York",
+          "date": "January 1, 2021"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Get the ranking of the New York Yankees in the Major League Baseball for the 2019 season",
+          "tool": "sports_ranking",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "team": "New York Yankees",
+            "league": "Major League Baseball",
+            "season": 2019
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "team": "New York Yankees",
+            "league": "Major League Baseball",
+            "season": "2019"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"team\": \"New York Yankees\", \"league\": \"Major League Baseball\", \"season\": 2019}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "team": "New York Yankees",
+          "league": "Major League Baseball",
+          "season": 2019
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "team": "New York Yankees",
+          "league": "Major League Baseball",
+          "season": 2019
+        },
+        "arguments_after_contract": {
+          "team": "New York Yankees",
+          "league": "Major League Baseball",
+          "season": 2019
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Check the ranking of the Los Angeles Lakers in the National Basketball Association for the 2020 season",
+          "tool": "sports_ranking",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "team": "Los Angeles Lakers",
+            "league": "National Basketball Association",
+            "season": 2020
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "team": "Los Angeles Lakers",
+            "league": "National Basketball Association",
+            "season": "2020"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"team\": \"Los Angeles Lakers\", \"league\": \"National Basketball Association\", \"season\": 2020}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "team": "Los Angeles Lakers",
+          "league": "National Basketball Association",
+          "season": 2020
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "team": "Los Angeles Lakers",
+          "league": "National Basketball Association",
+          "season": 2020
+        },
+        "arguments_after_contract": {
+          "team": "Los Angeles Lakers",
+          "league": "National Basketball Association",
+          "season": 2020
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Provide the air quality index for Los Angeles on December 25, 2020",
+          "tool": "air_quality",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "Los Angeles",
+            "date": "December 25, 2020"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "Los Angeles",
+            "date": "December 25, 2020"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"Los Angeles\", \"date\": \"December 25, 2020\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "Los Angeles",
+          "date": "December 25, 2020"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "Los Angeles",
+          "date": "December 25, 2020"
+        },
+        "arguments_after_contract": {
+          "location": "Los Angeles",
+          "date": "December 25, 2020"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Provide the air quality index for New York on January 1, 2021",
+          "tool": "air_quality",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "New York",
+            "date": "January 1, 2021"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "New York",
+            "date": "January 1, 2021"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"New York\", \"date\": \"January 1, 2021\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "New York",
+          "date": "January 1, 2021"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "New York",
+          "date": "January 1, 2021"
+        },
+        "arguments_after_contract": {
+          "location": "New York",
+          "date": "January 1, 2021"
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

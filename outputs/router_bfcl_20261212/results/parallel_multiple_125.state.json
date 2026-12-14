@@ -1,0 +1,89 @@
+{
+  "id": "parallel_multiple_125",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 956,
+  "truncated": 0,
+  "seconds": 5.462301400000342,
+  "calls": [],
+  "error": "step_1 has invalid schema bindings: [{\"field\":\"cuisine\",\"issue\":\"source_without_binding\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Can you help me plan a day out in Seattle, WA for my group of 10 friends? We are food lovers and would like to try some Seafood and Italian cuisine for lunch. Later in the evening, we are interested in attending a Concert or a Sports event. Could you find suitable restaurants and events for us?\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"restaurant.find_group\",\"description\":\"Find restaurants suitable for groups based on specified criteria such as location and cuisine.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"location\":{\"type\":\"string\",\"description\":\"The city and state, e.g. Seattle, WA\"},\"cuisine\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"Seafood\",\"Italian\",\"Indian\",\"Chinese\"]},\"description\":\"Preferred cuisine at the restaurant. Default is all if not specified.\"},\"group_size\":{\"type\":\"integer\",\"description\":\"Size of the group that the restaurant should accommodate.\"}},\"required\":[\"location\",\"group_size\"]}},{\"name\":\"events.find_event\",\"description\":\"Find events suitable for groups based on specified criteria such as location and event type.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"location\":{\"type\":\"string\",\"description\":\"The city and state, e.g. Seattle, WA\"},\"event_type\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"Concert\",\"Sports\",\"Exhibition\",\"Festival\"]},\"description\":\"Type of event. Default is all if not specified.\"},\"group_size\":{\"type\":\"integer\",\"description\":\"Size of the group that the event should accommodate.\"}},\"required\":[\"location\",\"group_size\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"\\\"Can you help me plan a day out in Seattle, WA for my group of 10 friends?\",\"We are food lovers and would like to try some Seafood and Italian cuisine for lunch.\",\"Later in the evening, we are interested in attending a Concert or a Sports event.\",\"Could you find suitable restaurants and events for us?\\\"\"],\"result_dependency_cue\":false,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Find suitable restaurants in Seattle, WA for a group of 10 friends that serve Seafood and Italian cuisine.\",\"tool\":\"restaurant.find_group\",\"locked_args\":{\"location\":\"Seattle, WA\",\"group_size\":10},\"omitted_args\":[\"cuisine\"],\"source_spans\":{\"location\":\"Seattle, WA\",\"group_size\":\"10\",\"cuisine\":\"Seafood and Italian cuisine\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Find suitable events in Seattle, WA for a group of 10 friends that are Concerts or Sports events.\",\"tool\":\"events.find_event\",\"locked_args\":{\"location\":\"Seattle, WA\",\"group_size\":10},\"omitted_args\":[\"event_type\"],\"source_spans\":{\"location\":\"Seattle, WA\",\"group_size\":\"10\",\"event_type\":\"Concert or a Sports event\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Find suitable restaurants in Seattle, WA for a group of 10 friends that serve Seafood and Italian cuisine.",
+              "tool": "restaurant.find_group",
+              "locked_args": {
+                "location": "Seattle, WA",
+                "group_size": 10
+              },
+              "omitted_args": [
+                "cuisine"
+              ],
+              "source_spans": {
+                "location": "Seattle, WA",
+                "group_size": "10",
+                "cuisine": "Seafood and Italian cuisine"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Find suitable events in Seattle, WA for a group of 10 friends that are Concerts or Sports events.",
+              "tool": "events.find_event",
+              "locked_args": {
+                "location": "Seattle, WA",
+                "group_size": 10
+              },
+              "omitted_args": [
+                "event_type"
+              ],
+              "source_spans": {
+                "location": "Seattle, WA",
+                "group_size": "10",
+                "event_type": "Concert or a Sports event"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_1 has invalid schema bindings: [{\"field\":\"cuisine\",\"issue\":\"source_without_binding\"}]"
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you help me plan a day out in Seattle, WA for my group of 10 friends?",
+      "We are food lovers and would like to try some Seafood and Italian cuisine for lunch.",
+      "Later in the evening, we are interested in attending a Concert or a Sports event.",
+      "Could you find suitable restaurants and events for us?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

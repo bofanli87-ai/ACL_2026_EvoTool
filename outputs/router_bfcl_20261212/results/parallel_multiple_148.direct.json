@@ -1,0 +1,48 @@
+{
+  "id": "parallel_multiple_148",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 662,
+  "truncated": 0,
+  "seconds": 5.730368300000919,
+  "calls": [
+    {
+      "tool": "celebrity_net_worth.get",
+      "args": {
+        "name": "Lionel Messi",
+        "currency": "EUR"
+      }
+    },
+    {
+      "tool": "celebrity_net_worth.get",
+      "args": {
+        "name": "LeBron James",
+        "currency": "GBP"
+      }
+    },
+    {
+      "tool": "calculate_bmi",
+      "args": {
+        "weight": 85,
+        "height": 180,
+        "unit": "metric"
+      }
+    },
+    {
+      "tool": "calculate_bmi",
+      "args": {
+        "weight": 200,
+        "height": 76.2,
+        "unit": "imperial"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

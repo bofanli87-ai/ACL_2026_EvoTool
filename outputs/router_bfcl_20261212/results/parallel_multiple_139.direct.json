@@ -1,0 +1,51 @@
+{
+  "id": "parallel_multiple_139",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 1260,
+  "truncated": 0,
+  "seconds": 5.940215600000101,
+  "calls": [
+    {
+      "tool": "group_dynamics.pattern",
+      "args": {
+        "total": 30,
+        "extroverts": 15,
+        "introverts": 15
+      }
+    },
+    {
+      "tool": "mix_paint_color",
+      "args": {
+        "color1": "blue",
+        "color2": "yellow",
+        "lightness": 70
+      }
+    },
+    {
+      "tool": "cooking_conversion.convert",
+      "args": {
+        "quantity": 2,
+        "from_unit": "cups",
+        "to_unit": "milliliters",
+        "item": "flour"
+      }
+    },
+    {
+      "tool": "calculate_electric_field_strength",
+      "args": {
+        "charge": 1e-06,
+        "distance": 0.02,
+        "medium": "vacuum"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

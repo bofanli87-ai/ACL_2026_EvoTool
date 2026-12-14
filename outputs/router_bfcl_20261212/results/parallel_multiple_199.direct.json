@@ -1,0 +1,42 @@
+{
+  "id": "parallel_multiple_199",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 657,
+  "truncated": 0,
+  "seconds": 4.2910132000001795,
+  "calls": [
+    {
+      "tool": "timezone.convert",
+      "args": {
+        "time": "2pm",
+        "from_timezone": "America/New_York",
+        "to_timezone": "Europe/London"
+      }
+    },
+    {
+      "tool": "timezone.convert",
+      "args": {
+        "time": "2pm",
+        "from_timezone": "America/New_York",
+        "to_timezone": "Asia/Tokyo"
+      }
+    },
+    {
+      "tool": "calculate_emission_savings",
+      "args": {
+        "energy_type": "solar",
+        "usage_duration": 12,
+        "region": "California"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

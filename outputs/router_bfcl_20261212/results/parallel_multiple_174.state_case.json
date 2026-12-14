@@ -1,0 +1,361 @@
+{
+  "id": "parallel_multiple_174",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 4489,
+  "truncated": 0,
+  "seconds": 15.543748600000981,
+  "calls": [
+    {
+      "tool": "convert_currency",
+      "args": {
+        "base_currency": "EUR",
+        "target_currency": "USD",
+        "amount": 5000
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "ecology.get_turtle_population",
+      "args": {
+        "location": "Galapagos Islands",
+        "year": 2018,
+        "species": true
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "map_service.get_directions",
+      "args": {
+        "start": "New York",
+        "end": "Los Angeles",
+        "avoid": [
+          "tolls",
+          "ferries"
+        ]
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "convert_currency",
+      "args": {
+        "base_currency": "GBP",
+        "target_currency": "JPY",
+        "amount": 3000
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Convert 5000 Euros to US dollars.",
+        "tool": "convert_currency",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "base_currency": "EUR",
+          "target_currency": "USD",
+          "amount": 5000
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "base_currency": "5000 Euros",
+          "target_currency": "US dollars",
+          "amount": "5000"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Get the population of turtles in Galapagos Islands in the year 2018, including species information.",
+        "tool": "ecology.get_turtle_population",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "Galapagos Islands",
+          "year": 2018,
+          "species": true
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "Galapagos Islands",
+          "year": "2018",
+          "species": "include the species information."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Plan a trip from New York to Los Angeles, avoiding tolls and ferries.",
+        "tool": "map_service.get_directions",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "start": "New York",
+          "end": "Los Angeles",
+          "avoid": [
+            "tolls",
+            "ferries"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "start": "New York",
+          "end": "Los Angeles",
+          "avoid": "avoid tolls and ferries."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Convert 3000 British Pounds to Japanese Yen.",
+        "tool": "convert_currency",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "base_currency": "GBP",
+          "target_currency": "JPY",
+          "amount": 3000
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "base_currency": "3000 British Pounds",
+          "target_currency": "Japanese Yen",
+          "amount": "3000"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Convert 5000 Euros to US dollars.",
+          "tool": "convert_currency",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "base_currency": "EUR",
+            "target_currency": "USD",
+            "amount": 5000
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "base_currency": "5000 Euros",
+            "target_currency": "US dollars",
+            "amount": "5000"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"base_currency\": \"EUR\", \"target_currency\": \"USD\", \"amount\": 5000}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "base_currency": "EUR",
+          "target_currency": "USD",
+          "amount": 5000
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "base_currency": "EUR",
+          "target_currency": "USD",
+          "amount": 5000
+        },
+        "arguments_after_contract": {
+          "base_currency": "EUR",
+          "target_currency": "USD",
+          "amount": 5000
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Get the population of turtles in Galapagos Islands in the year 2018, including species information.",
+          "tool": "ecology.get_turtle_population",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "Galapagos Islands",
+            "year": 2018,
+            "species": true
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "Galapagos Islands",
+            "year": "2018",
+            "species": "include the species information."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"Galapagos Islands\", \"year\": 2018, \"species\": true}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "Galapagos Islands",
+          "year": 2018,
+          "species": true
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "Galapagos Islands",
+          "year": 2018,
+          "species": true
+        },
+        "arguments_after_contract": {
+          "location": "Galapagos Islands",
+          "year": 2018,
+          "species": true
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Plan a trip from New York to Los Angeles, avoiding tolls and ferries.",
+          "tool": "map_service.get_directions",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": [
+              "tolls",
+              "ferries"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "start": "New York",
+            "end": "Los Angeles",
+            "avoid": "avoid tolls and ferries."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"start\": \"New York\", \"end\": \"Los Angeles\", \"avoid\": [\"tolls\", \"ferries\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "start": "New York",
+          "end": "Los Angeles",
+          "avoid": [
+            "tolls",
+            "ferries"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "start": "New York",
+          "end": "Los Angeles",
+          "avoid": [
+            "tolls",
+            "ferries"
+          ]
+        },
+        "arguments_after_contract": {
+          "start": "New York",
+          "end": "Los Angeles",
+          "avoid": [
+            "tolls",
+            "ferries"
+          ]
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Convert 3000 British Pounds to Japanese Yen.",
+          "tool": "convert_currency",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "base_currency": "GBP",
+            "target_currency": "JPY",
+            "amount": 3000
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "base_currency": "3000 British Pounds",
+            "target_currency": "Japanese Yen",
+            "amount": "3000"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"base_currency\": \"GBP\", \"target_currency\": \"JPY\", \"amount\": 3000}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "base_currency": "GBP",
+          "target_currency": "JPY",
+          "amount": 3000
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "base_currency": "GBP",
+          "target_currency": "JPY",
+          "amount": 3000
+        },
+        "arguments_after_contract": {
+          "base_currency": "GBP",
+          "target_currency": "JPY",
+          "amount": 3000
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Could you help me with a few tasks?",
+      "First, I need to convert 5000 Euros to US dollars.",
+      "After that, I would like to know the population of turtles in Galapagos Islands in the year 2018, and",
+      "include the species information.",
+      "Then, I need to plan a trip from New York to Los Angeles, but I want to avoid tolls and ferries.",
+      "Finally, I need to convert 3000 British Pounds to Japanese Yen.\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

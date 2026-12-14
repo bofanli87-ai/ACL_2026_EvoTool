@@ -1,0 +1,188 @@
+{
+  "id": "parallel_172",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 2896,
+  "truncated": 0,
+  "seconds": 8.110097500000848,
+  "calls": [
+    {
+      "tool": "finance.predict_future_value",
+      "args": {
+        "present_value": 5000,
+        "annual_interest_rate": 0.05,
+        "time_years": 10
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "finance.predict_future_value",
+      "args": {
+        "present_value": 7000,
+        "annual_interest_rate": 0.04,
+        "time_years": 15
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the future value of the first investment.",
+        "tool": "finance.predict_future_value",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "present_value": 5000,
+          "annual_interest_rate": 0.05,
+          "time_years": 10
+        },
+        "omitted_args": [
+          "compounding_periods_per_year"
+        ],
+        "source_spans": {
+          "present_value": "5000",
+          "annual_interest_rate": "5%",
+          "time_years": "10 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the future value of the second investment.",
+        "tool": "finance.predict_future_value",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "present_value": 7000,
+          "annual_interest_rate": 0.04,
+          "time_years": 15
+        },
+        "omitted_args": [
+          "compounding_periods_per_year"
+        ],
+        "source_spans": {
+          "present_value": "7000",
+          "annual_interest_rate": "4%",
+          "time_years": "15 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the future value of the first investment.",
+          "tool": "finance.predict_future_value",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "present_value": 5000,
+            "annual_interest_rate": 0.05,
+            "time_years": 10
+          },
+          "omitted_args": [
+            "compounding_periods_per_year"
+          ],
+          "source_spans": {
+            "present_value": "5000",
+            "annual_interest_rate": "5%",
+            "time_years": "10 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"present_value\": 5000, \"annual_interest_rate\": 0.05, \"time_years\": 10}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "present_value": 5000,
+          "annual_interest_rate": 0.05,
+          "time_years": 10
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "present_value": 5000,
+          "annual_interest_rate": 0.05,
+          "time_years": 10
+        },
+        "arguments_after_contract": {
+          "present_value": 5000,
+          "annual_interest_rate": 0.05,
+          "time_years": 10
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the future value of the second investment.",
+          "tool": "finance.predict_future_value",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "present_value": 7000,
+            "annual_interest_rate": 0.04,
+            "time_years": 15
+          },
+          "omitted_args": [
+            "compounding_periods_per_year"
+          ],
+          "source_spans": {
+            "present_value": "7000",
+            "annual_interest_rate": "4%",
+            "time_years": "15 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"present_value\": 7000, \"annual_interest_rate\": 0.04, \"time_years\": 15}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "present_value": 7000,
+          "annual_interest_rate": 0.04,
+          "time_years": 15
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "present_value": 7000,
+          "annual_interest_rate": 0.04,
+          "time_years": 15
+        },
+        "arguments_after_contract": {
+          "present_value": 7000,
+          "annual_interest_rate": 0.04,
+          "time_years": 15
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": [
+    "binding_success_01",
+    "binding_failure_02"
+  ]
+}

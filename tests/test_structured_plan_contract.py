@@ -1,6 +1,10 @@
 from __future__ import annotations
 
-from src.policy.structured_contract import PlanStepContract, enforce_plan_step
+from src.policy.structured_contract import (
+    PlanStepContract,
+    enforce_plan_step,
+    validate_plan_step_schema,
+)
 
 
 def test_locks_and_omissions_override_caller_output():
@@ -117,6 +121,23 @@ def test_invalid_contract_rejects_lock_omit_overlap():
         raise AssertionError("expected overlap validation error")
 
 
+def test_invalid_contract_rejects_lock_reference_overlap():
+    try:
+        PlanStepContract.from_dict({
+            "step_id": "step_2",
+            "goal": "use prior result",
+            "tool": "tool",
+            "locked_args": {"item": "placeholder"},
+            "argument_refs": {
+                "item": {"step_id": "step_1", "path": "output.item"},
+            },
+        })
+    except ValueError as exc:
+        assert "locked_args and argument_refs overlap" in str(exc)
+    else:
+        raise AssertionError("expected source conflict validation error")
+
+
 def test_missing_simulated_output_keeps_missing_sentinel():
     without_output = PlanStepContract.from_dict({
         "step_id": "step_1",
@@ -132,4 +153,21 @@ def test_missing_simulated_output_keeps_missing_sentinel():
     assert not without_output.has_simulated_output
     assert with_output.has_simulated_output
     assert with_output.simulated_output == {"id": "object-1"}
+
+
+def test_plan_step_schema_validation_rejects_unknown_and_bad_locked_fields():
+    step = PlanStepContract.from_dict({
+        "step_id": "step_1",
+        "goal": "set level",
+        "tool": "set_level",
+        "locked_args": {"level": "five", "invented": 1},
+    })
+    errors = validate_plan_step_schema(step, {
+        "properties": {"level": {"type": "integer"}},
+        "required": ["level"],
+    })
+    assert {item["issue"] for item in errors} == {
+        "unknown_contract_field",
+        "locked_type_mismatch",
+    }
 

@@ -1,0 +1,120 @@
+{
+  "id": "parallel_139",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 996,
+  "truncated": 0,
+  "seconds": 11.889567399999578,
+  "calls": [],
+  "error": "step_1.employee_id source_span is not in the user query: \"{'text': '12345', 'offset': 170}\"",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\nCan you use the function 'employee.fetch_data' to fetch the 'Personal Info', 'Job History', 'Payroll', and 'Attendance' data fields for an employee with the unique ID of 12345 from the company named 'Tech Solutions'? And then, can you repeat the same process for another employee with the unique ID of 67890 from the same company?\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"employee.fetch_data\",\"description\":\"Fetches the detailed data for a specific employee in a given company.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"company_name\":{\"type\":\"string\",\"description\":\"The name of the company.\"},\"employee_id\":{\"type\":\"integer\",\"description\":\"The unique ID of the employee.\"},\"data_field\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"Personal Info\",\"Job History\",\"Payroll\",\"Attendance\"]},\"description\":\"Fields of data to be fetched for the employee (Optional).\",\"default\":[\"Personal Info\"]}},\"required\":[\"company_name\",\"employee_id\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"source_literals\":[{\"text\":\"12345\",\"offset\":170},{\"text\":\"67890\",\"offset\":302}],\"schema_field_candidates\":[\"employee_id\"],\"binding_instruction\":\"For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Fetch 'Personal Info', 'Job History', 'Payroll', and 'Attendance' data for employee 12345 from 'Tech Solutions'.\",\"tool\":\"employee.fetch_data\",\"locked_args\":{\"company_name\":\"Tech Solutions\",\"employee_id\":12345,\"data_field\":[\"Personal Info\",\"Job History\",\"Payroll\",\"Attendance\"]},\"omitted_args\":[],\"source_spans\":{\"employee_id\":{\"text\":\"12345\",\"offset\":170},\"company_name\":{\"text\":\"Tech Solutions\",\"offset\":145},\"data_field\":{\"text\":\"Personal Info\",\"offset\":195},\"data_field\":{\"text\":\"Job History\",\"offset\":205},\"data_field\":{\"text\":\"Payroll\",\"offset\":215},\"data_field\":{\"text\":\"Attendance\",\"offset\":225}},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Fetch 'Personal Info', 'Job History', 'Payroll', and 'Attendance' data for employee 67890 from 'Tech Solutions'.\",\"tool\":\"employee.fetch_data\",\"locked_args\":{\"company_name\":\"Tech Solutions\",\"employee_id\":67890,\"data_field\":[\"Personal Info\",\"Job History\",\"Payroll\",\"Attendance\"]},\"omitted_args\":[],\"source_spans\":{\"employee_id\":{\"text\":\"67890\",\"offset\":302},\"company_name\":{\"text\":\"Tech Solutions\",\"offset\":145},\"data_field\":{\"text\":\"Personal Info\",\"offset\":195},\"data_field\":{\"text\":\"Job History\",\"offset\":205},\"data_field\":{\"text\":\"Payroll\",\"offset\":215},\"data_field\":{\"text\":\"Attendance\",\"offset\":225}},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Fetch 'Personal Info', 'Job History', 'Payroll', and 'Attendance' data for employee 12345 from 'Tech Solutions'.",
+              "tool": "employee.fetch_data",
+              "locked_args": {
+                "company_name": "Tech Solutions",
+                "employee_id": 12345,
+                "data_field": [
+                  "Personal Info",
+                  "Job History",
+                  "Payroll",
+                  "Attendance"
+                ]
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "employee_id": {
+                  "text": "12345",
+                  "offset": 170
+                },
+                "company_name": {
+                  "text": "Tech Solutions",
+                  "offset": 145
+                },
+                "data_field": {
+                  "text": "Attendance",
+                  "offset": 225
+                }
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Fetch 'Personal Info', 'Job History', 'Payroll', and 'Attendance' data for employee 67890 from 'Tech Solutions'.",
+              "tool": "employee.fetch_data",
+              "locked_args": {
+                "company_name": "Tech Solutions",
+                "employee_id": 67890,
+                "data_field": [
+                  "Personal Info",
+                  "Job History",
+                  "Payroll",
+                  "Attendance"
+                ]
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "employee_id": {
+                  "text": "67890",
+                  "offset": 302
+                },
+                "company_name": {
+                  "text": "Tech Solutions",
+                  "offset": 145
+                },
+                "data_field": {
+                  "text": "Attendance",
+                  "offset": 225
+                }
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_1.employee_id source_span is not in the user query: \"{'text': '12345', 'offset': 170}\""
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "12345",
+        "offset": 170
+      },
+      {
+        "text": "67890",
+        "offset": 302
+      }
+    ],
+    "schema_field_candidates": [
+      "employee_id"
+    ],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

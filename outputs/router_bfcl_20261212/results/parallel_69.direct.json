@@ -1,0 +1,32 @@
+{
+  "id": "parallel_69",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 335,
+  "truncated": 0,
+  "seconds": 2.297593900000038,
+  "calls": [
+    {
+      "tool": "calculate_triangle_area",
+      "args": {
+        "base": 10,
+        "height": 5
+      }
+    },
+    {
+      "tool": "calculate_triangle_area",
+      "args": {
+        "base": 8,
+        "height": 6
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,184 @@
+{
+  "id": "parallel_128",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 1926,
+  "truncated": 0,
+  "seconds": 6.733361000000286,
+  "calls": [
+    {
+      "tool": "average_temperature",
+      "args": {
+        "location": "New York",
+        "days": 7,
+        "temp_unit": "Fahrenheit"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "average_temperature",
+      "args": {
+        "location": "Los Angeles",
+        "days": 7,
+        "temp_unit": "Celsius"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Get the average temperature in New York for the past 7 days in Fahrenheit",
+        "tool": "average_temperature",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "New York",
+          "days": 7,
+          "temp_unit": "Fahrenheit"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "New York",
+          "days": "7 days",
+          "temp_unit": "in Fahrenheit"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Get the average temperature in Los Angeles for the past 7 days in Celsius",
+        "tool": "average_temperature",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "Los Angeles",
+          "days": 7,
+          "temp_unit": "Celsius"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "Los Angeles",
+          "days": "7 days",
+          "temp_unit": "in Celsius"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Get the average temperature in New York for the past 7 days in Fahrenheit",
+          "tool": "average_temperature",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "New York",
+            "days": 7,
+            "temp_unit": "Fahrenheit"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "New York",
+            "days": "7 days",
+            "temp_unit": "in Fahrenheit"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"New York\", \"days\": 7, \"temp_unit\": \"Fahrenheit\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "New York",
+          "days": 7,
+          "temp_unit": "Fahrenheit"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "New York",
+          "days": 7,
+          "temp_unit": "Fahrenheit"
+        },
+        "arguments_after_contract": {
+          "location": "New York",
+          "days": 7,
+          "temp_unit": "Fahrenheit"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Get the average temperature in Los Angeles for the past 7 days in Celsius",
+          "tool": "average_temperature",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "Los Angeles",
+            "days": 7,
+            "temp_unit": "Celsius"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "Los Angeles",
+            "days": "7 days",
+            "temp_unit": "in Celsius"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"Los Angeles\", \"days\": 7, \"temp_unit\": \"Celsius\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "Los Angeles",
+          "days": 7,
+          "temp_unit": "Celsius"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "Los Angeles",
+          "days": 7,
+          "temp_unit": "Celsius"
+        },
+        "arguments_after_contract": {
+          "location": "Los Angeles",
+          "days": 7,
+          "temp_unit": "Celsius"
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "What is the average temperature in New York for the past 7 days in Fahrenheit and how does it compare to the average temperature in Los Angeles for the same period in Celsius?"
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

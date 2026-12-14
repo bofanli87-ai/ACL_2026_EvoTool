@@ -64,18 +64,26 @@ class LLMClient:
             self.total_tokens += resp.usage.total_tokens or 0
         return resp.choices[0].message.content or ""
 
-    def generate_json(self, messages: list[dict[str, str]]) -> dict:
-        text = self.generate(messages, json_mode=True)
+    def generate_json(
+        self,
+        messages: list[dict[str, str]],
+        max_tokens: Optional[int] = None,
+    ) -> dict:
+        text = self.generate(messages, max_tokens=max_tokens, json_mode=True)
         return _parse_json(text)
 
-    def generate_json_with_trace(self, messages: list[dict[str, str]]) -> tuple[dict, dict]:
+    def generate_json_with_trace(
+        self,
+        messages: list[dict[str, str]],
+        max_tokens: Optional[int] = None,
+    ) -> tuple[dict, dict]:
         """Return parsed JSON plus an observational parsing trace.
 
         Policy behavior is identical to ``generate_json``.  The trace exists so
         experiment artifacts can distinguish malformed serialization from an
         otherwise valid but empty object.
         """
-        text = self.generate(messages, json_mode=True)
+        text = self.generate(messages, max_tokens=max_tokens, json_mode=True)
         parsed = _parse_json(text)
         return parsed, {
             "raw_output": text,

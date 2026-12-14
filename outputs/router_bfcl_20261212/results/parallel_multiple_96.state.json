@@ -1,0 +1,93 @@
+{
+  "id": "parallel_multiple_96",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 852,
+  "truncated": 0,
+  "seconds": 5.0465979999999035,
+  "calls": [],
+  "error": "step_1.preferences source_span is not in the user query: \"['Pet-friendly', 'Cafe Inside']\"",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Can you help me find a pet-friendly library with a cafe inside in New York City, NY and then a store in the same city that has disabled access and operates 24 hours?\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"library.find_nearby\",\"description\":\"Locate nearby libraries based on specific preferences such as being pet-friendly and having disabled access facilities.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"location\":{\"type\":\"string\",\"description\":\"The city, for example, New York City, NY\"},\"preferences\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"Pet-friendly\",\"Disabled Access\",\"24 hours\",\"Cafe Inside\"]},\"description\":\"Your preferences for the library.\"}},\"required\":[\"location\",\"preferences\"]}},{\"name\":\"store.find_nearby\",\"description\":\"Locate nearby stores based on specific preferences such as being pet-friendly and having disabled access facilities.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"location\":{\"type\":\"string\",\"description\":\"The city, for example, New York City, NY\"},\"preferences\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"Pet-friendly\",\"Disabled Access\",\"24 hours\",\"Cafe Inside\"]},\"description\":\"Your preferences for the store.\"}},\"required\":[\"location\",\"preferences\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"\\\"Can you help me find a pet-friendly library with a cafe inside in New York City, NY\",\"a store in the same city that has disabled access and operates 24 hours?\\\"\"],\"result_dependency_cue\":false,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Find a pet-friendly library with a cafe inside in New York City, NY\",\"tool\":\"library.find_nearby\",\"locked_args\":{\"location\":\"New York City, NY\",\"preferences\":[\"Pet-friendly\",\"Cafe Inside\"]},\"omitted_args\":[],\"source_spans\":{\"location\":\"New York City, NY\",\"preferences\":[\"Pet-friendly\",\"Cafe Inside\"]},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Find a store in New York City, NY that has disabled access and operates 24 hours\",\"tool\":\"store.find_nearby\",\"locked_args\":{\"location\":\"New York City, NY\",\"preferences\":[\"Disabled Access\",\"24 hours\"]},\"omitted_args\":[],\"source_spans\":{\"location\":\"New York City, NY\",\"preferences\":[\"Disabled Access\",\"24 hours\"]},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Find a pet-friendly library with a cafe inside in New York City, NY",
+              "tool": "library.find_nearby",
+              "locked_args": {
+                "location": "New York City, NY",
+                "preferences": [
+                  "Pet-friendly",
+                  "Cafe Inside"
+                ]
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "location": "New York City, NY",
+                "preferences": [
+                  "Pet-friendly",
+                  "Cafe Inside"
+                ]
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Find a store in New York City, NY that has disabled access and operates 24 hours",
+              "tool": "store.find_nearby",
+              "locked_args": {
+                "location": "New York City, NY",
+                "preferences": [
+                  "Disabled Access",
+                  "24 hours"
+                ]
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "location": "New York City, NY",
+                "preferences": [
+                  "Disabled Access",
+                  "24 hours"
+                ]
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_1.preferences source_span is not in the user query: \"['Pet-friendly', 'Cafe Inside']\""
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you help me find a pet-friendly library with a cafe inside in New York City, NY",
+      "a store in the same city that has disabled access and operates 24 hours?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

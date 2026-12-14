@@ -1,0 +1,252 @@
+{
+  "id": "parallel_multiple_126",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 2914,
+  "truncated": 0,
+  "seconds": 9.21787839999979,
+  "calls": [
+    {
+      "tool": "recipe.find",
+      "args": {
+        "mainIngredient": "chicken",
+        "ingredientLimit": 5
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "restaurant.find",
+      "args": {
+        "cuisine": "Italian",
+        "price": [
+          "mid"
+        ]
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "recipe.find",
+      "args": {
+        "mainIngredient": "beef",
+        "ingredientLimit": 7
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Find a recipe that uses chicken as the main ingredient and doesn't require more than 5 ingredients",
+        "tool": "recipe.find",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "mainIngredient": "chicken",
+          "ingredientLimit": 5
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "mainIngredient": "uses chicken as the main ingredient",
+          "ingredientLimit": "doesn't require more than 5 ingredients"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Find a restaurant that serves Italian cuisine and falls within a mid-range price",
+        "tool": "restaurant.find",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "cuisine": "Italian",
+          "price": [
+            "mid"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "cuisine": "serves Italian cuisine",
+          "price": "falls within a mid-range price"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Find another recipe that uses beef as the main ingredient and requires no more than 7 ingredients",
+        "tool": "recipe.find",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "mainIngredient": "beef",
+          "ingredientLimit": 7
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "mainIngredient": "uses beef as the main ingredient",
+          "ingredientLimit": "requires no more than 7 ingredients"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Find a recipe that uses chicken as the main ingredient and doesn't require more than 5 ingredients",
+          "tool": "recipe.find",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "mainIngredient": "chicken",
+            "ingredientLimit": 5
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "mainIngredient": "uses chicken as the main ingredient",
+            "ingredientLimit": "doesn't require more than 5 ingredients"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"mainIngredient\": \"chicken\", \"ingredientLimit\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "mainIngredient": "chicken",
+          "ingredientLimit": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "mainIngredient": "chicken",
+          "ingredientLimit": 5
+        },
+        "arguments_after_contract": {
+          "mainIngredient": "chicken",
+          "ingredientLimit": 5
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Find a restaurant that serves Italian cuisine and falls within a mid-range price",
+          "tool": "restaurant.find",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "cuisine": "Italian",
+            "price": [
+              "mid"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "cuisine": "serves Italian cuisine",
+            "price": "falls within a mid-range price"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"cuisine\": \"Italian\", \"price\": [\"mid\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "cuisine": "Italian",
+          "price": [
+            "mid"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "cuisine": "Italian",
+          "price": [
+            "mid"
+          ]
+        },
+        "arguments_after_contract": {
+          "cuisine": "Italian",
+          "price": [
+            "mid"
+          ]
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Find another recipe that uses beef as the main ingredient and requires no more than 7 ingredients",
+          "tool": "recipe.find",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "mainIngredient": "beef",
+            "ingredientLimit": 7
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "mainIngredient": "uses beef as the main ingredient",
+            "ingredientLimit": "requires no more than 7 ingredients"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"mainIngredient\": \"beef\", \"ingredientLimit\": 7}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "mainIngredient": "beef",
+          "ingredientLimit": 7
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "mainIngredient": "beef",
+          "ingredientLimit": 7
+        },
+        "arguments_after_contract": {
+          "mainIngredient": "beef",
+          "ingredientLimit": 7
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you help me find a recipe that uses chicken as the main ingredient and doesn't require more than 5 ingredients?",
+      "After that, could you",
+      "find a restaurant that serves Italian cuisine and falls within a mid-range price?",
+      "And finally, could you find another recipe that uses beef as the main ingredient and requires no more than 7 ingredients?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

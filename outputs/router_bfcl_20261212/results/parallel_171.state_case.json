@@ -1,0 +1,178 @@
+{
+  "id": "parallel_171",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 3,
+  "tokens": 2481,
+  "truncated": 0,
+  "seconds": 8.794194600000083,
+  "calls": [
+    {
+      "tool": "calculate_return_on_equity",
+      "args": {
+        "net_income": 1000000,
+        "shareholder_equity": 5000000
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "calculate_return_on_equity",
+      "args": {
+        "net_income": 2000000,
+        "shareholder_equity": 10000000
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate return on equity for the first company.",
+        "tool": "calculate_return_on_equity",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "net_income": 1000000,
+          "shareholder_equity": 5000000
+        },
+        "omitted_args": [
+          "dividends_paid"
+        ],
+        "source_spans": {
+          "net_income": "$1,000,000",
+          "shareholder_equity": "$5,000,000"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate return on equity for the second company.",
+        "tool": "calculate_return_on_equity",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "net_income": 2000000,
+          "shareholder_equity": 10000000
+        },
+        "omitted_args": [
+          "dividends_paid"
+        ],
+        "source_spans": {
+          "net_income": "$2,000,000",
+          "shareholder_equity": "$10,000,000"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate return on equity for the first company.",
+          "tool": "calculate_return_on_equity",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "net_income": 1000000,
+            "shareholder_equity": 5000000
+          },
+          "omitted_args": [
+            "dividends_paid"
+          ],
+          "source_spans": {
+            "net_income": "$1,000,000",
+            "shareholder_equity": "$5,000,000"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"net_income\": 1000000, \"shareholder_equity\": 5000000}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "net_income": 1000000,
+          "shareholder_equity": 5000000
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "net_income": 1000000,
+          "shareholder_equity": 5000000
+        },
+        "arguments_after_contract": {
+          "net_income": 1000000,
+          "shareholder_equity": 5000000
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate return on equity for the second company.",
+          "tool": "calculate_return_on_equity",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "net_income": 2000000,
+            "shareholder_equity": 10000000
+          },
+          "omitted_args": [
+            "dividends_paid"
+          ],
+          "source_spans": {
+            "net_income": "$2,000,000",
+            "shareholder_equity": "$10,000,000"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"net_income\": 2000000, \"shareholder_equity\": 10000000}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "net_income": 2000000,
+          "shareholder_equity": 10000000
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "net_income": 2000000,
+          "shareholder_equity": 10000000
+        },
+        "arguments_after_contract": {
+          "net_income": 2000000,
+          "shareholder_equity": 10000000
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you calculate the return on equity for two companies?",
+      "The first company has a net income of $1,000,000, shareholder's equity of $5,000,000, and paid dividends of $200,000.",
+      "The second company has a net income of $2,000,000, shareholder's equity of $10,000,000, but did not pay any dividends.\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

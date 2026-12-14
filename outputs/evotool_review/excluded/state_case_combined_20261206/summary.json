@@ -1,0 +1,28 @@
+{
+  "completed": 15,
+  "successes": 9,
+  "planner_valids": 15,
+  "contract_changed_episodes": 0,
+  "by_case": {
+    "bfcl_55": {
+      "successes": 0,
+      "attempts": 3
+    },
+    "bfcl_109": {
+      "successes": 3,
+      "attempts": 3
+    },
+    "bfcl_149": {
+      "successes": 3,
+      "attempts": 3
+    },
+    "bfcl_29": {
+      "successes": 3,
+      "attempts": 3
+    },
+    "bfcl_56": {
+      "successes": 0,
+      "attempts": 3
+    }
+  }
+}

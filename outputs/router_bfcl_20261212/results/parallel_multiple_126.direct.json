@@ -1,0 +1,41 @@
+{
+  "id": "parallel_multiple_126",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 524,
+  "truncated": 0,
+  "seconds": 3.322436099999777,
+  "calls": [
+    {
+      "tool": "recipe.find",
+      "args": {
+        "mainIngredient": "chicken",
+        "ingredientLimit": 5
+      }
+    },
+    {
+      "tool": "restaurant.find",
+      "args": {
+        "cuisine": "Italian",
+        "price": [
+          "mid"
+        ]
+      }
+    },
+    {
+      "tool": "recipe.find",
+      "args": {
+        "mainIngredient": "beef",
+        "ingredientLimit": 7
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

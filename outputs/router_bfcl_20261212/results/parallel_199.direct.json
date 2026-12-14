@@ -1,0 +1,50 @@
+{
+  "id": "parallel_199",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 441,
+  "truncated": 0,
+  "seconds": 4.902513800000179,
+  "calls": [
+    {
+      "tool": "get_current_weather",
+      "args": {
+        "location": "New York",
+        "include_temperature": true,
+        "include_humidity": true
+      }
+    },
+    {
+      "tool": "get_current_weather",
+      "args": {
+        "location": "Los Angeles",
+        "include_temperature": true,
+        "include_humidity": true
+      }
+    },
+    {
+      "tool": "get_current_weather",
+      "args": {
+        "location": "London",
+        "include_temperature": true,
+        "include_humidity": true
+      }
+    },
+    {
+      "tool": "get_current_weather",
+      "args": {
+        "location": "Tokyo",
+        "include_temperature": true,
+        "include_humidity": true
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

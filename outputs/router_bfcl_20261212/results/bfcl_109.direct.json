@@ -1,0 +1,42 @@
+{
+  "id": "bfcl_109",
+  "arm": "direct",
+  "split": "dev",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 441,
+  "truncated": 0,
+  "seconds": 5.0248503000000255,
+  "calls": [
+    {
+      "tool": "financials.calculate_future_value",
+      "args": {
+        "present_value": 1000,
+        "annual_interest_rate": 0.05,
+        "number_of_years": 1
+      }
+    },
+    {
+      "tool": "financials.calculate_future_value",
+      "args": {
+        "present_value": 1000,
+        "annual_interest_rate": 0.05,
+        "number_of_years": 5
+      }
+    },
+    {
+      "tool": "financials.calculate_future_value",
+      "args": {
+        "present_value": 1000,
+        "annual_interest_rate": 0.05,
+        "number_of_years": 10
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

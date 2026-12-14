@@ -1,0 +1,50 @@
+{
+  "id": "parallel_multiple_117",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 703,
+  "truncated": 0,
+  "seconds": 4.764704000000165,
+  "calls": [
+    {
+      "tool": "concert.book_ticket",
+      "args": {
+        "artist": "Taylor Swift",
+        "location": "New York",
+        "add_ons": [
+          "VIP Seating"
+        ]
+      }
+    },
+    {
+      "tool": "concert.book_ticket",
+      "args": {
+        "artist": "Ed Sheeran",
+        "location": "Los Angeles",
+        "add_ons": [
+          "Backstage Pass",
+          "Parking Pass"
+        ]
+      }
+    },
+    {
+      "tool": "festival.book_ticket",
+      "args": {
+        "festival": "Coachella",
+        "location": "Indio",
+        "add_ons": [
+          "Camping Pass",
+          "Parking Pass"
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

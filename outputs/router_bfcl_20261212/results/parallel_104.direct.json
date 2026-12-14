@@ -1,0 +1,36 @@
+{
+  "id": "parallel_104",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 466,
+  "truncated": 0,
+  "seconds": 3.7981383999999707,
+  "calls": [
+    {
+      "tool": "calculate_entropy_change",
+      "args": {
+        "initial_temp": 300,
+        "final_temp": 350,
+        "heat_capacity": 4.18,
+        "isothermal": true
+      }
+    },
+    {
+      "tool": "calculate_entropy_change",
+      "args": {
+        "initial_temp": 300,
+        "final_temp": 350,
+        "heat_capacity": 4.18,
+        "isothermal": false
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

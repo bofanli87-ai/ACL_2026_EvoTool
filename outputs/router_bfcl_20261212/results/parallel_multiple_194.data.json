@@ -1,0 +1,340 @@
+{
+  "id": "parallel_multiple_194",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 5456,
+  "truncated": 0,
+  "seconds": 15.886687399999573,
+  "calls": [
+    {
+      "tool": "plot_sine_wave",
+      "args": {
+        "start_range": 0,
+        "end_range": 10,
+        "frequency": 5,
+        "amplitude": 2,
+        "phase_shift": 1
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "random_forest.train",
+      "args": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "data": "dataset"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "soccer.get_last_match",
+      "args": {
+        "team_name": "Manchester United",
+        "include_stats": true
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "building.get_dimensions",
+      "args": {
+        "building_name": "Empire State Building",
+        "unit": "feet"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Plot a sine wave with the specified parameters.",
+        "tool": "plot_sine_wave",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "frequency": 5,
+          "start_range": 0,
+          "end_range": 10,
+          "amplitude": 2,
+          "phase_shift": 1
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "frequency": "frequency of 5 Hz",
+          "start_range": "starting from 0 radians",
+          "end_range": "ending at 10 radians",
+          "amplitude": "amplitude of 2",
+          "phase_shift": "phase shift of 1 radian"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Train a Random Forest Model on the dataset with specified parameters.",
+        "tool": "random_forest.train",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "n_estimators": 200,
+          "max_depth": 10,
+          "data": "dataset"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "n_estimators": "number of trees in the forest to 200",
+          "max_depth": "maximum depth of the tree to 10",
+          "data": "dataset"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Retrieve the last match details for Manchester United with match statistics.",
+        "tool": "soccer.get_last_match",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "team_name": "Manchester United",
+          "include_stats": true
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "team_name": "soccer club 'Manchester United'",
+          "include_stats": "include match statistics like possession, shots on target etc."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Retrieve the dimensions of the Empire State Building in feet.",
+        "tool": "building.get_dimensions",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "building_name": "Empire State Building",
+          "unit": "feet"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "building_name": "'Empire State Building'",
+          "unit": "dimensions in feet"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Plot a sine wave with the specified parameters.",
+          "tool": "plot_sine_wave",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "frequency": 5,
+            "start_range": 0,
+            "end_range": 10,
+            "amplitude": 2,
+            "phase_shift": 1
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "frequency": "frequency of 5 Hz",
+            "start_range": "starting from 0 radians",
+            "end_range": "ending at 10 radians",
+            "amplitude": "amplitude of 2",
+            "phase_shift": "phase shift of 1 radian"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"start_range\": 0, \"end_range\": 10, \"frequency\": 5, \"amplitude\": 2, \"phase_shift\": 1}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "start_range": 0,
+          "end_range": 10,
+          "frequency": 5,
+          "amplitude": 2,
+          "phase_shift": 1
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "start_range": 0,
+          "end_range": 10,
+          "frequency": 5,
+          "amplitude": 2,
+          "phase_shift": 1
+        },
+        "arguments_after_contract": {
+          "start_range": 0,
+          "end_range": 10,
+          "frequency": 5,
+          "amplitude": 2,
+          "phase_shift": 1
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Train a Random Forest Model on the dataset with specified parameters.",
+          "tool": "random_forest.train",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "n_estimators": 200,
+            "max_depth": 10,
+            "data": "dataset"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "n_estimators": "number of trees in the forest to 200",
+            "max_depth": "maximum depth of the tree to 10",
+            "data": "dataset"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"n_estimators\": 200, \"max_depth\": 10, \"data\": \"dataset\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "n_estimators": 200,
+          "max_depth": 10,
+          "data": "dataset"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "n_estimators": 200,
+          "max_depth": 10,
+          "data": "dataset"
+        },
+        "arguments_after_contract": {
+          "n_estimators": 200,
+          "max_depth": 10,
+          "data": "dataset"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Retrieve the last match details for Manchester United with match statistics.",
+          "tool": "soccer.get_last_match",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "team_name": "Manchester United",
+            "include_stats": true
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "team_name": "soccer club 'Manchester United'",
+            "include_stats": "include match statistics like possession, shots on target etc."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"team_name\": \"Manchester United\", \"include_stats\": true}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "team_name": "Manchester United",
+          "include_stats": true
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "team_name": "Manchester United",
+          "include_stats": true
+        },
+        "arguments_after_contract": {
+          "team_name": "Manchester United",
+          "include_stats": true
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Retrieve the dimensions of the Empire State Building in feet.",
+          "tool": "building.get_dimensions",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "building_name": "Empire State Building",
+            "unit": "feet"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "building_name": "'Empire State Building'",
+            "unit": "dimensions in feet"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"building_name\": \"Empire State Building\", \"unit\": \"feet\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "building_name": "Empire State Building",
+          "unit": "feet"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "building_name": "Empire State Building",
+          "unit": "feet"
+        },
+        "arguments_after_contract": {
+          "building_name": "Empire State Building",
+          "unit": "feet"
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"Could you help me with a few tasks? First, I would like to visualize a sine wave with a frequency of 5 Hz, starting from 0 radians and ending at 10 radians, with an amplitude of 2 and a phase shift of 1 radian. Secondly, I have a dataset `dataset` that I would like to train a Random Forest Model on. The dataset has 1000 rows and 20 columns, and I would like to set the number of trees in the forest to 200 and the maximum depth of the tree to 10. Thirdly, I am interested in the last match played by the soccer club 'Manchester United', and I would like to include match statistics like possession, shots on target etc. Lastly, I am curious about the dimensions of the 'Empire State Building', and I would like the dimensions in feet. Could you assist me with these?\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

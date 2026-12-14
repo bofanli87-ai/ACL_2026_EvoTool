@@ -1,0 +1,32 @@
+{
+  "id": "parallel_47",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 297,
+  "truncated": 0,
+  "seconds": 2.5930938000001333,
+  "calls": [
+    {
+      "tool": "get_team_ranking",
+      "args": {
+        "team": "Barcelona",
+        "league": "UEFA Champions League"
+      }
+    },
+    {
+      "tool": "get_team_ranking",
+      "args": {
+        "team": "Manchester United",
+        "league": "La Liga"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

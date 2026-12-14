@@ -1,0 +1,36 @@
+{
+  "name": "coarse-shared-state-pilot-v1",
+  "conditions": [
+    "no_state",
+    "coarse_state"
+  ],
+  "targets": [
+    "bfcl_55",
+    "bfcl_109",
+    "bfcl_149",
+    "bfcl_29",
+    "bfcl_56"
+  ],
+  "controls": [
+    "bfcl_44",
+    "bfcl_63",
+    "bfcl_58",
+    "bfcl_145",
+    "bfcl_27"
+  ],
+  "repeats": 3,
+  "model": "evotool-qwen3:8b",
+  "planner_max_tokens": 1536,
+  "bfcl_tool_execution": "no_execution",
+  "manual_state_fields": [
+    "request_shape",
+    "evidence_boundary",
+    "binding_policy",
+    "execution_status"
+  ],
+  "manual_values_or_tool_calls": false,
+  "inputs_sha256": {
+    "config": "5d1035e148d9c13aadc2dba0ad3922d9b34f17c272e5fc6a46e73ba0413ae207",
+    "state": "bd3d1deb4dc613920b55b3ef561ddfb4826b10a4af5e51d7e2a5a41544950761"
+  }
+}

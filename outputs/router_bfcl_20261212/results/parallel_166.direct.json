@@ -1,0 +1,45 @@
+{
+  "id": "parallel_166",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 538,
+  "truncated": 0,
+  "seconds": 4.939609500000188,
+  "calls": [
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "area": 2500,
+        "rooms": 3,
+        "year": 2000,
+        "location": "New York"
+      }
+    },
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "area": 3000,
+        "rooms": 3,
+        "year": 2005,
+        "location": "Los Angeles"
+      }
+    },
+    {
+      "tool": "predict_house_price",
+      "args": {
+        "area": 2000,
+        "rooms": 2,
+        "year": 1995,
+        "location": "Chicago"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,254 @@
+{
+  "id": "parallel_193",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 3500,
+  "truncated": 0,
+  "seconds": 16.47723660000065,
+  "calls": [
+    {
+      "tool": "send_email",
+      "args": {
+        "to": "john.doe@example.com",
+        "subject": "Project Update",
+        "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex",
+        "cc": "manager@example.com",
+        "bcc": "hr@example.com"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "send_email",
+      "args": {
+        "to": "jane.doe@example.com",
+        "subject": "Meeting Reminder",
+        "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex",
+        "cc": "assistant@example.com",
+        "bcc": "hr@example.com"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Send an email to john.doe@example.com with the subject 'Project Update' and the body content 'Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex', carbon copy to manager@example.com and blind carbon copy to hr@example.com.",
+        "tool": "send_email",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "to": "john.doe@example.com",
+          "subject": "Project Update",
+          "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex",
+          "cc": "manager@example.com",
+          "bcc": "hr@example.com"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "to": "john.doe@example.com",
+          "subject": "\"Project Update\"",
+          "body": "\"Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex\"",
+          "cc": "manager@example.com",
+          "bcc": "hr@example.com"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Send an email to jane.doe@example.com with the subject 'Meeting Reminder' and the body content 'Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex', carbon copy to assistant@example.com and blind carbon copy to hr@example.com.",
+        "tool": "send_email",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "to": "jane.doe@example.com",
+          "subject": "Meeting Reminder",
+          "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex",
+          "cc": "assistant@example.com",
+          "bcc": "hr@example.com"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "to": "jane.doe@example.com",
+          "subject": "\"Meeting Reminder\"",
+          "body": "\"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex\"",
+          "cc": "assistant@example.com",
+          "bcc": "hr@example.com"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Send an email to john.doe@example.com with the subject 'Project Update' and the body content 'Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex', carbon copy to manager@example.com and blind carbon copy to hr@example.com.",
+          "tool": "send_email",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "to": "john.doe@example.com",
+            "subject": "Project Update",
+            "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex",
+            "cc": "manager@example.com",
+            "bcc": "hr@example.com"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "to": "john.doe@example.com",
+            "subject": "\"Project Update\"",
+            "body": "\"Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex\"",
+            "cc": "manager@example.com",
+            "bcc": "hr@example.com"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"to\": \"john.doe@example.com\", \"subject\": \"Project Update\", \"body\": \"Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex\", \"cc\": \"manager@example.com\", \"bcc\": \"hr@example.com\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "to": "john.doe@example.com",
+          "subject": "Project Update",
+          "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex",
+          "cc": "manager@example.com",
+          "bcc": "hr@example.com"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "to": "john.doe@example.com",
+          "subject": "Project Update",
+          "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex",
+          "cc": "manager@example.com",
+          "bcc": "hr@example.com"
+        },
+        "arguments_after_contract": {
+          "to": "john.doe@example.com",
+          "subject": "Project Update",
+          "body": "Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex",
+          "cc": "manager@example.com",
+          "bcc": "hr@example.com"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Send an email to jane.doe@example.com with the subject 'Meeting Reminder' and the body content 'Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex', carbon copy to assistant@example.com and blind carbon copy to hr@example.com.",
+          "tool": "send_email",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "to": "jane.doe@example.com",
+            "subject": "Meeting Reminder",
+            "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex",
+            "cc": "assistant@example.com",
+            "bcc": "hr@example.com"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "to": "jane.doe@example.com",
+            "subject": "\"Meeting Reminder\"",
+            "body": "\"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex\"",
+            "cc": "assistant@example.com",
+            "bcc": "hr@example.com"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"to\": \"jane.doe@example.com\", \"subject\": \"Meeting Reminder\", \"body\": \"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex\", \"cc\": \"assistant@example.com\", \"bcc\": \"hr@example.com\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "to": "jane.doe@example.com",
+          "subject": "Meeting Reminder",
+          "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex",
+          "cc": "assistant@example.com",
+          "bcc": "hr@example.com"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "to": "jane.doe@example.com",
+          "subject": "Meeting Reminder",
+          "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex",
+          "cc": "assistant@example.com",
+          "bcc": "hr@example.com"
+        },
+        "arguments_after_contract": {
+          "to": "jane.doe@example.com",
+          "subject": "Meeting Reminder",
+          "body": "Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex",
+          "cc": "assistant@example.com",
+          "bcc": "hr@example.com"
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "john.doe@example.com",
+        "offset": 41
+      },
+      {
+        "text": "\"Project Update\"",
+        "offset": 79
+      },
+      {
+        "text": "\"Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex\"",
+        "offset": 117
+      },
+      {
+        "text": "manager@example.com",
+        "offset": 267
+      },
+      {
+        "text": "hr@example.com",
+        "offset": 325
+      },
+      {
+        "text": "jane.doe@example.com",
+        "offset": 405
+      },
+      {
+        "text": "\"Meeting Reminder\"",
+        "offset": 443
+      },
+      {
+        "text": "\"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex\"",
+        "offset": 483
+      },
+      {
+        "text": "assistant@example.com",
+        "offset": 614
+      },
+      {
+        "text": "hr@example.com",
+        "offset": 674
+      }
+    ],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

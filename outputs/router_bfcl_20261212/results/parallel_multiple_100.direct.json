@@ -1,0 +1,48 @@
+{
+  "id": "parallel_multiple_100",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 615,
+  "truncated": 0,
+  "seconds": 4.901165799999944,
+  "calls": [
+    {
+      "tool": "stock_forecast",
+      "args": {
+        "company": "Apple Inc.",
+        "days": 30,
+        "model": "ARIMA"
+      }
+    },
+    {
+      "tool": "stock_forecast",
+      "args": {
+        "company": "Microsoft Corporation",
+        "days": 45,
+        "model": "LSTM"
+      }
+    },
+    {
+      "tool": "weather_forecast",
+      "args": {
+        "location": "New York City",
+        "days": 7
+      }
+    },
+    {
+      "tool": "weather_forecast",
+      "args": {
+        "location": "Los Angeles",
+        "days": 14
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

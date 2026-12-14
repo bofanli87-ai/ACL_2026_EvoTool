@@ -1,0 +1,1 @@
+{"arm": "router", "calls": [{"args": {"ref": "R-68451-2"}, "tool": "offer.hold"}], "decision": ["state", "history supplied"], "fallback": false, "id": "challenge_116", "protocol": "127d82c60869ff4da67a697c8af833e9560430b1c795ade17bca0bdc21b9c690", "success": false, "usage": {"requests": 2, "seconds": 2.6665781000006064, "tokens": 669}}

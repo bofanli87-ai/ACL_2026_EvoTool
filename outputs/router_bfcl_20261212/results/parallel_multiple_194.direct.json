@@ -1,0 +1,50 @@
+{
+  "id": "parallel_multiple_194",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 1118,
+  "truncated": 0,
+  "seconds": 5.504576100000122,
+  "calls": [
+    {
+      "tool": "plot_sine_wave",
+      "args": {
+        "start_range": 0,
+        "end_range": 10,
+        "frequency": 5,
+        "amplitude": 2,
+        "phase_shift": 1
+      }
+    },
+    {
+      "tool": "random_forest.train",
+      "args": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "data": "dataset"
+      }
+    },
+    {
+      "tool": "soccer.get_last_match",
+      "args": {
+        "team_name": "Manchester United",
+        "include_stats": true
+      }
+    },
+    {
+      "tool": "building.get_dimensions",
+      "args": {
+        "building_name": "Empire State Building",
+        "unit": "feet"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,161 @@
+{
+  "id": "parallel_158",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 3,
+  "tokens": 1687,
+  "truncated": 0,
+  "seconds": 5.795206700000108,
+  "calls": [
+    {
+      "tool": "random.normalvariate",
+      "args": {
+        "mu": 5,
+        "sigma": 2
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "random.normalvariate",
+      "args": {
+        "mu": 10,
+        "sigma": 3
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Generate two random numbers from a normal distribution with a mean of 5 and a standard deviation of 2.",
+        "tool": "random.normalvariate",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "mu": 5,
+          "sigma": 2
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "mu": "mean of 5",
+          "sigma": "standard deviation of 2"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Generate two random numbers from a normal distribution with a mean of 10 and a standard deviation of 3.",
+        "tool": "random.normalvariate",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "mu": 10,
+          "sigma": 3
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "mu": "mean of 10",
+          "sigma": "standard deviation of 3"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Generate two random numbers from a normal distribution with a mean of 5 and a standard deviation of 2.",
+          "tool": "random.normalvariate",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "mu": 5,
+            "sigma": 2
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "mu": "mean of 5",
+            "sigma": "standard deviation of 2"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"mu\": 5, \"sigma\": 2}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "mu": 5,
+          "sigma": 2
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "mu": 5,
+          "sigma": 2
+        },
+        "arguments_after_contract": {
+          "mu": 5,
+          "sigma": 2
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Generate two random numbers from a normal distribution with a mean of 10 and a standard deviation of 3.",
+          "tool": "random.normalvariate",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "mu": 10,
+            "sigma": 3
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "mu": "mean of 10",
+            "sigma": "standard deviation of 3"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"mu\": 10, \"sigma\": 3}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "mu": 10,
+          "sigma": 3
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "mu": 10,
+          "sigma": 3
+        },
+        "arguments_after_contract": {
+          "mu": 10,
+          "sigma": 3
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

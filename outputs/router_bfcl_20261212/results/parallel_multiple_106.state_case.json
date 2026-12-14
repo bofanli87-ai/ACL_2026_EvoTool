@@ -1,0 +1,118 @@
+{
+  "id": "parallel_multiple_106",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1144,
+  "truncated": 0,
+  "seconds": 8.928594500001054,
+  "calls": [],
+  "error": "step_2 has invalid schema bindings: [{\"field\":\"time_period\",\"issue\":\"source_without_binding\"}]",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Can you help me plan my upcoming trip? I need to know the estimated traffic from my home in San Francisco to my office in Palo Alto on a typical weekday. Also, I'm curious about the distance between these two locations. Furthermore, I'm planning a weekend getaway to Los Angeles, so I'd like to know the traffic estimate from Palo Alto to Los Angeles for the coming weekend. Lastly, could you provide me with a 5-day weather forecast for Los Angeles?\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"calculate_distance\",\"description\":\"Calculate distance between two locations.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"start_point\":{\"type\":\"string\",\"description\":\"Starting point of the journey.\"},\"end_point\":{\"type\":\"string\",\"description\":\"Ending point of the journey.\"}},\"required\":[\"start_point\",\"end_point\"]}},{\"name\":\"weather_forecast\",\"description\":\"Retrieve a weather forecast for a specific location and time frame.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"location\":{\"type\":\"string\",\"description\":\"The city that you want to get the weather for.\"},\"days\":{\"type\":\"integer\",\"description\":\"Number of days for the forecast.\"}},\"required\":[\"location\",\"days\"]}},{\"name\":\"traffic_estimate\",\"description\":\"Estimate traffic from one location to another for a specific time period.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"start_location\":{\"type\":\"string\",\"description\":\"Starting location for the journey.\"},\"end_location\":{\"type\":\"string\",\"description\":\"Ending location for the journey.\"},\"time_period\":{\"type\":\"string\",\"description\":\"Specify a time frame to estimate the traffic, 'now' for current, 'weekend' for the coming weekend. Default is 'now'.\"}},\"required\":[\"start_location\",\"end_location\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"\\\"Can you help me plan my upcoming trip?\",\"I need to know the estimated traffic from my home in San Francisco to my office in Palo Alto on a typical weekday.\",\"Also, I'm curious about the distance between these two locations.\",\"Furthermore, I'm planning a weekend getaway to Los Angeles, so I'd like to know the traffic estimate from Palo Alto to Los Angeles for the coming weekend.\",\"Lastly, could you provide me with a 5-day weather forecast for Los Angeles?\\\"\"],\"result_dependency_cue\":false,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Calculate the distance between San Francisco and Palo Alto.\",\"tool\":\"calculate_distance\",\"locked_args\":{\"start_point\":\"San Francisco\",\"end_point\":\"Palo Alto\"},\"omitted_args\":[],\"source_spans\":{\"start_point\":\"my home in San Francisco\",\"end_point\":\"my office in Palo Alto\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Estimate traffic from San Francisco to Palo Alto on a typical weekday.\",\"tool\":\"traffic_estimate\",\"locked_args\":{\"start_location\":\"San Francisco\",\"end_location\":\"Palo Alto\"},\"omitted_args\":[],\"source_spans\":{\"start_location\":\"my home in San Francisco\",\"end_location\":\"my office in Palo Alto\",\"time_period\":\"on a typical weekday\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Estimate traffic from Palo Alto to Los Angeles for the coming weekend.\",\"tool\":\"traffic_estimate\",\"locked_args\":{\"start_location\":\"Palo Alto\",\"end_location\":\"Los Angeles\"},\"omitted_args\":[],\"source_spans\":{\"start_location\":\"Palo Alto\",\"end_location\":\"Los Angeles\",\"time_period\":\"for the coming weekend\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_4\",\"goal\":\"Provide a 5-day weather forecast for Los Angeles.\",\"tool\":\"weather_forecast\",\"locked_args\":{\"location\":\"Los Angeles\",\"days\":5},\"omitted_args\":[],\"source_spans\":{\"location\":\"Los Angeles\",\"days\":\"5-day\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Calculate the distance between San Francisco and Palo Alto.",
+              "tool": "calculate_distance",
+              "locked_args": {
+                "start_point": "San Francisco",
+                "end_point": "Palo Alto"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "start_point": "my home in San Francisco",
+                "end_point": "my office in Palo Alto"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Estimate traffic from San Francisco to Palo Alto on a typical weekday.",
+              "tool": "traffic_estimate",
+              "locked_args": {
+                "start_location": "San Francisco",
+                "end_location": "Palo Alto"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "start_location": "my home in San Francisco",
+                "end_location": "my office in Palo Alto",
+                "time_period": "on a typical weekday"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Estimate traffic from Palo Alto to Los Angeles for the coming weekend.",
+              "tool": "traffic_estimate",
+              "locked_args": {
+                "start_location": "Palo Alto",
+                "end_location": "Los Angeles"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "start_location": "Palo Alto",
+                "end_location": "Los Angeles",
+                "time_period": "for the coming weekend"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_4",
+              "goal": "Provide a 5-day weather forecast for Los Angeles.",
+              "tool": "weather_forecast",
+              "locked_args": {
+                "location": "Los Angeles",
+                "days": 5
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "location": "Los Angeles",
+                "days": "5-day"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_2 has invalid schema bindings: [{\"field\":\"time_period\",\"issue\":\"source_without_binding\"}]"
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you help me plan my upcoming trip?",
+      "I need to know the estimated traffic from my home in San Francisco to my office in Palo Alto on a typical weekday.",
+      "Also, I'm curious about the distance between these two locations.",
+      "Furthermore, I'm planning a weekend getaway to Los Angeles, so I'd like to know the traffic estimate from Palo Alto to Los Angeles for the coming weekend.",
+      "Lastly, could you provide me with a 5-day weather forecast for Los Angeles?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

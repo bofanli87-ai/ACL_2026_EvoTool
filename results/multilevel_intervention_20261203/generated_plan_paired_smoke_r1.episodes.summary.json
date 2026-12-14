@@ -1,0 +1,137 @@
+{
+  "post_hoc_case_specific_pilot": true,
+  "automatic_generalization_claim": false,
+  "model": "evotool-qwen3:8b",
+  "state_mode": "query_anchor",
+  "repeats": 1,
+  "results": {
+    "bfcl_55": {
+      "generated_plan_prompt_only": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 1,
+        "caller_successes_before_contract": 1,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      },
+      "generated_plan_contract": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 1,
+        "caller_successes_before_contract": 1,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      }
+    },
+    "bfcl_109": {
+      "generated_plan_prompt_only": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 1,
+        "caller_successes_before_contract": 1,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      },
+      "generated_plan_contract": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 1,
+        "caller_successes_before_contract": 1,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      }
+    },
+    "bfcl_149": {
+      "generated_plan_prompt_only": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {
+          "other_validation": 1
+        }
+      },
+      "generated_plan_contract": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {
+          "other_validation": 1
+        }
+      }
+    },
+    "bfcl_29": {
+      "generated_plan_prompt_only": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 1,
+        "caller_successes_before_contract": 1,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      },
+      "generated_plan_contract": {
+        "successes": 1,
+        "attempts": 1,
+        "contract_accepts": 1,
+        "planner_valids": 1,
+        "caller_successes_before_contract": 1,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {}
+      }
+    },
+    "bfcl_56": {
+      "generated_plan_prompt_only": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {
+          "grounding": 1
+        }
+      },
+      "generated_plan_contract": {
+        "successes": 0,
+        "attempts": 1,
+        "contract_accepts": 0,
+        "planner_valids": 0,
+        "caller_successes_before_contract": 0,
+        "contract_changed_episodes": 0,
+        "contract_rescues": 0,
+        "contract_regressions": 0,
+        "planner_error_types": {
+          "grounding": 1
+        }
+      }
+    }
+  }
+}

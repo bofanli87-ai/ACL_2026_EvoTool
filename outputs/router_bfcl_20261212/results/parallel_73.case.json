@@ -1,0 +1,177 @@
+{
+  "id": "parallel_73",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 3,
+  "tokens": 2010,
+  "truncated": 0,
+  "seconds": 9.358470400000442,
+  "calls": [
+    {
+      "tool": "calculus.derivative",
+      "args": {
+        "function": "3x^2 + 2x - 1",
+        "value": 5,
+        "function_variable": "x"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "calculus.derivative",
+      "args": {
+        "function": "4y^3 - 3y^2 + 2y - 1",
+        "value": 3,
+        "function_variable": "y"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Compute the derivative of the function 3x^2 + 2x - 1 at the value 5.",
+        "tool": "calculus.derivative",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "function": "3x^2 + 2x - 1",
+          "value": 5,
+          "function_variable": "x"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "function": "3x^2 + 2x - 1",
+          "value": "5",
+          "function_variable": "x"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Compute the derivative of the function 4y^3 - 3y^2 + 2y - 1 at the value 3.",
+        "tool": "calculus.derivative",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "function": "4y^3 - 3y^2 + 2y - 1",
+          "value": 3,
+          "function_variable": "y"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "function": "4y^3 - 3y^2 + 2y - 1",
+          "value": "3",
+          "function_variable": "y"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Compute the derivative of the function 3x^2 + 2x - 1 at the value 5.",
+          "tool": "calculus.derivative",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "function": "3x^2 + 2x - 1",
+            "value": 5,
+            "function_variable": "x"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "function": "3x^2 + 2x - 1",
+            "value": "5",
+            "function_variable": "x"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"function\": \"3x^2 + 2x - 1\", \"value\": 5, \"function_variable\": \"x\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "function": "3x^2 + 2x - 1",
+          "value": 5,
+          "function_variable": "x"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "function": "3x^2 + 2x - 1",
+          "value": 5,
+          "function_variable": "x"
+        },
+        "arguments_after_contract": {
+          "function": "3x^2 + 2x - 1",
+          "value": 5,
+          "function_variable": "x"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Compute the derivative of the function 4y^3 - 3y^2 + 2y - 1 at the value 3.",
+          "tool": "calculus.derivative",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "function": "4y^3 - 3y^2 + 2y - 1",
+            "value": 3,
+            "function_variable": "y"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "function": "4y^3 - 3y^2 + 2y - 1",
+            "value": "3",
+            "function_variable": "y"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"function\": \"4y^3 - 3y^2 + 2y - 1\", \"value\": 3, \"function_variable\": \"y\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "function": "4y^3 - 3y^2 + 2y - 1",
+          "value": 3,
+          "function_variable": "y"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "function": "4y^3 - 3y^2 + 2y - 1",
+          "value": 3,
+          "function_variable": "y"
+        },
+        "arguments_after_contract": {
+          "function": "4y^3 - 3y^2 + 2y - 1",
+          "value": 3,
+          "function_variable": "y"
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

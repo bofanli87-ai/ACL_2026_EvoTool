@@ -1,0 +1,213 @@
+{
+  "id": "bfcl_63",
+  "arm": "data",
+  "split": "dev",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 2658,
+  "truncated": 0,
+  "seconds": 8.043612299999836,
+  "calls": [
+    {
+      "tool": "kinematics.calculate_final_speed",
+      "args": {
+        "initial_speed": 5,
+        "acceleration": 2,
+        "time": 10
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "kinematics.calculate_displacement",
+      "args": {
+        "initial_speed": 5,
+        "acceleration": 2,
+        "time": 10
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the final speed of the car.",
+        "tool": "kinematics.calculate_final_speed",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "initial_speed": 5,
+          "acceleration": 2,
+          "time": 10
+        },
+        "omitted_args": [
+          "rounding"
+        ],
+        "source_spans": {
+          "initial_speed": "5 m/s",
+          "acceleration": "2 m/s^2",
+          "time": "10 seconds"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the displacement of the car.",
+        "tool": "kinematics.calculate_displacement",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "initial_speed": 5,
+          "acceleration": 2,
+          "time": 10
+        },
+        "omitted_args": [
+          "rounding"
+        ],
+        "source_spans": {
+          "initial_speed": "5 m/s",
+          "acceleration": "2 m/s^2",
+          "time": "10 seconds"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the final speed of the car.",
+          "tool": "kinematics.calculate_final_speed",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "initial_speed": 5,
+            "acceleration": 2,
+            "time": 10
+          },
+          "omitted_args": [
+            "rounding"
+          ],
+          "source_spans": {
+            "initial_speed": "5 m/s",
+            "acceleration": "2 m/s^2",
+            "time": "10 seconds"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"initial_speed\": 5.0, \"acceleration\": 2.0, \"time\": 10.0}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "initial_speed": 5.0,
+          "acceleration": 2.0,
+          "time": 10.0
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "initial_speed": 5,
+          "acceleration": 2,
+          "time": 10
+        },
+        "arguments_after_contract": {
+          "initial_speed": 5,
+          "acceleration": 2,
+          "time": 10
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the displacement of the car.",
+          "tool": "kinematics.calculate_displacement",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "initial_speed": 5,
+            "acceleration": 2,
+            "time": 10
+          },
+          "omitted_args": [
+            "rounding"
+          ],
+          "source_spans": {
+            "initial_speed": "5 m/s",
+            "acceleration": "2 m/s^2",
+            "time": "10 seconds"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"initial_speed\": 5, \"acceleration\": 2, \"time\": 10}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "initial_speed": 5,
+          "acceleration": 2,
+          "time": 10
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "initial_speed": 5,
+          "acceleration": 2,
+          "time": 10
+        },
+        "arguments_after_contract": {
+          "initial_speed": 5,
+          "acceleration": 2,
+          "time": 10
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"A car is traveling on a straight road. At the start, it has an initial speed of 5 m/s. Suddenly, the driver sees a traffic light turning red in the distance and starts to accelerate at a rate of 2 m/s^2. The driver keeps this acceleration for 10 seconds. Can you calculate the displacement of the car during this time? Also, what is the final speed of the car after this 10 seconds? Please round off your answers to 2 decimal places.\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [
+      "time"
+    ],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [
+    {
+      "tool": "kinematics.calculate_final_speed",
+      "field": "time",
+      "source_span": "10 seconds",
+      "before": 10,
+      "after": 10,
+      "checked": false
+    },
+    {
+      "tool": "kinematics.calculate_displacement",
+      "field": "time",
+      "source_span": "10 seconds",
+      "before": 10,
+      "after": 10,
+      "checked": false
+    }
+  ],
+  "case_ids": []
+}

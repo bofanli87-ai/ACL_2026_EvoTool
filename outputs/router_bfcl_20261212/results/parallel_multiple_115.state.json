@@ -1,0 +1,101 @@
+{
+  "id": "parallel_multiple_115",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 981,
+  "truncated": 0,
+  "seconds": 6.801093799998853,
+  "calls": [],
+  "error": "step_1.type source_span is not in the user query: '\"modern art installation\"'",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\n\"Can you help me plan my trip to New York? I would like to visit a modern art installation, a park with a playground and a picnic area, and a popular monument. Could you find these for me?\"\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"artwork_search.find\",\"description\":\"Search for artworks based on type and location.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"type\":{\"type\":\"string\",\"description\":\"Type of the artwork. E.g., painting, sculpture, installation.\"},\"location\":{\"type\":\"string\",\"description\":\"Location or city where the artwork is.\"},\"era\":{\"type\":\"string\",\"description\":\"Time period of the artwork, can be 'contemporary', 'modern', 'renaissance', etc. Default is 'contemporary' if not specified.\",\"optional\":\"True\"}},\"required\":[\"type\",\"location\"]}},{\"name\":\"park_search.find\",\"description\":\"Search for parks based on facilities and location.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"facilities\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"List of facilities in the park.\"},\"location\":{\"type\":\"string\",\"description\":\"Location or city where the park is.\"}},\"required\":[\"facilities\",\"location\"]}},{\"name\":\"tourist_attraction.find\",\"description\":\"Search for tourist attractions based on type and location.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"attractionType\":{\"type\":\"string\",\"description\":\"Type of the attraction. E.g., monument, museum, park.\"},\"location\":{\"type\":\"string\",\"description\":\"Location or city where the attraction is.\"}},\"required\":[\"attractionType\",\"location\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"\\\"Can you help me plan my trip to New York?\",\"I would like to visit a modern art installation, a park with a playground and a picnic area, and a popular monument.\",\"Could you find these for me?\\\"\"],\"result_dependency_cue\":false,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Find a modern art installation in New York.\",\"tool\":\"artwork_search.find\",\"locked_args\":{\"type\":\"modern art installation\",\"location\":\"New York\"},\"omitted_args\":[],\"source_spans\":{\"type\":\"\\\"modern art installation\\\"\",\"location\":\"\\\"New York\\\"\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Find a park in New York with a playground and a picnic area.\",\"tool\":\"park_search.find\",\"locked_args\":{\"facilities\":[\"playground\",\"picnic area\"],\"location\":\"New York\"},\"omitted_args\":[],\"source_spans\":{\"facilities\":\"\\\"playground and a picnic area\\\"\",\"location\":\"\\\"New York\\\"\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Find a popular monument in New York.\",\"tool\":\"tourist_attraction.find\",\"locked_args\":{\"attractionType\":\"monument\",\"location\":\"New York\"},\"omitted_args\":[],\"source_spans\":{\"attractionType\":\"\\\"popular monument\\\"\",\"location\":\"\\\"New York\\\"\"},\"argument_refs\":{},\"depends_on\":[]}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Find a modern art installation in New York.",
+              "tool": "artwork_search.find",
+              "locked_args": {
+                "type": "modern art installation",
+                "location": "New York"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "type": "\"modern art installation\"",
+                "location": "\"New York\""
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Find a park in New York with a playground and a picnic area.",
+              "tool": "park_search.find",
+              "locked_args": {
+                "facilities": [
+                  "playground",
+                  "picnic area"
+                ],
+                "location": "New York"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "facilities": "\"playground and a picnic area\"",
+                "location": "\"New York\""
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Find a popular monument in New York.",
+              "tool": "tourist_attraction.find",
+              "locked_args": {
+                "attractionType": "monument",
+                "location": "New York"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "attractionType": "\"popular monument\"",
+                "location": "\"New York\""
+              },
+              "argument_refs": {},
+              "depends_on": []
+            }
+          ]
+        },
+        "canonicalization_edits": [],
+        "validation_error": "step_1.type source_span is not in the user query: '\"modern art installation\"'"
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you help me plan my trip to New York?",
+      "I would like to visit a modern art installation, a park with a playground and a picnic area, and a popular monument.",
+      "Could you find these for me?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

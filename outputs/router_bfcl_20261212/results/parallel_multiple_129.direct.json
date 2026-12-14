@@ -1,0 +1,52 @@
+{
+  "id": "parallel_multiple_129",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 747,
+  "truncated": 0,
+  "seconds": 6.107077200000276,
+  "calls": [
+    {
+      "tool": "currency_exchange.convert",
+      "args": {
+        "amount": 5000,
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "live_conversion": true
+      }
+    },
+    {
+      "tool": "currency_exchange.convert",
+      "args": {
+        "amount": 3000,
+        "from_currency": "EUR",
+        "to_currency": "GBP",
+        "live_conversion": false
+      }
+    },
+    {
+      "tool": "unit_conversion.convert",
+      "args": {
+        "value": 100,
+        "from_unit": "kilometer",
+        "to_unit": "mile"
+      }
+    },
+    {
+      "tool": "unit_conversion.convert",
+      "args": {
+        "value": 75,
+        "from_unit": "kilogram",
+        "to_unit": "pound"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "parallel_multiple_143",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 671,
+  "truncated": 0,
+  "seconds": 3.4521833999997398,
+  "calls": [
+    {
+      "tool": "math.factorial",
+      "args": {
+        "number": 7
+      }
+    },
+    {
+      "tool": "find_flute",
+      "args": {
+        "brand": "Yamaha",
+        "specs": [
+          "open hole",
+          "silver headjoint"
+        ]
+      }
+    },
+    {
+      "tool": "calculate_genotype_frequency",
+      "args": {
+        "allele_frequency": 0.6,
+        "genotype": "AA"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

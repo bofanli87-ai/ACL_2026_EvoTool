@@ -1,0 +1,54 @@
+{
+  "id": "parallel_123",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 439,
+  "truncated": 0,
+  "seconds": 5.328227999999854,
+  "calls": [
+    {
+      "tool": "generate_DNA_sequence",
+      "args": {
+        "length": 500,
+        "preferences": [
+          "A"
+        ]
+      }
+    },
+    {
+      "tool": "generate_DNA_sequence",
+      "args": {
+        "length": 500,
+        "preferences": [
+          "T"
+        ]
+      }
+    },
+    {
+      "tool": "generate_DNA_sequence",
+      "args": {
+        "length": 500,
+        "preferences": [
+          "C"
+        ]
+      }
+    },
+    {
+      "tool": "generate_DNA_sequence",
+      "args": {
+        "length": 500,
+        "preferences": [
+          "G"
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,38 @@
+{
+  "name": "coarse-state-plus-v4-combined-cases-v1",
+  "cases": [
+    "bfcl_55",
+    "bfcl_109",
+    "bfcl_149",
+    "bfcl_29",
+    "bfcl_56"
+  ],
+  "repeats": 3,
+  "condition": "coarse_state_plus_v4_combined",
+  "model": "evotool-qwen3:8b",
+  "temperature": 0.0,
+  "planner_max_tokens": 1536,
+  "bfcl_tool_execution": "no_execution",
+  "automatic_planstep": true,
+  "caller_schema": true,
+  "runtime_contract": true,
+  "manual_state": true,
+  "manual_case_routing": true,
+  "cases_in_planner_and_caller": true,
+  "state_in_planner_and_caller": true,
+  "inputs_sha256": {
+    "tmp\\evotool_latest_audit\\scripts\\run_bfcl_state_case_combined.py": "6b7ca2f47df61b6196f011a098c474caf03ed224dad95640d2b5d2b070cd2d5f",
+    "tmp\\evotool_latest_audit\\scripts\\run_bfcl_coarse_shared_state_pilot.py": "10b85a9c0039a961698accdceb98aa8156b21cc3110f1f17fc5c9486d02fd602",
+    "tmp\\evotool_latest_audit\\scripts\\run_bfcl_multilevel_interventions.py": "74efbeed25069f0a8bb195518e506d0adf72e025a360dc4e5d8342bcdcf90785",
+    "tmp\\evotool_latest_audit\\src\\policy\\shared_state.py": "1e164eddea8a7b013d9781afd3e1a951f9c8b83101ade254f71abd7b51b90843",
+    "tmp\\evotool_latest_audit\\src\\policy\\structured_contract.py": "2d378198018c71771498c42b940a06630106a0b39affee0c6eed80262b132362",
+    "tmp\\evotool_latest_audit\\src\\policy\\modules.py": "fd59c9a5e22079506afebeb05c168e072b946a5360829c2c1923ad997cbab6f7",
+    "tmp\\evotool_latest_audit\\src\\llm\\client.py": "f0523009b5e77ac21c43b905930b997fb249c498ad1035b883f35c159d2bf437",
+    "tmp\\evotool_latest_audit\\configs\\bfcl_aligned_evolution.yaml": "5d1035e148d9c13aadc2dba0ad3922d9b34f17c272e5fc6a46e73ba0413ae207",
+    "tmp\\evotool_latest_audit\\experiments\\multilevel_intervention\\coarse_shared_state.json": "bd3d1deb4dc613920b55b3ef561ddfb4826b10a4af5e51d7e2a5a41544950761",
+    "outputs\\case_library_v4\\run_experiment.py": "dbe24740fca5ad646445bf0c5aa55c18044541bb226c521f76aec4afa0834943",
+    "outputs\\case_library_v4\\selection_manifest.json": "ca7ead25b2b5be67ee40f071c0b7e5c4a21fbf0ac9adcff4622ed748e43f88f6",
+    "outputs\\case_library_v4\\failure_cases.jsonl": "b5d6fe71876656bc0d6fb31754358e9f12139e28a4991199574bc972cb8f62eb",
+    "outputs\\case_library_v4\\success_cases.jsonl": "c5e68e40e519b16800cf869da52fff449e110a21a57decdc06650132d124aa8e"
+  }
+}

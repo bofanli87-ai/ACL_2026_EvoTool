@@ -1,0 +1,40 @@
+{
+  "id": "parallel_57",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 619,
+  "truncated": 0,
+  "seconds": 5.214587000000392,
+  "calls": [
+    {
+      "tool": "hotel_booking.book",
+      "args": {
+        "hotel_name": "Sheraton Hotel",
+        "location": "New York",
+        "check_in": "2022-05-01",
+        "check_out": "2022-05-05",
+        "adults": 2,
+        "children": 1
+      }
+    },
+    {
+      "tool": "hotel_booking.book",
+      "args": {
+        "hotel_name": "Marriott",
+        "location": "Los Angeles",
+        "check_in": "2022-06-01",
+        "check_out": "2022-06-10",
+        "adults": 1,
+        "children": 2
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

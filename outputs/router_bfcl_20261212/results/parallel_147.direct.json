@@ -1,0 +1,39 @@
+{
+  "id": "parallel_147",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 481,
+  "truncated": 0,
+  "seconds": 4.4407728999995015,
+  "calls": [
+    {
+      "tool": "light_travel_time",
+      "args": {
+        "distance_in_light_years": 4.22,
+        "speed_of_light": 299792458
+      }
+    },
+    {
+      "tool": "light_travel_time",
+      "args": {
+        "distance_in_light_years": 6.1,
+        "speed_of_light": 299792458
+      }
+    },
+    {
+      "tool": "light_travel_time",
+      "args": {
+        "distance_in_light_years": 5.88,
+        "speed_of_light": 299792458
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

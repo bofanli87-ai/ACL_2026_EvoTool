@@ -1,0 +1,50 @@
+{
+  "id": "parallel_multiple_176",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 1181,
+  "truncated": 0,
+  "seconds": 7.269521300000633,
+  "calls": [
+    {
+      "tool": "hotel_booking",
+      "args": {
+        "hotel_name": "Hilton",
+        "location": "Los Angeles, CA",
+        "start_date": "2022-05-01",
+        "end_date": "2022-05-10",
+        "rooms": 2
+      }
+    },
+    {
+      "tool": "get_time_difference",
+      "args": {
+        "place1": "New York, NY",
+        "place2": "Los Angeles, CA"
+      }
+    },
+    {
+      "tool": "calculate_bmi",
+      "args": {
+        "weight": 75,
+        "height": 180,
+        "system": "metric"
+      }
+    },
+    {
+      "tool": "sentiment_analysis",
+      "args": {
+        "text": "I had a wonderful day at the beach. The weather was perfect and I enjoyed a delicious ice cream.",
+        "language": "English"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

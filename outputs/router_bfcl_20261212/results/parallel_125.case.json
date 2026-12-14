@@ -1,0 +1,257 @@
+{
+  "id": "parallel_125",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3623,
+  "truncated": 0,
+  "seconds": 11.862447400000065,
+  "calls": [
+    {
+      "tool": "elephant_population_estimate",
+      "args": {
+        "current_population": 500,
+        "growth_rate": 0.02,
+        "years": 10
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "elephant_population_estimate",
+      "args": {
+        "current_population": 500,
+        "growth_rate": 0.015,
+        "years": 10
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "elephant_population_estimate",
+      "args": {
+        "current_population": 500,
+        "growth_rate": 0.025,
+        "years": 10
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Estimate the elephant population in 10 years with the current growth rate of 2%.",
+        "tool": "elephant_population_estimate",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "current_population": 500,
+          "growth_rate": 0.02,
+          "years": 10
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "current_population": "500",
+          "growth_rate": "2%",
+          "years": "10 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Estimate the elephant population in 10 years with a reduced growth rate of 1.5%.",
+        "tool": "elephant_population_estimate",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "current_population": 500,
+          "growth_rate": 0.015,
+          "years": 10
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "current_population": "500",
+          "growth_rate": "1.5%",
+          "years": "10 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Estimate the elephant population in 10 years with an increased growth rate of 2.5%.",
+        "tool": "elephant_population_estimate",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "current_population": 500,
+          "growth_rate": 0.025,
+          "years": 10
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "current_population": "500",
+          "growth_rate": "2.5%",
+          "years": "10 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Estimate the elephant population in 10 years with the current growth rate of 2%.",
+          "tool": "elephant_population_estimate",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "current_population": 500,
+            "growth_rate": 0.02,
+            "years": 10
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "current_population": "500",
+            "growth_rate": "2%",
+            "years": "10 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"current_population\": 500, \"growth_rate\": 0.02, \"years\": 10}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "current_population": 500,
+          "growth_rate": 0.02,
+          "years": 10
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "current_population": 500,
+          "growth_rate": 0.02,
+          "years": 10
+        },
+        "arguments_after_contract": {
+          "current_population": 500,
+          "growth_rate": 0.02,
+          "years": 10
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Estimate the elephant population in 10 years with a reduced growth rate of 1.5%.",
+          "tool": "elephant_population_estimate",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "current_population": 500,
+            "growth_rate": 0.015,
+            "years": 10
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "current_population": "500",
+            "growth_rate": "1.5%",
+            "years": "10 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"current_population\": 500, \"growth_rate\": 0.015, \"years\": 10}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "current_population": 500,
+          "growth_rate": 0.015,
+          "years": 10
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "current_population": 500,
+          "growth_rate": 0.015,
+          "years": 10
+        },
+        "arguments_after_contract": {
+          "current_population": 500,
+          "growth_rate": 0.015,
+          "years": 10
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Estimate the elephant population in 10 years with an increased growth rate of 2.5%.",
+          "tool": "elephant_population_estimate",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "current_population": 500,
+            "growth_rate": 0.025,
+            "years": 10
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "current_population": "500",
+            "growth_rate": "2.5%",
+            "years": "10 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"current_population\": 500, \"growth_rate\": 0.025, \"years\": 10}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "current_population": 500,
+          "growth_rate": 0.025,
+          "years": 10
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "current_population": 500,
+          "growth_rate": 0.025,
+          "years": 10
+        },
+        "arguments_after_contract": {
+          "current_population": 500,
+          "growth_rate": 0.025,
+          "years": 10
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": [
+    "numeric_success_01",
+    "numeric_failure_01"
+  ]
+}

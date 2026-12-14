@@ -1,0 +1,334 @@
+{
+  "id": "parallel_185",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 5,
+  "tokens": 4610,
+  "truncated": 0,
+  "seconds": 14.251853800000163,
+  "calls": [
+    {
+      "tool": "estimate_population",
+      "args": {
+        "species": "Bengal Tiger",
+        "country": "India",
+        "year": 2021
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "estimate_population",
+      "args": {
+        "species": "African Elephant",
+        "country": "Kenya",
+        "year": 2021
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "estimate_population",
+      "args": {
+        "species": "Bengal Tiger",
+        "country": "India",
+        "year": 2023
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "estimate_population",
+      "args": {
+        "species": "African Elephant",
+        "country": "Kenya",
+        "year": 2023
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Estimate the population of Bengal Tigers in India for the year 2021.",
+        "tool": "estimate_population",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "species": "Bengal Tiger",
+          "country": "India",
+          "year": 2021
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "species": "Bengal Tigers",
+          "country": "India",
+          "year": "2021"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Estimate the population of African Elephants in Kenya for the year 2021.",
+        "tool": "estimate_population",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "species": "African Elephant",
+          "country": "Kenya",
+          "year": 2021
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "species": "African Elephants",
+          "country": "Kenya",
+          "year": "2021"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Estimate the population of Bengal Tigers in India for the year 2023.",
+        "tool": "estimate_population",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "species": "Bengal Tiger",
+          "country": "India",
+          "year": 2023
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "species": "Bengal Tigers",
+          "country": "India",
+          "year": "2023"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Estimate the population of African Elephants in Kenya for the year 2023.",
+        "tool": "estimate_population",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "species": "African Elephant",
+          "country": "Kenya",
+          "year": 2023
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "species": "African Elephants",
+          "country": "Kenya",
+          "year": "2023"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Estimate the population of Bengal Tigers in India for the year 2021.",
+          "tool": "estimate_population",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "species": "Bengal Tiger",
+            "country": "India",
+            "year": 2021
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "species": "Bengal Tigers",
+            "country": "India",
+            "year": "2021"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"species\": \"Bengal Tiger\", \"country\": \"India\", \"year\": 2021}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "species": "Bengal Tiger",
+          "country": "India",
+          "year": 2021
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "species": "Bengal Tiger",
+          "country": "India",
+          "year": 2021
+        },
+        "arguments_after_contract": {
+          "species": "Bengal Tiger",
+          "country": "India",
+          "year": 2021
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Estimate the population of African Elephants in Kenya for the year 2021.",
+          "tool": "estimate_population",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "species": "African Elephant",
+            "country": "Kenya",
+            "year": 2021
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "species": "African Elephants",
+            "country": "Kenya",
+            "year": "2021"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"species\": \"African Elephant\", \"country\": \"Kenya\", \"year\": 2021}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "species": "African Elephant",
+          "country": "Kenya",
+          "year": 2021
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "species": "African Elephant",
+          "country": "Kenya",
+          "year": 2021
+        },
+        "arguments_after_contract": {
+          "species": "African Elephant",
+          "country": "Kenya",
+          "year": 2021
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Estimate the population of Bengal Tigers in India for the year 2023.",
+          "tool": "estimate_population",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "species": "Bengal Tiger",
+            "country": "India",
+            "year": 2023
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "species": "Bengal Tigers",
+            "country": "India",
+            "year": "2023"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"species\": \"Bengal Tiger\", \"country\": \"India\", \"year\": 2023}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "species": "Bengal Tiger",
+          "country": "India",
+          "year": 2023
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "species": "Bengal Tiger",
+          "country": "India",
+          "year": 2023
+        },
+        "arguments_after_contract": {
+          "species": "Bengal Tiger",
+          "country": "India",
+          "year": 2023
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Estimate the population of African Elephants in Kenya for the year 2023.",
+          "tool": "estimate_population",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "species": "African Elephant",
+            "country": "Kenya",
+            "year": 2023
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "species": "African Elephants",
+            "country": "Kenya",
+            "year": "2023"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"species\": \"African Elephant\", \"country\": \"Kenya\", \"year\": 2023}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "species": "African Elephant",
+          "country": "Kenya",
+          "year": 2023
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "species": "African Elephant",
+          "country": "Kenya",
+          "year": 2023
+        },
+        "arguments_after_contract": {
+          "species": "African Elephant",
+          "country": "Kenya",
+          "year": 2023
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": [
+    "binding_success_01",
+    "binding_failure_02"
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "id": "parallel_199",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 3284,
+  "truncated": 0,
+  "seconds": 11.703944899999897,
+  "calls": [
+    {
+      "tool": "get_current_weather",
+      "args": {
+        "location": "New York",
+        "include_temperature": true,
+        "include_humidity": true
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_current_weather",
+      "args": {
+        "location": "Los Angeles",
+        "include_temperature": true,
+        "include_humidity": true
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_current_weather",
+      "args": {
+        "location": "London",
+        "include_temperature": true,
+        "include_humidity": true
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_current_weather",
+      "args": {
+        "location": "Tokyo",
+        "include_temperature": true,
+        "include_humidity": true
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Get current temperature and humidity for New York",
+        "tool": "get_current_weather",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "New York",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "New York, Los Angeles, London and Tokyo"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Get current temperature and humidity for Los Angeles",
+        "tool": "get_current_weather",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "Los Angeles",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "New York, Los Angeles, London and Tokyo"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Get current temperature and humidity for London",
+        "tool": "get_current_weather",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "London",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "New York, Los Angeles, London and Tokyo"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Get current temperature and humidity for Tokyo",
+        "tool": "get_current_weather",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "Tokyo",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "New York, Los Angeles, London and Tokyo"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Get current temperature and humidity for New York",
+          "tool": "get_current_weather",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "New York",
+            "include_temperature": true,
+            "include_humidity": true
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "New York, Los Angeles, London and Tokyo"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"New York\", \"include_temperature\": true, \"include_humidity\": true}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "New York",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "New York",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "arguments_after_contract": {
+          "location": "New York",
+          "include_temperature": true,
+          "include_humidity": true
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Get current temperature and humidity for Los Angeles",
+          "tool": "get_current_weather",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "Los Angeles",
+            "include_temperature": true,
+            "include_humidity": true
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "New York, Los Angeles, London and Tokyo"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"Los Angeles\", \"include_temperature\": true, \"include_humidity\": true}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "Los Angeles",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "Los Angeles",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "arguments_after_contract": {
+          "location": "Los Angeles",
+          "include_temperature": true,
+          "include_humidity": true
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Get current temperature and humidity for London",
+          "tool": "get_current_weather",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "London",
+            "include_temperature": true,
+            "include_humidity": true
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "New York, Los Angeles, London and Tokyo"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"London\", \"include_temperature\": true, \"include_humidity\": true}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "London",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "London",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "arguments_after_contract": {
+          "location": "London",
+          "include_temperature": true,
+          "include_humidity": true
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Get current temperature and humidity for Tokyo",
+          "tool": "get_current_weather",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "Tokyo",
+            "include_temperature": true,
+            "include_humidity": true
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "New York, Los Angeles, London and Tokyo"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"Tokyo\", \"include_temperature\": true, \"include_humidity\": true}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "Tokyo",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "Tokyo",
+          "include_temperature": true,
+          "include_humidity": true
+        },
+        "arguments_after_contract": {
+          "location": "Tokyo",
+          "include_temperature": true,
+          "include_humidity": true
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "What is the current temperature and humidity in New York, Los Angeles, London and Tokyo, if I want to include both temperature and humidity in the results?"
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

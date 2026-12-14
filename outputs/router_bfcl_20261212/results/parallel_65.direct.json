@@ -1,0 +1,46 @@
+{
+  "id": "parallel_65",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 397,
+  "truncated": 0,
+  "seconds": 4.451510299999882,
+  "calls": [
+    {
+      "tool": "calculate_circumference",
+      "args": {
+        "radius": 5,
+        "unit": "cm"
+      }
+    },
+    {
+      "tool": "calculate_circumference",
+      "args": {
+        "radius": 10,
+        "unit": "cm"
+      }
+    },
+    {
+      "tool": "calculate_circumference",
+      "args": {
+        "radius": 15,
+        "unit": "cm"
+      }
+    },
+    {
+      "tool": "calculate_circumference",
+      "args": {
+        "radius": 20,
+        "unit": "cm"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

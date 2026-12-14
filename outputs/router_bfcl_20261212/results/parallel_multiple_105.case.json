@@ -1,0 +1,323 @@
+{
+  "id": "parallel_multiple_105",
+  "arm": "case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 3372,
+  "truncated": 0,
+  "seconds": 12.028331299999536,
+  "calls": [
+    {
+      "tool": "geodistance.find",
+      "args": {
+        "origin": "New York",
+        "destination": "London",
+        "unit": "kilometers"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "timezones.get_difference",
+      "args": {
+        "city1": "New York",
+        "city2": "London"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "flights.search",
+      "args": {
+        "from_city": "New York",
+        "to_city": "London",
+        "date": "next friday"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "geodistance.find",
+      "args": {
+        "origin": "London",
+        "destination": "Paris",
+        "unit": "miles"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Find the distance in kilometers from New York to London.",
+        "tool": "geodistance.find",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "origin": "New York",
+          "destination": "London",
+          "unit": "kilometers"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "origin": "New York",
+          "destination": "London",
+          "unit": "kilometers"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Find the time difference between New York and London.",
+        "tool": "timezones.get_difference",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "city1": "New York",
+          "city2": "London"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "city1": "New York",
+          "city2": "London"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Find flights from New York to London on the date of 'next friday'",
+        "tool": "flights.search",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "from_city": "New York",
+          "to_city": "London",
+          "date": "next friday"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "from_city": "New York",
+          "to_city": "London",
+          "date": "next friday"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Find the distance in miles from London to Paris.",
+        "tool": "geodistance.find",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "origin": "London",
+          "destination": "Paris",
+          "unit": "miles"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "origin": "London",
+          "destination": "Paris",
+          "unit": "miles"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Find the distance in kilometers from New York to London.",
+          "tool": "geodistance.find",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "origin": "New York",
+            "destination": "London",
+            "unit": "kilometers"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "origin": "New York",
+            "destination": "London",
+            "unit": "kilometers"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"origin\": \"New York\", \"destination\": \"London\", \"unit\": \"kilometers\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "origin": "New York",
+          "destination": "London",
+          "unit": "kilometers"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "origin": "New York",
+          "destination": "London",
+          "unit": "kilometers"
+        },
+        "arguments_after_contract": {
+          "origin": "New York",
+          "destination": "London",
+          "unit": "kilometers"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Find the time difference between New York and London.",
+          "tool": "timezones.get_difference",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "city1": "New York",
+            "city2": "London"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "city1": "New York",
+            "city2": "London"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"city1\": \"New York\", \"city2\": \"London\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "city1": "New York",
+          "city2": "London"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "city1": "New York",
+          "city2": "London"
+        },
+        "arguments_after_contract": {
+          "city1": "New York",
+          "city2": "London"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Find flights from New York to London on the date of 'next friday'",
+          "tool": "flights.search",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "from_city": "New York",
+            "to_city": "London",
+            "date": "next friday"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "from_city": "New York",
+            "to_city": "London",
+            "date": "next friday"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"from_city\": \"New York\", \"to_city\": \"London\", \"date\": \"next friday\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "from_city": "New York",
+          "to_city": "London",
+          "date": "next friday"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "from_city": "New York",
+          "to_city": "London",
+          "date": "next friday"
+        },
+        "arguments_after_contract": {
+          "from_city": "New York",
+          "to_city": "London",
+          "date": "next friday"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Find the distance in miles from London to Paris.",
+          "tool": "geodistance.find",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "origin": "London",
+            "destination": "Paris",
+            "unit": "miles"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "origin": "London",
+            "destination": "Paris",
+            "unit": "miles"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"origin\": \"London\", \"destination\": \"Paris\", \"unit\": \"miles\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "origin": "London",
+          "destination": "Paris",
+          "unit": "miles"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "origin": "London",
+          "destination": "Paris",
+          "unit": "miles"
+        },
+        "arguments_after_contract": {
+          "origin": "London",
+          "destination": "Paris",
+          "unit": "miles"
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

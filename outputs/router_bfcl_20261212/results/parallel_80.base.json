@@ -1,0 +1,161 @@
+{
+  "id": "parallel_80",
+  "arm": "base",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 1556,
+  "truncated": 0,
+  "seconds": 5.538061699999844,
+  "calls": [
+    {
+      "tool": "math.gcd",
+      "args": {
+        "num1": 36,
+        "num2": 48
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "math.gcd",
+      "args": {
+        "num1": 60,
+        "num2": 96
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the GCD of John's numbers 36 and 48.",
+        "tool": "math.gcd",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "num1": 36,
+          "num2": 48
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "num1": "36",
+          "num2": "48"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the GCD of Mary's numbers 60 and 96.",
+        "tool": "math.gcd",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "num1": 60,
+          "num2": 96
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "num1": "60",
+          "num2": "96"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the GCD of John's numbers 36 and 48.",
+          "tool": "math.gcd",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "num1": 36,
+            "num2": 48
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "num1": "36",
+            "num2": "48"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"num1\": 36, \"num2\": 48}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "num1": 36,
+          "num2": 48
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "num1": 36,
+          "num2": 48
+        },
+        "arguments_after_contract": {
+          "num1": 36,
+          "num2": 48
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the GCD of Mary's numbers 60 and 96.",
+          "tool": "math.gcd",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "num1": 60,
+            "num2": 96
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "num1": "60",
+            "num2": "96"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"num1\": 60, \"num2\": 96}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "num1": 60,
+          "num2": 96
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "num1": 60,
+          "num2": 96
+        },
+        "arguments_after_contract": {
+          "num1": 60,
+          "num2": 96
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

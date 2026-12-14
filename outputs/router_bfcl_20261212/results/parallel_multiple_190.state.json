@@ -1,0 +1,265 @@
+{
+  "id": "parallel_multiple_190",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3628,
+  "truncated": 0,
+  "seconds": 11.981813599999896,
+  "calls": [
+    {
+      "tool": "maps.get_distance_duration",
+      "args": {
+        "start_location": "New York",
+        "end_location": "Boston",
+        "traffic": true
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "board_game.chess.get_top_players",
+      "args": {
+        "location": "San Francisco",
+        "minimum_rating": 2500,
+        "number_of_players": 5
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_historical_GDP",
+      "args": {
+        "country": "Japan",
+        "start_year": 2000,
+        "end_year": 2020
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Get travel distance and estimated travel time from New York to Boston considering current traffic conditions",
+        "tool": "maps.get_distance_duration",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "start_location": "New York",
+          "end_location": "Boston",
+          "traffic": true
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "start_location": "my home in New York",
+          "end_location": "my office in Boston",
+          "traffic": "considering the current traffic conditions"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Find top 5 chess players in San Francisco with a minimum rating of 2500",
+        "tool": "board_game.chess.get_top_players",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "location": "San Francisco",
+          "minimum_rating": 2500,
+          "number_of_players": 5
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "location": "San Francisco",
+          "minimum_rating": "minimum rating of 2500",
+          "number_of_players": "top 5"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Retrieve historical GDP data for Japan from the year 2000 to 2020",
+        "tool": "get_historical_GDP",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "country": "Japan",
+          "start_year": 2000,
+          "end_year": 2020
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "country": "Japan",
+          "start_year": "from the year 2000",
+          "end_year": "to 2020"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Get travel distance and estimated travel time from New York to Boston considering current traffic conditions",
+          "tool": "maps.get_distance_duration",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "start_location": "New York",
+            "end_location": "Boston",
+            "traffic": true
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "start_location": "my home in New York",
+            "end_location": "my office in Boston",
+            "traffic": "considering the current traffic conditions"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"start_location\": \"New York\", \"end_location\": \"Boston\", \"traffic\": true}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "start_location": "New York",
+          "end_location": "Boston",
+          "traffic": true
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "start_location": "New York",
+          "end_location": "Boston",
+          "traffic": true
+        },
+        "arguments_after_contract": {
+          "start_location": "New York",
+          "end_location": "Boston",
+          "traffic": true
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Find top 5 chess players in San Francisco with a minimum rating of 2500",
+          "tool": "board_game.chess.get_top_players",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "location": "San Francisco",
+            "minimum_rating": 2500,
+            "number_of_players": 5
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "location": "San Francisco",
+            "minimum_rating": "minimum rating of 2500",
+            "number_of_players": "top 5"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"location\": \"San Francisco\", \"minimum_rating\": 2500, \"number_of_players\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "location": "San Francisco",
+          "minimum_rating": 2500,
+          "number_of_players": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "location": "San Francisco",
+          "minimum_rating": 2500,
+          "number_of_players": 5
+        },
+        "arguments_after_contract": {
+          "location": "San Francisco",
+          "minimum_rating": 2500,
+          "number_of_players": 5
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Retrieve historical GDP data for Japan from the year 2000 to 2020",
+          "tool": "get_historical_GDP",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "country": "Japan",
+            "start_year": 2000,
+            "end_year": 2020
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "country": "Japan",
+            "start_year": "from the year 2000",
+            "end_year": "to 2020"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"country\": \"Japan\", \"start_year\": 2000, \"end_year\": 2020}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "country": "Japan",
+          "start_year": 2000,
+          "end_year": 2020
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "country": "Japan",
+          "start_year": 2000,
+          "end_year": 2020
+        },
+        "arguments_after_contract": {
+          "country": "Japan",
+          "start_year": 2000,
+          "end_year": 2020
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Could you please help me with the following tasks?",
+      "First, I need to know the travel distance and estimated travel time from my home in New York to my office in Boston, considering the current traffic conditions.",
+      "Second, I am interested in finding out the top 5 chess players in San Francisco with a minimum rating of 2500.",
+      "Lastly, I am working on a project and need to retrieve the historical GDP data for Japan from the year 2000 to 2020.",
+      "Can you assist me with these?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

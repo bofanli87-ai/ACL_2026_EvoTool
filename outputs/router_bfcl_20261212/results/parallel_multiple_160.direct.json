@@ -1,0 +1,35 @@
+{
+  "id": "parallel_multiple_160",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 761,
+  "truncated": 0,
+  "seconds": 3.4375962999999956,
+  "calls": [
+    {
+      "tool": "compound_interest",
+      "args": {
+        "principal": 5000,
+        "annual_rate": 5.0,
+        "compounding_freq": "quarterly",
+        "time_in_years": 7
+      }
+    },
+    {
+      "tool": "lawsuits_search",
+      "args": {
+        "company_name": "Tech Corp",
+        "location": "San Francisco",
+        "year": 2018
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

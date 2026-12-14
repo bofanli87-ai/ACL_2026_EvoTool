@@ -1,0 +1,2869 @@
+{
+  "model": "evotool-qwen3:8b",
+  "digest": "d4086d1a2305702c527154af5f05be9f5e8d9de00bf68a6a05694dce01324d79",
+  "seed": 20261212,
+  "near_duplicate_trigram_jaccard": 0.65,
+  "dev": [
+    "bfcl_55",
+    "bfcl_109",
+    "bfcl_149",
+    "bfcl_29",
+    "bfcl_56",
+    "bfcl_44",
+    "bfcl_63",
+    "bfcl_58",
+    "bfcl_145",
+    "bfcl_27"
+  ],
+  "test": [
+    "parallel_86",
+    "parallel_128",
+    "parallel_125",
+    "parallel_171",
+    "parallel_90",
+    "parallel_multiple_139",
+    "parallel_multiple_179",
+    "parallel_167",
+    "parallel_92",
+    "parallel_48",
+    "parallel_multiple_190",
+    "parallel_69",
+    "parallel_185",
+    "parallel_multiple_160",
+    "parallel_multiple_199",
+    "parallel_80",
+    "parallel_multiple_96",
+    "parallel_multiple_132",
+    "parallel_116",
+    "parallel_106",
+    "parallel_multiple_103",
+    "parallel_multiple_135",
+    "parallel_81",
+    "parallel_60",
+    "parallel_65",
+    "parallel_multiple_120",
+    "parallel_110",
+    "parallel_multiple_171",
+    "parallel_multiple_182",
+    "parallel_multiple_121",
+    "parallel_multiple_143",
+    "parallel_55",
+    "parallel_multiple_125",
+    "parallel_158",
+    "parallel_133",
+    "parallel_multiple_194",
+    "parallel_multiple_124",
+    "parallel_multiple_126",
+    "parallel_199",
+    "parallel_multiple_189",
+    "parallel_multiple_105",
+    "parallel_multiple_164",
+    "parallel_155",
+    "parallel_177",
+    "parallel_152",
+    "parallel_99",
+    "parallel_51",
+    "parallel_123",
+    "parallel_104",
+    "parallel_180",
+    "parallel_175",
+    "parallel_multiple_117",
+    "parallel_166",
+    "parallel_170",
+    "parallel_153",
+    "parallel_193",
+    "parallel_160",
+    "parallel_multiple_100",
+    "parallel_157",
+    "parallel_93",
+    "parallel_43",
+    "parallel_73",
+    "parallel_multiple_106",
+    "parallel_74",
+    "parallel_75",
+    "parallel_57",
+    "parallel_129",
+    "parallel_96",
+    "parallel_50",
+    "parallel_176",
+    "parallel_multiple_129",
+    "parallel_multiple_197",
+    "parallel_multiple_149",
+    "parallel_78",
+    "parallel_130",
+    "parallel_multiple_163",
+    "parallel_59",
+    "parallel_147",
+    "parallel_179",
+    "parallel_183",
+    "parallel_multiple_174",
+    "parallel_139",
+    "parallel_172",
+    "parallel_189",
+    "parallel_76",
+    "parallel_47",
+    "parallel_multiple_162",
+    "parallel_multiple_161",
+    "parallel_44",
+    "parallel_multiple_148",
+    "parallel_multiple_138",
+    "parallel_68",
+    "parallel_multiple_112",
+    "parallel_149",
+    "parallel_40",
+    "parallel_multiple_146",
+    "parallel_multiple_115",
+    "parallel_multiple_176",
+    "parallel_53",
+    "parallel_multiple_123"
+  ],
+  "arms": [
+    "base",
+    "case",
+    "state",
+    "data",
+    "state_case",
+    "direct"
+  ],
+  "model_temperature": 0,
+  "planner_max_tokens": 1536,
+  "direct_max_tokens": 1536,
+  "schema_baseline": "base uses existing typed Planner and Caller contract",
+  "best_fixed": "highest dev AST total among five arms, tie by frozen arm order",
+  "routes": {
+    "bfcl_55": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "In game Battle Reign, change the armor level to 5 and find me a game guide for how to win in snowy weather conditions.",
+        "Also find me any strategy guides available for game Shadow Fall."
+      ],
+      "literals": [
+        {
+          "text": "5",
+          "offset": 48
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "bfcl_109": {
+      "route": "data",
+      "mechanism": "explicit_numeric_value_preservation",
+      "clauses": [
+        "Calculate the Future Value of an investment of $1000 with an annual interest rate of 5% for 1,5 and 10 years."
+      ],
+      "literals": [
+        {
+          "text": "1000",
+          "offset": 48
+        },
+        {
+          "text": "5",
+          "offset": 85
+        },
+        {
+          "text": "1",
+          "offset": 92
+        },
+        {
+          "text": "5",
+          "offset": 94
+        },
+        {
+          "text": "10",
+          "offset": 100
+        }
+      ],
+      "exact_fields": [
+        "annual_interest_rate"
+      ],
+      "multi": false,
+      "dependent": false,
+      "data_signal": true
+    },
+    "bfcl_149": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "Find any music or theater events happening in San Diego, CA on March 1st 2023?"
+      ],
+      "literals": [
+        {
+          "text": "1st",
+          "offset": 69
+        },
+        {
+          "text": "2023",
+          "offset": 73
+        }
+      ],
+      "exact_fields": [
+        "check_in_date",
+        "check_out_date",
+        "date",
+        "departure_date",
+        "departure_time"
+      ],
+      "multi": false,
+      "dependent": false,
+      "data_signal": true
+    },
+    "bfcl_29": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "Find the conviction status of a criminal with name John Doe in New York,",
+        "find the nature of the criminal offenses he committed."
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "bfcl_56": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "I want a homemade healthy spaghetti recipe that is gluten free, how long will it take to prepare and cook, and what nutritional information could it provide me."
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "bfcl_44": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "What is the average price of a 4 ft x 4 ft marble statue in the museum of Philadelphia and 6 ft x 3 ft bronze sculpture in New York museum?"
+      ],
+      "literals": [
+        {
+          "text": "4",
+          "offset": 31
+        },
+        {
+          "text": "4",
+          "offset": 38
+        },
+        {
+          "text": "6",
+          "offset": 91
+        },
+        {
+          "text": "3",
+          "offset": 98
+        }
+      ],
+      "exact_fields": [
+        "sculpture_id"
+      ],
+      "multi": false,
+      "dependent": false,
+      "data_signal": true
+    },
+    "bfcl_63": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"A car is traveling on a straight road.",
+        "At the start, it has an initial speed of 5 m/s.",
+        "Suddenly, the driver sees a traffic light turning red in the distance and starts to accelerate at a rate of 2 m/s^2.",
+        "The driver keeps this acceleration for 10 seconds.",
+        "Can you calculate the displacement of the car during this time?",
+        "Also, what is the final speed of the car after this 10 seconds?",
+        "Please round off your answers to 2 decimal places.\""
+      ],
+      "literals": [
+        {
+          "text": "\"A car is traveling on a straight road. At the start, it has an initial speed of 5 m/s. Suddenly, the driver sees a traffic light turning red in the distance and starts to accelerate at a rate of 2 m/s^2. The driver keeps this acceleration for 10 seconds. Can you calculate the displacement of the car during this time? Also, what is the final speed of the car after this 10 seconds? Please round off your answers to 2 decimal places.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "time"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "bfcl_58": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "Find hotels in Paris, France and New York, USA with at least 4 stars rating.",
+        "Also I prefer hotels with amenities like free WiFi, breakfast included, and gym facility"
+      ],
+      "literals": [
+        {
+          "text": "4",
+          "offset": 61
+        }
+      ],
+      "exact_fields": [
+        "date"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "bfcl_145": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "Can you first calculate the greatest common divisor of the numbers 36 and 48",
+        "estimate the derivative of the function f(x) = x^2 at the point x = 5?"
+      ],
+      "literals": [
+        {
+          "text": "36",
+          "offset": 67
+        },
+        {
+          "text": "48",
+          "offset": 74
+        },
+        {
+          "text": "2",
+          "offset": 135
+        },
+        {
+          "text": "5",
+          "offset": 154
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "bfcl_27": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "Get me the transaction history for my account '00125648' for the past 7 days and",
+        "calculate the total balance."
+      ],
+      "literals": [
+        {
+          "text": "00125648",
+          "offset": 47
+        },
+        {
+          "text": "7",
+          "offset": 70
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_86": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "\"Imagine you are conducting an experiment with two different objects.",
+        "The first object is accelerated at a rate of 5 m/s^2 and travels a distance of 100 meters.",
+        "The second object is accelerated at a rate of 10 m/s^2 and travels a distance of 200 meters.",
+        "Both objects start from rest.",
+        "Can you calculate the final velocity of each object using the kinematics.final_velocity_from_distance function?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Imagine you are conducting an experiment with two different objects. The first object is accelerated at a rate of 5 m/s^2 and travels a distance of 100 meters. The second object is accelerated at a rate of 10 m/s^2 and travels a distance of 200 meters. Both objects start from rest. Can you calculate the final velocity of each object using the kinematics.final_velocity_from_distance function?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_128": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What is the average temperature in New York for the past 7 days in Fahrenheit and how does it compare to the average temperature in Los Angeles for the same period in Celsius?"
+      ],
+      "literals": [
+        {
+          "text": "7",
+          "offset": 57
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_125": {
+      "route": "data",
+      "mechanism": "explicit_numeric_value_preservation",
+      "clauses": [
+        "In the African savannah, a group of researchers have been observing a herd of elephants for a few years.",
+        "They have noticed that the current population of elephants is 500 and the annual population growth rate is 2%.",
+        "They are interested in knowing the estimated population of elephants in 10 years.",
+        "However, due to the unpredictable nature of the wild, they",
+        "want to consider a scenario where the growth rate drops to 1.5% and another scenario where it increases to 2.5%.",
+        "Can you provide the estimated elephant population for these three scenarios in 10 years?"
+      ],
+      "literals": [
+        {
+          "text": "500",
+          "offset": 167
+        },
+        {
+          "text": "2",
+          "offset": 212
+        },
+        {
+          "text": "10",
+          "offset": 288
+        },
+        {
+          "text": "1.5",
+          "offset": 421
+        },
+        {
+          "text": "2.5",
+          "offset": 469
+        },
+        {
+          "text": "10",
+          "offset": 554
+        }
+      ],
+      "exact_fields": [
+        "growth_rate"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_171": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you calculate the return on equity for two companies?",
+        "The first company has a net income of $1,000,000, shareholder's equity of $5,000,000, and paid dividends of $200,000.",
+        "The second company has a net income of $2,000,000, shareholder's equity of $10,000,000, but did not pay any dividends.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you calculate the return on equity for two companies? The first company has a net income of $1,000,000, shareholder's equity of $5,000,000, and paid dividends of $200,000. The second company has a net income of $2,000,000, shareholder's equity of $10,000,000, but did not pay any dividends.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_90": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "Can you generate a travel itinerary for a 7-day trip to Tokyo with a daily budget of $200 focusing on urban exploration, then do the same for a 10-day trip to Paris with a daily budget of $150 focusing on history, followed by a 5-day trip to Sydney with a daily budget of $100 focusing on nature, and finally a 12-day trip to Rome with a daily budget of $180 focusing on culture?"
+      ],
+      "literals": [
+        {
+          "text": "7-day",
+          "offset": 42
+        },
+        {
+          "text": "200",
+          "offset": 86
+        },
+        {
+          "text": "10-day",
+          "offset": 144
+        },
+        {
+          "text": "150",
+          "offset": 189
+        },
+        {
+          "text": "5-day",
+          "offset": 228
+        },
+        {
+          "text": "100",
+          "offset": 273
+        },
+        {
+          "text": "12-day",
+          "offset": 311
+        },
+        {
+          "text": "180",
+          "offset": 355
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_139": {
+      "route": "state_case",
+      "mechanism": "tool_result_reference_or_explicit_fallback",
+      "clauses": [
+        "\"Imagine you are a teacher preparing for a science and art themed day at school.",
+        "You have planned a series of activities for your students.",
+        "First, you want to divide your class of 30 students into smaller groups for a group dynamics activity.",
+        "You know that 15 of your students are extroverts and 15 are introverts.",
+        "Can you analyze the social dynamics and interactions within these groups based on these personality traits and group size?",
+        "Next, you plan an art activity where students will mix two primary paint colors.",
+        "You have chosen blue and yellow for this activity.",
+        "Can you predict the resulting color if the lightness level is adjusted to 70%?",
+        "Then, you plan a cooking activity where students will convert cooking measurements.",
+        "You have a recipe that calls for 2 cups of flour, but your measuring cup is in milliliters.",
+        "Can you convert this measurement from cups to milliliters for flour?",
+        "Finally, you plan a physics experiment where students will calculate the electric field strength at a certain distance from a point charge.",
+        "You have a charge of 0.000001 Coulombs and want to calculate the electric field strength 0.02 meters away from the charge in a vacuum.",
+        "Can you calculate this for me?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Imagine you are a teacher preparing for a science and art themed day at school. You have planned a series of activities for your students. First, you want to divide your class of 30 students into smaller groups for a group dynamics activity. You know that 15 of your students are extroverts and 15 are introverts. Can you analyze the social dynamics and interactions within these groups based on these personality traits and group size? \n\nNext, you plan an art activity where students will mix two primary paint colors. You have chosen blue and yellow for this activity. Can you predict the resulting color if the lightness level is adjusted to 70%? \n\nThen, you plan a cooking activity where students will convert cooking measurements. You have a recipe that calls for 2 cups of flour, but your measuring cup is in milliliters. Can you convert this measurement from cups to milliliters for flour? \n\nFinally, you plan a physics experiment where students will calculate the electric field strength at a certain distance from a point charge. You have a charge of 0.000001 Coulombs and want to calculate the electric field strength 0.02 meters away from the charge in a vacuum. Can you calculate this for me?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": true,
+      "data_signal": false
+    },
+    "parallel_multiple_179": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me with a few things?",
+        "First, I need to update my user information in the CustomerInfo database.",
+        "My user ID is 12345, and I want to change my name to John Doe and my email to johndoe@example.com.",
+        "Second, I'm curious about the last match played by the soccer club Manchester United, and I'd like to know the match statistics as well.",
+        "Third, I'm doing a history project and need to know who the U.S.",
+        "president was in the year 1980, and I'd like the full name with middle initial if applicable.",
+        "Lastly, I'm playing a card game and need to find the Ace of Spades in a standard 52 card deck.",
+        "Can you assist with these?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me with a few things? First, I need to update my user information in the CustomerInfo database. My user ID is 12345, and I want to change my name to John Doe and my email to johndoe@example.com. Second, I'm curious about the last match played by the soccer club Manchester United, and I'd like to know the match statistics as well. Third, I'm doing a history project and need to know who the U.S. president was in the year 1980, and I'd like the full name with middle initial if applicable. Lastly, I'm playing a card game and need to find the Ace of Spades in a standard 52 card deck. Can you assist with these?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "user_id"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_167": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "What is the coefficient of determination (R squared) of a regression model if we use the dataset located at \"/user/home/datasets/finance.csv\", with 'income', 'age' and 'education' as the independent variables and 'credit_score' as the dependent variable,",
+        "repeat the same process with 'income', 'age' and 'credit_score' as the independent variables and 'education' as the dependent variable?"
+      ],
+      "literals": [
+        {
+          "text": "\"/user/home/datasets/finance.csv\"",
+          "offset": 108
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_92": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "What is the shortest driving distance in miles from New York City to Los Angeles",
+        "from Los Angeles to Miami, considering that you have to return to New York City from Miami?"
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_48": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "In a game of Pokemon GO, what moves can a Pikachu learn?",
+        "Also, check if Bulbasaur can learn a specific move named 'Solar Beam'."
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_190": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you please help me with the following tasks?",
+        "First, I need to know the travel distance and estimated travel time from my home in New York to my office in Boston, considering the current traffic conditions.",
+        "Second, I am interested in finding out the top 5 chess players in San Francisco with a minimum rating of 2500.",
+        "Lastly, I am working on a project and need to retrieve the historical GDP data for Japan from the year 2000 to 2020.",
+        "Can you assist me with these?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you please help me with the following tasks? First, I need to know the travel distance and estimated travel time from my home in New York to my office in Boston, considering the current traffic conditions. Second, I am interested in finding out the top 5 chess players in San Francisco with a minimum rating of 2500. Lastly, I am working on a project and need to retrieve the historical GDP data for Japan from the year 2000 to 2020. Can you assist me with these?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_69": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"John is a geometry teacher who is preparing a quiz for his students.",
+        "He has drawn two triangles on the board.",
+        "The first triangle has a base of 10 units and a height of 5 units.",
+        "The second triangle has a base of 8 units and a height of 6 units.",
+        "John wants to know the total area of the two triangles combined.",
+        "Can you help him calculate this?\""
+      ],
+      "literals": [
+        {
+          "text": "\"John is a geometry teacher who is preparing a quiz for his students. He has drawn two triangles on the board. The first triangle has a base of 10 units and a height of 5 units. The second triangle has a base of 8 units and a height of 6 units. John wants to know the total area of the two triangles combined. Can you help him calculate this?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_185": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "Can you estimate the population of Bengal Tigers in India for the year 2021, compare it with the estimated population of African Elephants in Kenya for the same year,",
+        "estimate the population of both these species in their respective countries for year 2023?"
+      ],
+      "literals": [
+        {
+          "text": "2021",
+          "offset": 71
+        },
+        {
+          "text": "2023",
+          "offset": 261
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_160": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me with two tasks?",
+        "First, I want to calculate the compound interest on an investment I made.",
+        "I invested $5000 with an annual interest rate of 5%.",
+        "The interest is compounded quarterly and I plan to keep the money invested for 7 years.",
+        "Secondly, I heard some rumors about a company named 'Tech Corp' and I want to check if there were any lawsuits filed against them in 'San Francisco' in the year 2018.",
+        "Can you find this information for me?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me with two tasks? First, I want to calculate the compound interest on an investment I made. I invested $5000 with an annual interest rate of 5%. The interest is compounded quarterly and I plan to keep the money invested for 7 years. Secondly, I heard some rumors about a company named 'Tech Corp' and I want to check if there were any lawsuits filed against them in 'San Francisco' in the year 2018. Can you find this information for me?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "annual_rate",
+        "time_in_years"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_multiple_199": {
+      "route": "data",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "\"Can you help me with two things?",
+        "First, I am currently in New York and it's 2pm here.",
+        "I have a meeting scheduled with a client in London and another one in Tokyo.",
+        "I need to know what time it will be in both these cities when it's 2pm in New York.",
+        "Second, I am considering switching to solar energy for my home in California and I want to understand the potential greenhouse gas emissions I could save.",
+        "I plan to use it for 12 months.",
+        "Can you calculate the emission savings for me?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me with two things? First, I am currently in New York and it's 2pm here. I have a meeting scheduled with a client in London and another one in Tokyo. I need to know what time it will be in both these cities when it's 2pm in New York. Second, I am considering switching to solar energy for my home in California and I want to understand the potential greenhouse gas emissions I could save. I plan to use it for 12 months. Can you calculate the emission savings for me?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "time"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_80": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"John and Mary are playing a game where they each choose two numbers",
+        "calculate the greatest common divisor (GCD) of their chosen numbers.",
+        "John chose the numbers 36 and 48, while Mary chose the numbers 60 and 96.",
+        "Can you help them find the GCD of their chosen numbers?\""
+      ],
+      "literals": [
+        {
+          "text": "\"John and Mary are playing a game where they each choose two numbers and then calculate the greatest common divisor (GCD) of their chosen numbers. John chose the numbers 36 and 48, while Mary chose the numbers 60 and 96. Can you help them find the GCD of their chosen numbers?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_96": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me find a pet-friendly library with a cafe inside in New York City, NY",
+        "a store in the same city that has disabled access and operates 24 hours?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me find a pet-friendly library with a cafe inside in New York City, NY and then a store in the same city that has disabled access and operates 24 hours?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_132": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you first calculate the derivative of the function '3x^2 + 2x - 1' at the value of 2 where 'x' is the function variable, then calculate the derivative of the function '5y^3 - 4y + 2' at the value of 3 where 'y' is the function variable, and finally retrieve the strengths and weaknesses of the personality type 'INTJ'?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you first calculate the derivative of the function '3x^2 + 2x - 1' at the value of 2 where 'x' is the function variable, then calculate the derivative of the function '5y^3 - 4y + 2' at the value of 3 where 'y' is the function variable, and finally retrieve the strengths and weaknesses of the personality type 'INTJ'?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_116": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"In a population of butterflies, the frequency of the dominant allele for wing color is 0.7.",
+        "Can you calculate the frequency of the homozygous dominant genotype (AA), heterozygous genotype (Aa), and homozygous recessive genotype (aa) using the Hardy Weinberg Principle?\""
+      ],
+      "literals": [
+        {
+          "text": "\"In a population of butterflies, the frequency of the dominant allele for wing color is 0.7. Can you calculate the frequency of the homozygous dominant genotype (AA), heterozygous genotype (Aa), and homozygous recessive genotype (aa) using the Hardy Weinberg Principle?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_106": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "Can you fetch the DNA sequence of a molecule with the unique ID 'XYZ123' from the public database, then fetch the same sequence again but this time in 'genbank' format, and finally fetch the sequence once more but now with 500 base pairs included upstream the DNA sequence?"
+      ],
+      "literals": [
+        {
+          "text": "XYZ123",
+          "offset": 65
+        },
+        {
+          "text": "500",
+          "offset": 223
+        }
+      ],
+      "exact_fields": [
+        "DNA_id"
+      ],
+      "multi": false,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_multiple_103": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me find a divorce lawyer in New York, NY",
+        "a criminal lawyer in Los Angeles, CA?",
+        "After that, I need to find a cardiologist in Chicago, IL and an orthopedic doctor in Houston, TX.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me find a divorce lawyer in New York, NY and then a criminal lawyer in Los Angeles, CA? After that, I need to find a cardiologist in Chicago, IL and an orthopedic doctor in Houston, TX.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_135": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Imagine you're a musician who",
+        "loves to play poker with friends.",
+        "One day, you decided to host a poker game at your house.",
+        "You invited three friends named John, Sarah, and Mike.",
+        "In the game of Texas Holdem, John had the cards 2 of hearts, 3 of diamonds, 4 of spades, 5 of clubs, and 6 of diamonds.",
+        "Sarah had the cards 3 of hearts, 4 of diamonds, 5 of spades, 6 of clubs, and 7 of diamonds.",
+        "Mike had the cards 4 of hearts, 5 of diamonds, 6 of spades, 7 of clubs, and 8 of diamonds.",
+        "Who won the game?",
+        "After the game, you all decided to play some music.",
+        "You picked up your guitar and started to play a song in the key of C.",
+        "However, you forgot the notes in the C major scale.",
+        "Could you tell me what they are?",
+        "Later, you decided to do a physics experiment.",
+        "You launched a small object with an initial velocity of 10 m/s.",
+        "After 5 seconds, you noticed that the object had stopped accelerating.",
+        "How far did the object travel during this time?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Imagine you're a musician who also loves to play poker with friends. One day, you decided to host a poker game at your house. You invited three friends named John, Sarah, and Mike. In the game of Texas Holdem, John had the cards 2 of hearts, 3 of diamonds, 4 of spades, 5 of clubs, and 6 of diamonds. Sarah had the cards 3 of hearts, 4 of diamonds, 5 of spades, 6 of clubs, and 7 of diamonds. Mike had the cards 4 of hearts, 5 of diamonds, 6 of spades, 7 of clubs, and 8 of diamonds. Who won the game? \n\nAfter the game, you all decided to play some music. You picked up your guitar and started to play a song in the key of C. However, you forgot the notes in the C major scale. Could you tell me what they are? \n\nLater, you decided to do a physics experiment. You launched a small object with an initial velocity of 10 m/s. After 5 seconds, you noticed that the object had stopped accelerating. How far did the object travel during this time?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "time"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_81": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "\"Imagine you are conducting a physics experiment where you are dropping objects from different heights and observing their final velocities.",
+        "You drop a tennis ball from a height of 10 meters with an initial velocity of 0 m/s",
+        "from a height of 20 meters with the same initial velocity.",
+        "You",
+        "drop a baseball from a height of 15 meters with an initial velocity of 0 m/s",
+        "from a height of 25 meters with the same initial velocity.",
+        "Assuming the acceleration due to gravity is approximately 9.81 m/s^2, can you calculate the final velocities of the tennis ball and the baseball for each drop?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Imagine you are conducting a physics experiment where you are dropping objects from different heights and observing their final velocities. You drop a tennis ball from a height of 10 meters with an initial velocity of 0 m/s and then from a height of 20 meters with the same initial velocity. You also drop a baseball from a height of 15 meters with an initial velocity of 0 m/s and then from a height of 25 meters with the same initial velocity. Assuming the acceleration due to gravity is approximately 9.81 m/s^2, can you calculate the final velocities of the tennis ball and the baseball for each drop?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_60": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What is the results of the factorial of 5, the factorial of 7, and the factorial of 9?"
+      ],
+      "literals": [
+        {
+          "text": "5",
+          "offset": 40
+        },
+        {
+          "text": "7",
+          "offset": 60
+        },
+        {
+          "text": "9",
+          "offset": 84
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_65": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What is the total circumference of four circles, where the first circle has a radius of 5cm, the second circle has a radius of 10cm, the third circle has a radius of 15cm, and the fourth circle has a radius of 20cm?"
+      ],
+      "literals": [
+        {
+          "text": "5cm",
+          "offset": 88
+        },
+        {
+          "text": "10cm",
+          "offset": 127
+        },
+        {
+          "text": "15cm",
+          "offset": 166
+        },
+        {
+          "text": "20cm",
+          "offset": 210
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_120": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you tell me the scores for the Manchester United soccer team in the English Premier League for the last 5 rounds and",
+        "the scores for the Los Angeles Lakers basketball team in the NBA for the last 7 rounds?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you tell me the scores for the Manchester United soccer team in the English Premier League for the last 5 rounds and also the scores for the Los Angeles Lakers basketball team in the NBA for the last 7 rounds?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_110": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"What is the function of the molecule ATP in the mitochondria and does it have a specific function within this organelle?",
+        "Also, can you tell me the function of the molecule DNA in the nucleus and whether it has a specific function within the nucleus?\""
+      ],
+      "literals": [
+        {
+          "text": "\"What is the function of the molecule ATP in the mitochondria and does it have a specific function within this organelle? Also, can you tell me the function of the molecule DNA in the nucleus and whether it has a specific function within the nucleus?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_171": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you please tell me the ranking of the New York Yankees in the Major League Baseball for the 2019 season, then check the ranking of the Los Angeles Lakers in the National Basketball Association for the 2020 season, and finally, could you provide the air quality index for Los Angeles on December 25, 2020 and for New York on January 1, 2021?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you please tell me the ranking of the New York Yankees in the Major League Baseball for the 2019 season, then check the ranking of the Los Angeles Lakers in the National Basketball Association for the 2020 season, and finally, could you provide the air quality index for Los Angeles on December 25, 2020 and for New York on January 1, 2021?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "date"
+      ],
+      "multi": false,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_multiple_182": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Imagine you are a musician who",
+        "loves to paint and is interested in probability.",
+        "You are planning to paint a wall in your house that is 12 feet in length and 8 feet in height.",
+        "You have chosen a specific paint brand that can cover 350 square feet with one gallon of paint.",
+        "How many gallons of paint would you need?",
+        "After painting, you want to compose a song.",
+        "You are thinking of composing it in the key of 'D'.",
+        "What would be the musical scale for this key if you choose a 'minor' scale type?",
+        "Also, you are curious about the binomial distribution.",
+        "If you were to conduct 20 independent experiments with a success probability of 0.6, what is the probability of having exactly 10 successes?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Imagine you are a musician who also loves to paint and is interested in probability. You are planning to paint a wall in your house that is 12 feet in length and 8 feet in height. You have chosen a specific paint brand that can cover 350 square feet with one gallon of paint. How many gallons of paint would you need? After painting, you want to compose a song. You are thinking of composing it in the key of 'D'. What would be the musical scale for this key if you choose a 'minor' scale type? Also, you are curious about the binomial distribution. If you were to conduct 20 independent experiments with a success probability of 0.6, what is the probability of having exactly 10 successes?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "coverage_rate"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_multiple_121": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"I'm planning a game night and I need some board game recommendations.",
+        "I have a group of 5 friends coming over, so we'll be 6 players in total.",
+        "We all enjoy strategy games but we're all beginners, so nothing too complex.",
+        "Can you recommend some games from BoardGameGeek that fit this criteria?",
+        "Also, I have another group of 4 friends who love party games.",
+        "We're not beginners but we're not advanced players either, so something in the middle would be great.",
+        "Can you recommend some games from BoardGameGeek for this group as well?",
+        "Lastly, I'm",
+        "considering buying some games from Amazon Game Store.",
+        "I have a budget of $20-$30.",
+        "Can you recommend some strategy games for 6 players and party games for 4 players within this price range?\""
+      ],
+      "literals": [
+        {
+          "text": "\"I'm planning a game night and I need some board game recommendations. I have a group of 5 friends coming over, so we'll be 6 players in total. We all enjoy strategy games but we're all beginners, so nothing too complex. Can you recommend some games from BoardGameGeek that fit this criteria? Also, I have another group of 4 friends who love party games. We're not beginners but we're not advanced players either, so something in the middle would be great. Can you recommend some games from BoardGameGeek for this group as well? Lastly, I'm also considering buying some games from Amazon Game Store. I have a budget of $20-$30. Can you recommend some strategy games for 6 players and party games for 4 players within this price range?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_143": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me with a few tasks?",
+        "First, I need to calculate the factorial of 7.",
+        "Then, I'm looking to buy a flute.",
+        "I prefer the brand 'Yamaha' and I want it to have an 'open hole' and a 'silver headjoint'.",
+        "Lastly, I'm doing a genetics study and I need to calculate the frequency of the 'AA' genotype in a population where the frequency of the dominant allele is 0.6.",
+        "Can you assist me with these?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me with a few tasks? First, I need to calculate the factorial of 7. Then, I'm looking to buy a flute. I prefer the brand 'Yamaha' and I want it to have an 'open hole' and a 'silver headjoint'. Lastly, I'm doing a genetics study and I need to calculate the frequency of the 'AA' genotype in a population where the frequency of the dominant allele is 0.6. Can you assist me with these?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_55": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "Find a supermarket in New York City that opens 24 hours and another one in San Diego that offers home delivery."
+      ],
+      "literals": [
+        {
+          "text": "24",
+          "offset": 47
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_125": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me plan a day out in Seattle, WA for my group of 10 friends?",
+        "We are food lovers and would like to try some Seafood and Italian cuisine for lunch.",
+        "Later in the evening, we are interested in attending a Concert or a Sports event.",
+        "Could you find suitable restaurants and events for us?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me plan a day out in Seattle, WA for my group of 10 friends? We are food lovers and would like to try some Seafood and Italian cuisine for lunch. Later in the evening, we are interested in attending a Concert or a Sports event. Could you find suitable restaurants and events for us?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_158": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "You are a data scientist working on a project that requires you to generate random numbers from a normal distribution.",
+        "You need to generate four random numbers: two from a normal distribution with a mean of 5 and a standard deviation of 2, and two from a normal distribution with a mean of 10 and a standard deviation of 3.",
+        "How can you use the 'random.normalvariate' function to achieve this?"
+      ],
+      "literals": [
+        {
+          "text": "5",
+          "offset": 207
+        },
+        {
+          "text": "2",
+          "offset": 237
+        },
+        {
+          "text": "10",
+          "offset": 290
+        },
+        {
+          "text": "3",
+          "offset": 321
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_133": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What is the total distance in kilometers if you were to travel from the Eiffel Tower in Paris (48.8584° N, 2.2945° E) to the Colosseum in Rome (41.8902° N, 12.4922° E), then to the Acropolis in Athens (37.9715° N, 23.7257° E), and finally to the Pyramids of Giza in Egypt (29.9792° N, 31.1342° E)?"
+      ],
+      "literals": [
+        {
+          "text": "48.8584",
+          "offset": 95
+        },
+        {
+          "text": "2.2945",
+          "offset": 107
+        },
+        {
+          "text": "41.8902",
+          "offset": 144
+        },
+        {
+          "text": "12.4922",
+          "offset": 156
+        },
+        {
+          "text": "37.9715",
+          "offset": 202
+        },
+        {
+          "text": "23.7257",
+          "offset": 214
+        },
+        {
+          "text": "29.9792",
+          "offset": 273
+        },
+        {
+          "text": "31.1342",
+          "offset": 285
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_194": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you help me with a few tasks?",
+        "First, I would like to visualize a sine wave with a frequency of 5 Hz, starting from 0 radians and ending at 10 radians, with an amplitude of 2 and a phase shift of 1 radian.",
+        "Secondly, I have a dataset `dataset` that I would like to train a Random Forest Model on.",
+        "The dataset has 1000 rows and 20 columns, and I would like to set the number of trees in the forest to 200 and the maximum depth of the tree to 10.",
+        "Thirdly, I am interested in the last match played by the soccer club 'Manchester United', and I would like to include match statistics like possession, shots on target etc.",
+        "Lastly, I am curious about the dimensions of the 'Empire State Building', and I would like the dimensions in feet.",
+        "Could you assist me with these?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you help me with a few tasks? First, I would like to visualize a sine wave with a frequency of 5 Hz, starting from 0 radians and ending at 10 radians, with an amplitude of 2 and a phase shift of 1 radian. Secondly, I have a dataset `dataset` that I would like to train a Random Forest Model on. The dataset has 1000 rows and 20 columns, and I would like to set the number of trees in the forest to 200 and the maximum depth of the tree to 10. Thirdly, I am interested in the last match played by the soccer club 'Manchester United', and I would like to include match statistics like possession, shots on target etc. Lastly, I am curious about the dimensions of the 'Empire State Building', and I would like the dimensions in feet. Could you assist me with these?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_124": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me plan my meals for the day?",
+        "I want to start with a breakfast recipe using eggs, milk, and bread, and it should not exceed 300 calories.",
+        "Then, for lunch, I want to try a new restaurant that serves dishes with chicken, tomatoes, and lettuce, and the dishes should not be more than 500 calories.",
+        "In the evening, I have a recipe for dinner that uses beef, but I want to replace the beef with tofu and keep the total calories under 600.",
+        "Can you assist me with these?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me plan my meals for the day? I want to start with a breakfast recipe using eggs, milk, and bread, and it should not exceed 300 calories. Then, for lunch, I want to try a new restaurant that serves dishes with chicken, tomatoes, and lettuce, and the dishes should not be more than 500 calories. In the evening, I have a recipe for dinner that uses beef, but I want to replace the beef with tofu and keep the total calories under 600. Can you assist me with these?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_126": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me find a recipe that uses chicken as the main ingredient and doesn't require more than 5 ingredients?",
+        "After that, could you",
+        "find a restaurant that serves Italian cuisine and falls within a mid-range price?",
+        "And finally, could you find another recipe that uses beef as the main ingredient and requires no more than 7 ingredients?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me find a recipe that uses chicken as the main ingredient and doesn't require more than 5 ingredients? After that, could you also find a restaurant that serves Italian cuisine and falls within a mid-range price? And finally, could you find another recipe that uses beef as the main ingredient and requires no more than 7 ingredients?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "price"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_199": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "What is the current temperature and humidity in New York, Los Angeles, London and Tokyo, if I want to include both temperature and humidity in the results?"
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_189": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me plan a trip?",
+        "I want to start by finding a vegan restaurant in San Francisco, CA that operates until at least 22:00.",
+        "Then, I want to book a hotel in the same city.",
+        "I prefer a deluxe room for 3 nights starting from July 1st, and I would like the hotel to be pet-friendly and have a gym.",
+        "After that, I want to find the schedule of the Golden State Warriors for the next 5 games in the NBA.",
+        "Lastly, I have a deck of cards and I want to find the Queen of Hearts in it.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me plan a trip? I want to start by finding a vegan restaurant in San Francisco, CA that operates until at least 22:00. Then, I want to book a hotel in the same city. I prefer a deluxe room for 3 nights starting from July 1st, and I would like the hotel to be pet-friendly and have a gym. After that, I want to find the schedule of the Golden State Warriors for the next 5 games in the NBA. Lastly, I have a deck of cards and I want to find the Queen of Hearts in it.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "start_date"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_multiple_105": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me plan a trip?",
+        "I need to know the distance in kilometers from New York to London using the 'geodistance.find' function, then I want to know the time difference between New York and London using the 'timezones.get_difference' function.",
+        "After that, I want to find flights from New York to London on the date of 'next friday' using the 'flights.search' function.",
+        "Finally, I want to know the distance in miles from London to Paris using the 'geodistance.find' function again.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me plan a trip? I need to know the distance in kilometers from New York to London using the 'geodistance.find' function, then I want to know the time difference between New York and London using the 'timezones.get_difference' function. After that, I want to find flights from New York to London on the date of 'next friday' using the 'flights.search' function. Finally, I want to know the distance in miles from London to Paris using the 'geodistance.find' function again.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "date"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_multiple_164": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"John is a lawyer who is working on a case with docket number '12345' in the 'Supreme Court'.",
+        "He needs to retrieve the details of the 'accused' from this case.",
+        "After his work, he plans to help his son with his homework.",
+        "His son is learning about triangles and he needs to calculate the area of a triangle with a base of 10 units and a height of 5 units.",
+        "The unit of measure is 'square meters'.",
+        "Later, John has to go back to his work and retrieve the 'verdict' details of another case with docket number '67890' in the 'High Court'.",
+        "Can you assist John with these tasks?\""
+      ],
+      "literals": [
+        {
+          "text": "\"John is a lawyer who is working on a case with docket number '12345' in the 'Supreme Court'. He needs to retrieve the details of the 'accused' from this case. After his work, he plans to help his son with his homework. His son is learning about triangles and he needs to calculate the area of a triangle with a base of 10 units and a height of 5 units. The unit of measure is 'square meters'. Later, John has to go back to his work and retrieve the 'verdict' details of another case with docket number '67890' in the 'High Court'. Can you assist John with these tasks?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_155": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "You are given a dataset with various variables including 'Age', 'Income', 'Education', 'Gender', 'Marital Status', and 'Spending Score'.",
+        "You want to predict 'Spending Score' based on the other variables.",
+        "Could you please use the 'run_linear_regression' function to build a linear regression model using 'Age', 'Income', and 'Education' as predictor variables and 'Spending Score' as the target variable without applying standardization on the predictors?",
+        "Then, could you please run the same function again but this time with standardization applied on the predictors?"
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_177": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What is the current price per ounce of gold, silver, platinum, and palladium?"
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_152": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you calculate the result of the following mathematical operation: first, raise the number 3 to the power of 5, then raise the number 2 to the power of 3.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you calculate the result of the following mathematical operation: first, raise the number 3 to the power of 5, then raise the number 2 to the power of 3.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_99": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "\"Can you help me calculate the energy required for a phase change?",
+        "I have a science experiment where I am first melting 500 grams of ice at 0 degrees Celsius, then I am freezing it back.",
+        "After that, I am vaporizing the same mass of water at 100 degrees Celsius",
+        "condensing it back to liquid state.",
+        "The substance I am using for this experiment is water.",
+        "Can you tell me how much energy is required or released during each of these phase changes?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me calculate the energy required for a phase change? I have a science experiment where I am first melting 500 grams of ice at 0 degrees Celsius, then I am freezing it back. After that, I am vaporizing the same mass of water at 100 degrees Celsius and then condensing it back to liquid state. The substance I am using for this experiment is water. Can you tell me how much energy is required or released during each of these phase changes?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_51": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "Search for a Chicken Noodle Soup recipe and a Vegan Salad recipe."
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_123": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "Can you generate four different DNA sequences each with a length of 500, where the first sequence has a preference for nucleotide 'A', the second sequence has a preference for nucleotide 'T', the third sequence has a preference for nucleotide 'C', and the fourth sequence has a preference for nucleotide 'G'?"
+      ],
+      "literals": [
+        {
+          "text": "500",
+          "offset": 68
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_104": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"In a thermodynamics experiment, you are tasked with calculating the entropy change for a process.",
+        "The process starts at an initial temperature of 300 Kelvin and ends at a final temperature of 350 Kelvin.",
+        "The heat capacity of the system is 4.18 J/K.",
+        "The process is isothermal.",
+        "Can you calculate the entropy change for this process?",
+        "What if the process is not isothermal, how does the entropy change?\""
+      ],
+      "literals": [
+        {
+          "text": "\"In a thermodynamics experiment, you are tasked with calculating the entropy change for a process. The process starts at an initial temperature of 300 Kelvin and ends at a final temperature of 350 Kelvin. The heat capacity of the system is 4.18 J/K. The process is isothermal. Can you calculate the entropy change for this process? What if the process is not isothermal, how does the entropy change?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_180": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What were the 'Open', 'Close', 'High', and 'Low' stock prices for Microsoft and Apple over the past 30 days?"
+      ],
+      "literals": [
+        {
+          "text": "30",
+          "offset": 100
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_175": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you please calculate the future value of my investments?",
+        "I have invested $5000 in Apple Inc.",
+        "(AAPL) and expect an annual return of 7% over the next 5 years.",
+        "I have",
+        "invested $8000 in Microsoft Corporation (MSFT) with an expected annual return of 6% for the next 7 years.",
+        "Lastly, I have invested $10000 in Amazon.com, Inc.",
+        "(AMZN) expecting an annual return of 8% for the next 10 years.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you please calculate the future value of my investments? I have invested $5000 in Apple Inc. (AAPL) and expect an annual return of 7% over the next 5 years. I have also invested $8000 in Microsoft Corporation (MSFT) with an expected annual return of 6% for the next 7 years. Lastly, I have invested $10000 in Amazon.com, Inc. (AMZN) expecting an annual return of 8% for the next 10 years.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "invested_amount"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_multiple_117": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me book a ticket for a concert of Taylor Swift in New York with a VIP Seating add-on, then book another ticket for a concert of Ed Sheeran in Los Angeles with a Backstage Pass and Parking Pass add-ons, and finally book a ticket for the Coachella festival in Indio with a Camping Pass and Parking Pass add-ons?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me book a ticket for a concert of Taylor Swift in New York with a VIP Seating add-on, then book another ticket for a concert of Ed Sheeran in Los Angeles with a Backstage Pass and Parking Pass add-ons, and finally book a ticket for the Coachella festival in Indio with a Camping Pass and Parking Pass add-ons?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_166": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "Can you predict the price of a house with an area of 2500 square feet, 3 rooms, constructed in the year 2000, and located in New York,",
+        "compare it with the price of a similar house but with an area of 3000 square feet, constructed in the year 2005, and located in Los Angeles?",
+        "Finally, predict the price of a third house with an area of 2000 square feet, 2 rooms, constructed in the year 1995, and located in Chicago."
+      ],
+      "literals": [
+        {
+          "text": "2500",
+          "offset": 53
+        },
+        {
+          "text": "3",
+          "offset": 71
+        },
+        {
+          "text": "2000",
+          "offset": 104
+        },
+        {
+          "text": "3000",
+          "offset": 209
+        },
+        {
+          "text": "2005",
+          "offset": 251
+        },
+        {
+          "text": "2000",
+          "offset": 345
+        },
+        {
+          "text": "2",
+          "offset": 363
+        },
+        {
+          "text": "1995",
+          "offset": 396
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_170": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me calculate the compound interest for my savings?",
+        "I initially invested $5000 as the principal amount.",
+        "The bank offers an annual interest rate of 2.5%.",
+        "I plan to keep my money in the bank for 10 years.",
+        "Also, the interest is compounded quarterly, so it's compounded 4 times in a year.",
+        "Can you calculate the compound interest I would get for the first 2 years, first 3 years and first 5 years?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me calculate the compound interest for my savings? I initially invested $5000 as the principal amount. The bank offers an annual interest rate of 2.5%. I plan to keep my money in the bank for 10 years. Also, the interest is compounded quarterly, so it's compounded 4 times in a year. Can you calculate the compound interest I would get for the first 2 years, first 3 years and first 5 years?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "rate",
+        "time"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_153": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "You are given a task to train a Random Forest classifier on two different datasets, 'dataset1' and 'dataset2'.",
+        "For the first run, you are asked to set the maximum depth of the trees in the forest to 10 and the number of trees in the forest to 100.",
+        "For the second run, you are asked to set the maximum depth of the trees in the forest to 20 and the number of trees in the forest to 200.",
+        "How would you invoke the 'train_random_forest_classifier' function to accomplish this task?"
+      ],
+      "literals": [
+        {
+          "text": "dataset1",
+          "offset": 85
+        },
+        {
+          "text": "dataset2",
+          "offset": 100
+        },
+        {
+          "text": "10",
+          "offset": 199
+        },
+        {
+          "text": "100",
+          "offset": 243
+        },
+        {
+          "text": "20",
+          "offset": 337
+        },
+        {
+          "text": "200",
+          "offset": 381
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_193": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "Can you send an email to my colleague at john.doe@example.com with the subject \"Project Update\" and the body content \"Dear John, The project is progressing as planned and we are on track to meet our deadlines.",
+        "Best, Alex\", then carbon copy the email to my manager at manager@example.com and blind carbon copy it to the HR at hr@example.com?",
+        "After that, can you send another email to my other colleague at jane.doe@example.com with the subject \"Meeting Reminder\" and the body content \"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM.",
+        "Best, Alex\", and carbon copy it to my assistant at assistant@example.com and blind carbon copy it to the HR at hr@example.com?"
+      ],
+      "literals": [
+        {
+          "text": "john.doe@example.com",
+          "offset": 41
+        },
+        {
+          "text": "\"Project Update\"",
+          "offset": 79
+        },
+        {
+          "text": "\"Dear John, The project is progressing as planned and we are on track to meet our deadlines. Best, Alex\"",
+          "offset": 117
+        },
+        {
+          "text": "manager@example.com",
+          "offset": 267
+        },
+        {
+          "text": "hr@example.com",
+          "offset": 325
+        },
+        {
+          "text": "jane.doe@example.com",
+          "offset": 405
+        },
+        {
+          "text": "\"Meeting Reminder\"",
+          "offset": 443
+        },
+        {
+          "text": "\"Dear Jane, This is a reminder for our meeting scheduled for tomorrow at 10 AM. Best, Alex\"",
+          "offset": 483
+        },
+        {
+          "text": "assistant@example.com",
+          "offset": 614
+        },
+        {
+          "text": "hr@example.com",
+          "offset": 674
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_160": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"In a game of chance, you have a 0.3 probability of winning any given round.",
+        "If you play this game 20 times, what is the probability of winning exactly 5 times?",
+        "Also, if you play the game 50 times, what is the probability of winning exactly 15 times?",
+        "Lastly, if you play the game 100 times, what is the probability of winning exactly 30 times?",
+        "Use the function 'prob_dist.binomial' to compute these probabilities.\""
+      ],
+      "literals": [
+        {
+          "text": "\"In a game of chance, you have a 0.3 probability of winning any given round. If you play this game 20 times, what is the probability of winning exactly 5 times? Also, if you play the game 50 times, what is the probability of winning exactly 15 times? Lastly, if you play the game 100 times, what is the probability of winning exactly 30 times? Use the function 'prob_dist.binomial' to compute these probabilities.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_100": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you tell me what the stock price prediction for Apple Inc.",
+        "is for the next 30 days using the ARIMA model,",
+        "provide the stock forecast for Microsoft Corporation for the next 45 days using the LSTM model?",
+        "After that, could you provide the weather forecast for New York City for the next 7 days,",
+        "give the weather forecast for Los Angeles for the next 14 days?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you tell me what the stock price prediction for Apple Inc. is for the next 30 days using the ARIMA model, and then provide the stock forecast for Microsoft Corporation for the next 45 days using the LSTM model? After that, could you provide the weather forecast for New York City for the next 7 days, and then give the weather forecast for Los Angeles for the next 14 days?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_157": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you use the 'predict_house_price' function to compare the estimated prices of four different houses?",
+        "The first house is located in New York, has 3 bedrooms, 2 bathrooms, and an area of 1500 square feet.",
+        "The second house is in Los Angeles, with 4 bedrooms, 3 bathrooms, and an area of 2000 square feet.",
+        "The third house is in Chicago, with 2 bedrooms, 1 bathroom, and an area of 1200 square feet.",
+        "The fourth house is in Miami, with 3 bedrooms, 2 bathrooms, and an area of 1800 square feet.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you use the 'predict_house_price' function to compare the estimated prices of four different houses? The first house is located in New York, has 3 bedrooms, 2 bathrooms, and an area of 1500 square feet. The second house is in Los Angeles, with 4 bedrooms, 3 bathrooms, and an area of 2000 square feet. The third house is in Chicago, with 2 bedrooms, 1 bathroom, and an area of 1200 square feet. The fourth house is in Miami, with 3 bedrooms, 2 bathrooms, and an area of 1800 square feet.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_93": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "What would be the estimated travel time if I start my journey from New York, make stops at Philadelphia, Washington D.C., and Atlanta, and finally reach Miami?",
+        "Also, what if I skip the stop at Atlanta and directly go to Miami from Washington D.C.?",
+        "And lastly, what if I start from Philadelphia instead of New York, stop at Washington D.C.,",
+        "reach Miami?"
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_43": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "Can you find me any upcoming rock and jazz concerts for the next month in San Francisco, California and New York, New York?"
+      ],
+      "literals": [],
+      "exact_fields": [
+        "time_period"
+      ],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_73": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you compute the derivative of the function 3x^2 + 2x - 1 at the value 5, where the variable present in the function is 'x',",
+        "compute the derivative of the function 4y^3 - 3y^2 + 2y - 1 at the value 3, where the variable present in the function is 'y'?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you compute the derivative of the function 3x^2 + 2x - 1 at the value 5, where the variable present in the function is 'x', and then compute the derivative of the function 4y^3 - 3y^2 + 2y - 1 at the value 3, where the variable present in the function is 'y'?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_106": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me plan my upcoming trip?",
+        "I need to know the estimated traffic from my home in San Francisco to my office in Palo Alto on a typical weekday.",
+        "Also, I'm curious about the distance between these two locations.",
+        "Furthermore, I'm planning a weekend getaway to Los Angeles, so I'd like to know the traffic estimate from Palo Alto to Los Angeles for the coming weekend.",
+        "Lastly, could you provide me with a 5-day weather forecast for Los Angeles?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me plan my upcoming trip? I need to know the estimated traffic from my home in San Francisco to my office in Palo Alto on a typical weekday. Also, I'm curious about the distance between these two locations. Furthermore, I'm planning a weekend getaway to Los Angeles, so I'd like to know the traffic estimate from Palo Alto to Los Angeles for the coming weekend. Lastly, could you provide me with a 5-day weather forecast for Los Angeles?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "time_period"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_74": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What are the prime factors of the number 4567 and 7890, and can you provide these in a formatted string as well as an array?"
+      ],
+      "literals": [
+        {
+          "text": "4567",
+          "offset": 41
+        },
+        {
+          "text": "7890",
+          "offset": 50
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_75": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What are the prime factors of the numbers 45, 100, and 150?"
+      ],
+      "literals": [
+        {
+          "text": "45",
+          "offset": 42
+        },
+        {
+          "text": "100",
+          "offset": 46
+        },
+        {
+          "text": "150",
+          "offset": 55
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_57": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "Book a room for 2 adults and a child at the Sheraton Hotel in New York with check-in on May 1, 2022 and check-out on May 5, 2022.",
+        "Also, Book a room for 1 adult and 2 children at the Marriott in Los Angeles with check-in on June 1, 2022 and check-out on June 10, 2022."
+      ],
+      "literals": [
+        {
+          "text": "2",
+          "offset": 16
+        },
+        {
+          "text": "1",
+          "offset": 92
+        },
+        {
+          "text": "2022",
+          "offset": 95
+        },
+        {
+          "text": "5",
+          "offset": 121
+        },
+        {
+          "text": "2022",
+          "offset": 124
+        },
+        {
+          "text": "1",
+          "offset": 152
+        },
+        {
+          "text": "2",
+          "offset": 164
+        },
+        {
+          "text": "1",
+          "offset": 228
+        },
+        {
+          "text": "2022",
+          "offset": 231
+        },
+        {
+          "text": "10",
+          "offset": 258
+        },
+        {
+          "text": "2022",
+          "offset": 262
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_129": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "You are given two sets of data, the first set is [12, 15, 11, 14, 18, 19, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] and the second set is [32, 35, 31, 34, 38, 39, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46].",
+        "Can you create two histograms using the 'create_histogram' function, one for each data set, with 5 bins each?"
+      ],
+      "literals": [
+        {
+          "text": "12",
+          "offset": 50
+        },
+        {
+          "text": "15",
+          "offset": 54
+        },
+        {
+          "text": "11",
+          "offset": 58
+        },
+        {
+          "text": "14",
+          "offset": 62
+        },
+        {
+          "text": "18",
+          "offset": 66
+        },
+        {
+          "text": "19",
+          "offset": 70
+        },
+        {
+          "text": "13",
+          "offset": 74
+        },
+        {
+          "text": "14",
+          "offset": 78
+        },
+        {
+          "text": "15",
+          "offset": 82
+        },
+        {
+          "text": "16",
+          "offset": 86
+        },
+        {
+          "text": "17",
+          "offset": 90
+        },
+        {
+          "text": "18",
+          "offset": 94
+        },
+        {
+          "text": "19",
+          "offset": 98
+        },
+        {
+          "text": "20",
+          "offset": 102
+        },
+        {
+          "text": "21",
+          "offset": 106
+        },
+        {
+          "text": "22",
+          "offset": 110
+        },
+        {
+          "text": "23",
+          "offset": 114
+        },
+        {
+          "text": "24",
+          "offset": 118
+        },
+        {
+          "text": "25",
+          "offset": 122
+        },
+        {
+          "text": "26",
+          "offset": 126
+        },
+        {
+          "text": "32",
+          "offset": 153
+        },
+        {
+          "text": "35",
+          "offset": 157
+        },
+        {
+          "text": "31",
+          "offset": 161
+        },
+        {
+          "text": "34",
+          "offset": 165
+        },
+        {
+          "text": "38",
+          "offset": 169
+        },
+        {
+          "text": "39",
+          "offset": 173
+        },
+        {
+          "text": "33",
+          "offset": 177
+        },
+        {
+          "text": "34",
+          "offset": 181
+        },
+        {
+          "text": "35",
+          "offset": 185
+        },
+        {
+          "text": "36",
+          "offset": 189
+        },
+        {
+          "text": "37",
+          "offset": 193
+        },
+        {
+          "text": "38",
+          "offset": 197
+        },
+        {
+          "text": "39",
+          "offset": 201
+        },
+        {
+          "text": "40",
+          "offset": 205
+        },
+        {
+          "text": "41",
+          "offset": 209
+        },
+        {
+          "text": "42",
+          "offset": 213
+        },
+        {
+          "text": "43",
+          "offset": 217
+        },
+        {
+          "text": "44",
+          "offset": 221
+        },
+        {
+          "text": "45",
+          "offset": 225
+        },
+        {
+          "text": "46",
+          "offset": 229
+        },
+        {
+          "text": "5",
+          "offset": 331
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_96": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "\"In a physics experiment, you are given two charges.",
+        "The first charge has a magnitude of 5 coulombs and the second charge has a magnitude of 10 coulombs.",
+        "These charges are placed at a distance of 2 meters from each other.",
+        "You are asked to calculate the electromagnetic force between these charges.",
+        "You perform the experiment twice.",
+        "The first time, the charges are placed in a vacuum, which has a permittivity of 8.854 x 10^-12 F/m.",
+        "The second time, the charges are placed in a medium with a relative permittivity of 5 x 10^-12 F/m.",
+        "Can you calculate the electromagnetic force between the charges in both scenarios?\""
+      ],
+      "literals": [
+        {
+          "text": "\"In a physics experiment, you are given two charges. The first charge has a magnitude of 5 coulombs and the second charge has a magnitude of 10 coulombs. These charges are placed at a distance of 2 meters from each other. You are asked to calculate the electromagnetic force between these charges. You perform the experiment twice. The first time, the charges are placed in a vacuum, which has a permittivity of 8.854 x 10^-12 F/m. The second time, the charges are placed in a medium with a relative permittivity of 5 x 10^-12 F/m. Can you calculate the electromagnetic force between the charges in both scenarios?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_50": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "How to save game progress at stage 7 in easy mode and stage 3 in hard mode?"
+      ],
+      "literals": [
+        {
+          "text": "7",
+          "offset": 35
+        },
+        {
+          "text": "3",
+          "offset": 60
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_176": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "\"John invested $5000 in a mutual fund 5 years ago.",
+        "Today, the value of his investment has grown to $7000.",
+        "He wants to compare this with another investment he made 3 years ago where he invested $8000 and now it's worth $12000.",
+        "Can you help John calculate the Compound Annual Growth Rate (CAGR) for both these investments?\""
+      ],
+      "literals": [
+        {
+          "text": "\"John invested $5000 in a mutual fund 5 years ago. Today, the value of his investment has grown to $7000. He wants to compare this with another investment he made 3 years ago where he invested $8000 and now it's worth $12000. Can you help John calculate the Compound Annual Growth Rate (CAGR) for both these investments?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_129": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me with a couple of conversions?",
+        "First, I have 5000 Euros that I want to convert into US Dollars using the latest exchange rate.",
+        "Then, I have another 3000 Euros that I want to convert into British Pounds, but this time, I want to use the last known exchange rate.",
+        "After that, I have a distance of 100 kilometers that I want to convert into miles.",
+        "Lastly, I have a weight of 75 kilograms that I want to convert into pounds.",
+        "Can you do these conversions for me?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me with a couple of conversions? First, I have 5000 Euros that I want to convert into US Dollars using the latest exchange rate. Then, I have another 3000 Euros that I want to convert into British Pounds, but this time, I want to use the last known exchange rate. After that, I have a distance of 100 kilometers that I want to convert into miles. Lastly, I have a weight of 75 kilograms that I want to convert into pounds. Can you do these conversions for me?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "amount"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_multiple_197": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "\"Could you help me plan a dinner party?",
+        "I need to find a Vegetarian recipe that uses potatoes, carrots, and onions and serves 4 people.",
+        "Also, I'm hosting this party in New York and I would like to know the detailed weather forecast for the next 12 hours, including precipitation details.",
+        "Lastly, my friend is joining from Tokyo and I need to know the time difference between New York and Tokyo to schedule the party at a convenient time for both of us.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you help me plan a dinner party? I need to find a Vegetarian recipe that uses potatoes, carrots, and onions and serves 4 people. Also, I'm hosting this party in New York and I would like to know the detailed weather forecast for the next 12 hours, including precipitation details. Lastly, my friend is joining from Tokyo and I need to know the time difference between New York and Tokyo to schedule the party at a convenient time for both of us.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_149": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me with a few tasks?",
+        "First, I need to book a hotel room in Paris for 5 nights starting from 20th June.",
+        "I prefer a deluxe room and would like the hotel to have a gym and offer free breakfast.",
+        "Secondly, I am curious about the last match played by the soccer club 'Manchester United'.",
+        "Could you fetch the details for me?",
+        "Also, include the match statistics.",
+        "Lastly, I recently measured my weight and height.",
+        "I weigh 75 kilograms and my height is 1.8 meters.",
+        "Could you calculate my Body Mass Index (BMI)?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me with a few tasks? First, I need to book a hotel room in Paris for 5 nights starting from 20th June. I prefer a deluxe room and would like the hotel to have a gym and offer free breakfast. Secondly, I am curious about the last match played by the soccer club 'Manchester United'. Could you fetch the details for me? Also, include the match statistics. Lastly, I recently measured my weight and height. I weigh 75 kilograms and my height is 1.8 meters. Could you calculate my Body Mass Index (BMI)?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "start_date"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_78": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me find the greatest common divisor of the following pairs of integers: (45, 60) and (81, 63)?",
+        "Please use the number_theory.gcd function to compute this.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me find the greatest common divisor of the following pairs of integers: (45, 60) and (81, 63)? Please use the number_theory.gcd function to compute this.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_130": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me find four restaurants in New York that serve Italian food and cater to my dietary requirements of being vegan and gluten-free,",
+        "find four more restaurants in Los Angeles that serve the same type of food and",
+        "cater to my dietary requirements?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me find four restaurants in New York that serve Italian food and cater to my dietary requirements of being vegan and gluten-free, and then find four more restaurants in Los Angeles that serve the same type of food and also cater to my dietary requirements?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_163": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"John is planning to invest in a mutual fund.",
+        "He has $5000 to start with and the fund he is interested in has an annual yield rate of 7%.",
+        "He plans to keep his money in the fund for 10 years.",
+        "After 10 years, he wants to use part of his investment returns to build a circular garden in his backyard.",
+        "The radius of the garden will be 5 meters.",
+        "Can you help him calculate how much money he will have in his mutual fund after 10 years and what will be the area of his circular garden?\""
+      ],
+      "literals": [
+        {
+          "text": "\"John is planning to invest in a mutual fund. He has $5000 to start with and the fund he is interested in has an annual yield rate of 7%. He plans to keep his money in the fund for 10 years. After 10 years, he wants to use part of his investment returns to build a circular garden in his backyard. The radius of the garden will be 5 meters. Can you help him calculate how much money he will have in his mutual fund after 10 years and what will be the area of his circular garden?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "investment_amount"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_59": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "How much will it cost in dollars if I transfer 15000 Euro to dollars?",
+        "and how much if I convert 200 pounds to dollars?"
+      ],
+      "literals": [
+        {
+          "text": "15000",
+          "offset": 47
+        },
+        {
+          "text": "200",
+          "offset": 96
+        }
+      ],
+      "exact_fields": [
+        "amount"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_147": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you calculate the time it would take for light to travel from Earth to a newly discovered exoplanet that is 4.22 light years away, then to another exoplanet that is 6.1 light years from the first one, and finally back to Earth which is 5.88 light years from the second exoplanet?",
+        "Assume the speed of light in vacuum is 299792458 m/s.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you calculate the time it would take for light to travel from Earth to a newly discovered exoplanet that is 4.22 light years away, then to another exoplanet that is 6.1 light years from the first one, and finally back to Earth which is 5.88 light years from the second exoplanet? Assume the speed of light in vacuum is 299792458 m/s.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_179": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "What were the stock prices of Apple Inc.",
+        "listed on NASDAQ and Microsoft Corporation listed on NYSE for the past 10 and 15 days respectively?"
+      ],
+      "literals": [
+        {
+          "text": "10",
+          "offset": 112
+        },
+        {
+          "text": "15",
+          "offset": 119
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_183": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Imagine you are a drone operator.",
+        "You are currently operating a drone that is at a point (5, 7) in the sky.",
+        "You are asked to move the drone to a new point (10, 15).",
+        "After reaching the new point, you are again asked to move the drone to another point (20, 25).",
+        "Can you calculate the total distance the drone has traveled using the Euclidean norm method?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Imagine you are a drone operator. You are currently operating a drone that is at a point (5, 7) in the sky. You are asked to move the drone to a new point (10, 15). After reaching the new point, you are again asked to move the drone to another point (20, 25). Can you calculate the total distance the drone has traveled using the Euclidean norm method?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_174": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you help me with a few tasks?",
+        "First, I need to convert 5000 Euros to US dollars.",
+        "After that, I would like to know the population of turtles in Galapagos Islands in the year 2018, and",
+        "include the species information.",
+        "Then, I need to plan a trip from New York to Los Angeles, but I want to avoid tolls and ferries.",
+        "Finally, I need to convert 3000 British Pounds to Japanese Yen.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you help me with a few tasks? First, I need to convert 5000 Euros to US dollars. After that, I would like to know the population of turtles in Galapagos Islands in the year 2018, and also include the species information. Then, I need to plan a trip from New York to Los Angeles, but I want to avoid tolls and ferries. Finally, I need to convert 3000 British Pounds to Japanese Yen.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "amount"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_139": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "Can you use the function 'employee.fetch_data' to fetch the 'Personal Info', 'Job History', 'Payroll', and 'Attendance' data fields for an employee with the unique ID of 12345 from the company named 'Tech Solutions'?",
+        "And then, can you repeat the same process for another employee with the unique ID of 67890 from the same company?"
+      ],
+      "literals": [
+        {
+          "text": "12345",
+          "offset": 170
+        },
+        {
+          "text": "67890",
+          "offset": 302
+        }
+      ],
+      "exact_fields": [
+        "employee_id"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_172": {
+      "route": "data",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "\"Imagine you have two different investment opportunities.",
+        "The first one has a present value of $5000, an annual interest rate of 5%, and you plan to hold it for 10 years.",
+        "The second one has a present value of $7000, an annual interest rate of 4%, and you plan to hold it for 15 years.",
+        "Both investments compound interest annually.",
+        "Can you calculate the future value of both investments using the finance.predict_future_value function?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Imagine you have two different investment opportunities. The first one has a present value of $5000, an annual interest rate of 5%, and you plan to hold it for 10 years. The second one has a present value of $7000, an annual interest rate of 4%, and you plan to hold it for 15 years. Both investments compound interest annually. Can you calculate the future value of both investments using the finance.predict_future_value function?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "annual_interest_rate",
+        "time_years"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_189": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "Can you find me parks in New York, USA that have a Tennis Court and a Picnic Area, then find parks in Los Angeles, USA that have a Playground and Running Track, and finally find parks in Chicago, USA that have a Tennis Court and a Playground?"
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_76": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "What is the greatest common divisor (GCD) of the two pairs of numbers (45, 60) and (81, 27)?"
+      ],
+      "literals": [
+        {
+          "text": "45",
+          "offset": 71
+        },
+        {
+          "text": "60",
+          "offset": 75
+        },
+        {
+          "text": "81",
+          "offset": 84
+        },
+        {
+          "text": "27",
+          "offset": 88
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_47": {
+      "route": "state_case",
+      "mechanism": "step_entity_parameter_binding",
+      "clauses": [
+        "What is the current ranking of Barcelona and Manchester United in the UEFA Champions League and La Liga respectively?"
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_162": {
+      "route": "data",
+      "mechanism": "tool_result_reference_or_explicit_fallback",
+      "clauses": [
+        "\"Imagine you are planning your finances and you want to calculate the future value of your investments.",
+        "You have an initial investment of $5000, an annual rate of return of 7%, and you plan to invest for 10 years.",
+        "Additionally, you will be making regular contributions of $200.",
+        "After calculating the future value, you want to visualize your annual returns over the past 10 years.",
+        "The returns are as follows: [7, 8, 9, 6, 7, 8, 10, 9, 8, 7] and you want to create a histogram with 5 bins to better understand the distribution of returns.",
+        "Later, you decide to take a break and engage in some art.",
+        "You want to mix two primary paint colors, blue and yellow, and adjust the resulting color's lightness level to 70%.",
+        "Can you calculate the future value of your investment, create the histogram, and mix the paint colors accordingly?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Imagine you are planning your finances and you want to calculate the future value of your investments. You have an initial investment of $5000, an annual rate of return of 7%, and you plan to invest for 10 years. Additionally, you will be making regular contributions of $200. After calculating the future value, you want to visualize your annual returns over the past 10 years. The returns are as follows: [7, 8, 9, 6, 7, 8, 10, 9, 8, 7] and you want to create a histogram with 5 bins to better understand the distribution of returns. Later, you decide to take a break and engage in some art. You want to mix two primary paint colors, blue and yellow, and adjust the resulting color's lightness level to 70%. Can you calculate the future value of your investment, create the histogram, and mix the paint colors accordingly?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "rate_of_return"
+      ],
+      "multi": true,
+      "dependent": true,
+      "data_signal": true
+    },
+    "parallel_multiple_161": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me with a few calculations?",
+        "First, I'm curious about the current classical chess rating of a player named Magnus Carlsen.",
+        "Second, I have a quadratic equation that I'm struggling with, it's 2x² - 3x + 1 = 0, could you find the roots for me?",
+        "Lastly, I made an investment 5 years ago.",
+        "The initial value was $5000 and now it's worth $8000.",
+        "Could you calculate the Compound Annual Growth Rate (CAGR) for me?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me with a few calculations? First, I'm curious about the current classical chess rating of a player named Magnus Carlsen. Second, I have a quadratic equation that I'm struggling with, it's 2x² - 3x + 1 = 0, could you find the roots for me? Lastly, I made an investment 5 years ago. The initial value was $5000 and now it's worth $8000. Could you calculate the Compound Annual Growth Rate (CAGR) for me?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_44": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "Find me all the classical concerts near Berlin and Paris happening next Friday, and I am interested only in those with available parking."
+      ],
+      "literals": [],
+      "exact_fields": [
+        "date"
+      ],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_148": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you tell me the net worth of the famous footballer Lionel Messi in Euros?",
+        "After that, I would like to know the net worth of the basketball player LeBron James in British Pounds.",
+        "Also, I'm curious about the Body Mass Index (BMI) of a person who weighs 85 kilograms and is 180 centimeters tall using the metric system.",
+        "Lastly, could you calculate the BMI of another person who weighs 200 pounds and is 6 feet 2 inches tall using the imperial system?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you tell me the net worth of the famous footballer Lionel Messi in Euros? After that, I would like to know the net worth of the basketball player LeBron James in British Pounds. Also, I'm curious about the Body Mass Index (BMI) of a person who weighs 85 kilograms and is 180 centimeters tall using the metric system. Lastly, could you calculate the BMI of another person who weighs 200 pounds and is 6 feet 2 inches tall using the imperial system?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_138": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you help me with a few tasks?",
+        "Firstly, I am working on a physics experiment and I need to calculate the magnetic field at the center of a circular loop.",
+        "The loop carries a current of 5 Amperes and has a radius of 0.02 meters.",
+        "Secondly, I am planning to attend a concert of my favorite artist, Taylor Swift, in New York.",
+        "I need to book 3 tickets for the concert.",
+        "Lastly, I am doing a research on Apple Inc.",
+        "and I need to find the details of lawsuits involving Apple from the year 2010.",
+        "Specifically, I am interested in lawsuits related to 'Patent' issues.",
+        "Could you assist me with these?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you help me with a few tasks? Firstly, I am working on a physics experiment and I need to calculate the magnetic field at the center of a circular loop. The loop carries a current of 5 Amperes and has a radius of 0.02 meters. Secondly, I am planning to attend a concert of my favorite artist, Taylor Swift, in New York. I need to book 3 tickets for the concert. Lastly, I am doing a research on Apple Inc. and I need to find the details of lawsuits involving Apple from the year 2010. Specifically, I am interested in lawsuits related to 'Patent' issues. Could you assist me with these?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_68": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"John is working on a project where he needs to calculate the area of two right-angled triangles.",
+        "The first triangle has a base of 12 meters and a height of 15 meters.",
+        "The second triangle has a base of 18 meters and a height of 24 meters.",
+        "He wants to know the total area of these two triangles in square meters.",
+        "Can you help him calculate this?\""
+      ],
+      "literals": [
+        {
+          "text": "\"John is working on a project where he needs to calculate the area of two right-angled triangles. The first triangle has a base of 12 meters and a height of 15 meters. The second triangle has a base of 18 meters and a height of 24 meters. He wants to know the total area of these two triangles in square meters. Can you help him calculate this?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_112": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you please help me find the price of the artwork named 'Starry Night' by the artist 'Vincent Van Gogh' on the 'Sotheby' auction platform,",
+        "fetch the price of another artwork called 'The Scream' by 'Edvard Munch' on the 'Christie' platform?",
+        "After that, I would like to search for a book titled 'To Kill a Mockingbird' by the author 'Harper Lee' in the 'New York Public Library',",
+        "look for another book named '1984' by 'George Orwell' in the 'British Library'.\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you please help me find the price of the artwork named 'Starry Night' by the artist 'Vincent Van Gogh' on the 'Sotheby' auction platform, and then fetch the price of another artwork called 'The Scream' by 'Edvard Munch' on the 'Christie' platform? After that, I would like to search for a book titled 'To Kill a Mockingbird' by the author 'Harper Lee' in the 'New York Public Library', and then look for another book named '1984' by 'George Orwell' in the 'British Library'.\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_149": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "What is the distance in miles between the celestial bodies Mars and Venus,",
+        "between Mars and Jupiter, given that the function 'calculate_distance' requires the names of the two celestial bodies and the unit of measurement?"
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_40": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "Give me the detail of the exhibition named 'Wonder of Nature' in the Louvre museum, and 'Age of Reptiles' in the British Museum.",
+        "Plus their cost per visit for children and adult."
+      ],
+      "literals": [],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_146": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "You are an art curator and a part-time biologist.",
+        "You have a painting in your collection that is currently 24x36 inches, painted with acrylic and has a dominant color of blue.",
+        "You want to modify the painting's size to 30x40 inches, change the medium to oil, and the dominant color to red.",
+        "After this, you want to predict the evolutionary rate of the African elephant species for the next 100 years using the Darwin model.",
+        "Later in the day, you are planning a game of poker with friends and you want to calculate the probability of getting a royal flush.",
+        "In a deck of 52 cards, there are 4 possible outcomes that result in a royal flush.",
+        "You want the result to be rounded to 3 decimal places.",
+        "What would be the new attributes of the painting, the predicted evolutionary rate of the African elephant, and the probability of getting a royal flush in your poker game?"
+      ],
+      "literals": [
+        {
+          "text": "24x36",
+          "offset": 107
+        },
+        {
+          "text": "30x40",
+          "offset": 218
+        },
+        {
+          "text": "100",
+          "offset": 388
+        },
+        {
+          "text": "52",
+          "offset": 569
+        },
+        {
+          "text": "4",
+          "offset": 589
+        },
+        {
+          "text": "3",
+          "offset": 676
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_115": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you help me plan my trip to New York?",
+        "I would like to visit a modern art installation, a park with a playground and a picnic area, and a popular monument.",
+        "Could you find these for me?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you help me plan my trip to New York? I would like to visit a modern art installation, a park with a playground and a picnic area, and a popular monument. Could you find these for me?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_176": {
+      "route": "data",
+      "mechanism": null,
+      "clauses": [
+        "\"Could you help me with a few tasks?",
+        "First, I'd like to book a hotel room at the 'Hilton' in 'Los Angeles, CA' from '2022-05-01' to '2022-05-10' and I need '2' rooms.",
+        "Second, I'm curious about the time difference between 'New York, NY' and 'Los Angeles, CA'.",
+        "Third, I've been trying to keep track of my health and I'd like to calculate my Body Mass Index (BMI).",
+        "I weigh '75' kilograms and I'm '180' centimeters tall, and I'd like to use the 'metric' system.",
+        "Lastly, I've written a piece of text in 'English' and I'd like to perform a sentiment analysis on it.",
+        "The text is 'I had a wonderful day at the beach.",
+        "The weather was perfect and I enjoyed a delicious ice cream.' Can you assist me with these?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Could you help me with a few tasks? First, I'd like to book a hotel room at the 'Hilton' in 'Los Angeles, CA' from '2022-05-01' to '2022-05-10' and I need '2' rooms. Second, I'm curious about the time difference between 'New York, NY' and 'Los Angeles, CA'. Third, I've been trying to keep track of my health and I'd like to calculate my Body Mass Index (BMI). I weigh '75' kilograms and I'm '180' centimeters tall, and I'd like to use the 'metric' system. Lastly, I've written a piece of text in 'English' and I'd like to perform a sentiment analysis on it. The text is 'I had a wonderful day at the beach. The weather was perfect and I enjoyed a delicious ice cream.' Can you assist me with these?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [
+        "end_date",
+        "start_date"
+      ],
+      "multi": true,
+      "dependent": false,
+      "data_signal": true
+    },
+    "parallel_53": {
+      "route": "base",
+      "mechanism": null,
+      "clauses": [
+        "Tell me a cooking recipe for 'Lasagne Bolognese' for serving 4 people and another one for 'Caesar Salad' for serving 2 people"
+      ],
+      "literals": [
+        {
+          "text": "4",
+          "offset": 61
+        },
+        {
+          "text": "2",
+          "offset": 117
+        }
+      ],
+      "exact_fields": [],
+      "multi": false,
+      "dependent": false,
+      "data_signal": false
+    },
+    "parallel_multiple_123": {
+      "route": "state",
+      "mechanism": null,
+      "clauses": [
+        "\"Can you tell me how many active players were engaged with the video game 'Call of Duty: Modern Warfare' in the year 2019 on the 'Playstation' platform,",
+        "compare that with the number of active players for the same game in the year 2020 on the 'PC' platform?",
+        "Also, could you provide the sales figures for 'Call of Duty: Modern Warfare' for the year 2019 on the 'Playstation' platform",
+        "for the year 2020 on the 'PC' platform?\""
+      ],
+      "literals": [
+        {
+          "text": "\"Can you tell me how many active players were engaged with the video game 'Call of Duty: Modern Warfare' in the year 2019 on the 'Playstation' platform, and then compare that with the number of active players for the same game in the year 2020 on the 'PC' platform? Also, could you provide the sales figures for 'Call of Duty: Modern Warfare' for the year 2019 on the 'Playstation' platform and then for the year 2020 on the 'PC' platform?\"",
+          "offset": 0
+        }
+      ],
+      "exact_fields": [],
+      "multi": true,
+      "dependent": false,
+      "data_signal": false
+    }
+  },
+  "sha256": {
+    "outputs/router_bfcl_20261212/run.py": "f224ab582015f0ba730efdb0d3e0174d9d8c3e32121908a73ab631708068d8fa",
+    "outputs/router_bfcl_20261212/router.py": "1d98504e5a2150f0a93d28649a245f38d91b75b15d33420cded7d5f8e93d9052",
+    "tmp/evotool_latest_audit/data_schema/bfcl/samples.json": "420de7de354868067b77cee605507fa424232b4f612eb5e5d5a8698df5f86d1d",
+    "outputs/evotool_review/generalization/data/bfcl/samples.json": "da3e1dbcdbbc1352c90d3ee981b6753eeebb62c30df741d9fd98f323860a9ac6",
+    "tmp/evotool_latest_audit/configs/bfcl_aligned_evolution.yaml": "5d1035e148d9c13aadc2dba0ad3922d9b34f17c272e5fc6a46e73ba0413ae207",
+    "outputs/evotool_review/generalization/raw/BFCL_v4_live_parallel_multiple.json": "21d4b9319c1faac431e22757b367ea28917fe467364c3a4b17f16ec06d4f6e79",
+    "outputs/evotool_review/generalization/raw/BFCL_v4_parallel.json": "19f51a82eff42e5d62541aa500115a056eb78f437c2ba1f10415fd7c8e5dda84",
+    "outputs/evotool_review/generalization/raw/BFCL_v4_parallel_multiple.json": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+    "outputs/case_library_v4/success_cases.jsonl": "c5e68e40e519b16800cf869da52fff449e110a21a57decdc06650132d124aa8e",
+    "outputs/case_library_v4/failure_cases.jsonl": "b5d6fe71876656bc0d6fb31754358e9f12139e28a4991199574bc972cb8f62eb",
+    "outputs/evotool_review/generalization/raw/possible_answer/BFCL_v4_live_parallel_multiple.json": "f5b5f360556c5feb51db46fb9f56ee4b304f4b45b161599bbb14161c98a2873f",
+    "outputs/evotool_review/generalization/raw/possible_answer/BFCL_v4_parallel.json": "8a6aa19c1adddc6a5a2f7e40f9dbf30cc7e95815e7b830c90589ab318229e0f0",
+    "outputs/evotool_review/generalization/raw/possible_answer/BFCL_v4_parallel_multiple.json": "5ebf24f458c1f16300c05505d83d6f0a1b68b79be273a033febd0d4f840507e3",
+    "outputs/case_library_v4/run_experiment.py": "dbe24740fca5ad646445bf0c5aa55c18044541bb226c521f76aec4afa0834943",
+    "tmp/evotool_latest_audit/run.py": "51c2d195986cfd2f76be2d9f4ac1285deb1678ea355dc850c3a0634cb2f2a31c",
+    "tmp/evotool_latest_audit/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/evotool_latest_audit/src/benchmarks.py": "39b8f39dd764a7f65d7bb60c876ad5b8e5c1cfef6264b65248f1d4e8aa73bd9c",
+    "tmp/evotool_latest_audit/src/bfcl_error_analysis.py": "ae0ce2dfc19d4a737a789e482393b33414757c4044bc0b9da18c73fb3d2ab93c",
+    "tmp/evotool_latest_audit/src/config.py": "d6a6a14690c9e7692910a55fad8fb1144221502b0fcc740dabe0c3b2af6e7ecc",
+    "tmp/evotool_latest_audit/src/env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/evotool_latest_audit/src/env/executor.py": "c1d5dac6175908b0231935c4b0ccea9fd18e2ec71f13010f1d5f24f01c33a9f3",
+    "tmp/evotool_latest_audit/src/env/registry.py": "5c558d39df7a3c49a8b3fb89d5aae25e0907ce87dd7bff9f093f6c56db4ca337",
+    "tmp/evotool_latest_audit/src/envs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/evotool_latest_audit/src/envs/taubench_env.py": "4f997665d8eecf8def730b8ade26428b1bd117c4a7514ba7d032f2a5a6acec2f",
+    "tmp/evotool_latest_audit/src/envs/taubench_tools.py": "922f480bea9f8d87357276b3c8aa895bd48ed4604e1795f63a29795e3acf96e4",
+    "tmp/evotool_latest_audit/src/eval_bfcl.py": "4c26854be28697704da08af9030dff335fa0c23df3fe212f705ce8c0f07bfd4d",
+    "tmp/evotool_latest_audit/src/eval_bfcl_ast.py": "633f53e249cdb515f2f8d74adb1b3ac230f1431218711873413dd8f5790a42a8",
+    "tmp/evotool_latest_audit/src/eval_toolbench_judge.py": "6cc0b55c5616bbd78b0756ccd9b2f95d4c09fbeee51e11ed3cbd659c04b9278a",
+    "tmp/evotool_latest_audit/src/evaluators.py": "c0e6c49bf3864606dfd038f401614e22bbaae6eed440da0980978d4432e09f3b",
+    "tmp/evotool_latest_audit/src/evolve/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/evotool_latest_audit/src/evolve/blame.py": "fa696b7b976684b4649826dad3f01c44fe212a7f6d88462caba765e31ddfcfd1",
+    "tmp/evotool_latest_audit/src/evolve/diagnostics.py": "a080b990fcd96aa5861139b3cc09d82be88df94c8e3ee5f06e187bd1f3719a5d",
+    "tmp/evotool_latest_audit/src/evolve/loop.py": "7049f69e6aaf019c07a55815221e6c12cd11e9e7065a5e8f3d60156a28ad4b7a",
+    "tmp/evotool_latest_audit/src/evolve/mutate.py": "2eb7b4d6b46d5b55dbc3d882449c25e8ae2532e843990204d37147380ea73cda",
+    "tmp/evotool_latest_audit/src/evolve/select.py": "adb37f9ba0d0bbb34e73e88eb72562df81c5ba02f355541debe5fac6d1208d77",
+    "tmp/evotool_latest_audit/src/llm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/evotool_latest_audit/src/llm/client.py": "f0523009b5e77ac21c43b905930b997fb249c498ad1035b883f35c159d2bf437",
+    "tmp/evotool_latest_audit/src/metrics.py": "1985bbfe622c3b43a7ad91b84668e30f0105a7e5f9abbfe1677b21a371341b55",
+    "tmp/evotool_latest_audit/src/policy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmp/evotool_latest_audit/src/policy/agent.py": "5023b801e8fbb6982bc869758b7bdfc0ede6c373cabc464eefe4093ed2f0babe",
+    "tmp/evotool_latest_audit/src/policy/modules.py": "fd59c9a5e22079506afebeb05c168e072b946a5360829c2c1923ad997cbab6f7",
+    "tmp/evotool_latest_audit/src/policy/shared_state.py": "1e164eddea8a7b013d9781afd3e1a951f9c8b83101ade254f71abd7b51b90843",
+    "tmp/evotool_latest_audit/src/policy/structured_contract.py": "2d378198018c71771498c42b940a06630106a0b39affee0c6eed80262b132362",
+    "tmp/evotool_latest_audit/src/prompts.py": "fbd43cd1f6bf111ed03f6d08af5a59918c49d7ae277ac041191448092cc8447b",
+    "tmp/evotool_latest_audit/src/runlog.py": "a227618aa6092022b9690e88e635d09f5f2e0d2e2a3326c29b3d9780bdc19692",
+    "tmp/evotool_latest_audit/src/schema_repair.py": "218352608610e33aaaab41bdb81dc37eed85574055d197e77e737d7942fdcaf7",
+    "tmp/evotool_latest_audit/scripts/run_bfcl_state_case_combined.py": "974a28e06b96aad983de154f2f12319d2525ff8b1a76f58beb21316a98d66b1b",
+    "tmp/evotool_latest_audit/scripts/run_bfcl_multilevel_interventions.py": "74efbeed25069f0a8bb195518e506d0adf72e025a360dc4e5d8342bcdcf90785",
+    "tmp/evotool_latest_audit/scripts/data/build_bfcl.py": "65b35b8b53a29a13a2adf07f2a08f18f9628e6260f712f689aedccb4f7727cd9"
+  }
+}

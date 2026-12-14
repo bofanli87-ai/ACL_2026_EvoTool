@@ -1,0 +1,38 @@
+{
+  "targets": {
+    "no_state": {
+      "successes": 3,
+      "attempts": 5,
+      "planner_valids": 3,
+      "contract_changed_episodes": 0
+    },
+    "coarse_state": {
+      "successes": 3,
+      "attempts": 5,
+      "planner_valids": 3,
+      "contract_changed_episodes": 0
+    },
+    "paired": {
+      "fixes": 0,
+      "regressions": 0
+    }
+  },
+  "controls": {
+    "no_state": {
+      "successes": 3,
+      "attempts": 5,
+      "planner_valids": 3,
+      "contract_changed_episodes": 0
+    },
+    "coarse_state": {
+      "successes": 3,
+      "attempts": 5,
+      "planner_valids": 3,
+      "contract_changed_episodes": 0
+    },
+    "paired": {
+      "fixes": 1,
+      "regressions": 1
+    }
+  }
+}

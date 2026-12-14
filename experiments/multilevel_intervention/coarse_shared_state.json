@@ -1,0 +1,21 @@
+{
+  "schema_version": "coarse-shared-state-v1",
+  "authoring_rule": "Annotate only request structure visible in the user query. Do not supply tools, step counts, argument names or values, gold calls, or imagined tool outputs.",
+  "common": {
+    "evidence_boundary": "Only the user request and tool descriptions are available before execution. A later tool result is unknown until that tool runs.",
+    "binding_policy": "Keep constraints local to the relevant request. Treat values derived from user text, model inferences, and later tool results as different sources.",
+    "execution_status": "no_execution"
+  },
+  "cases": {
+    "bfcl_55": "multiple requests involving different named entities; keep their constraints separate",
+    "bfcl_109": "one operation requested for multiple variants of an input quantity",
+    "bfcl_149": "one search request mentions alternative categories; check coverage of each requested category",
+    "bfcl_29": "two related information requests about the same subject; optional details need evidence",
+    "bfcl_56": "a lookup followed by questions about the found item; its exact returned identity is unresolved before execution",
+    "bfcl_44": "two comparisons involving different objects and locations; keep their attributes separate",
+    "bfcl_63": "one scenario asks for multiple derived quantities; preserve units and rounding constraints",
+    "bfcl_58": "search across multiple locations with shared preferences; do not turn preferences into extra tasks",
+    "bfcl_145": "two requested calculations; preserve each operation's input ordering and scope",
+    "bfcl_27": "a lookup followed by a calculation; no transaction data or balance has been observed before execution"
+  }
+}

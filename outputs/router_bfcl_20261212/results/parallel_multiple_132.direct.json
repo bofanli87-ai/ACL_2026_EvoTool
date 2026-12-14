@@ -1,0 +1,44 @@
+{
+  "id": "parallel_multiple_132",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 640,
+  "truncated": 0,
+  "seconds": 4.487323199999992,
+  "calls": [
+    {
+      "tool": "calculus.derivative",
+      "args": {
+        "function": "3x^2 + 2x - 1",
+        "value": 2,
+        "function_variable": "x"
+      }
+    },
+    {
+      "tool": "calculus.derivative",
+      "args": {
+        "function": "5y^3 - 4y + 2",
+        "value": 3,
+        "function_variable": "y"
+      }
+    },
+    {
+      "tool": "get_personality_traits",
+      "args": {
+        "type": "INTJ",
+        "traits": [
+          "strengths",
+          "weaknesses"
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

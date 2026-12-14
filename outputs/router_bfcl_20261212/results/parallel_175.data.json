@@ -1,0 +1,308 @@
+{
+  "id": "parallel_175",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3805,
+  "truncated": 0,
+  "seconds": 14.412123000000065,
+  "calls": [
+    {
+      "tool": "portfolio_future_value",
+      "args": {
+        "stock": "AAPL",
+        "invested_amount": 5000,
+        "expected_annual_return": 0.07,
+        "years": 5
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "portfolio_future_value",
+      "args": {
+        "stock": "MSFT",
+        "invested_amount": 8000,
+        "expected_annual_return": 0.06,
+        "years": 7
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "portfolio_future_value",
+      "args": {
+        "stock": "AMZN",
+        "invested_amount": 10000,
+        "expected_annual_return": 0.08,
+        "years": 10
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the future value of the investment in Apple Inc. (AAPL).",
+        "tool": "portfolio_future_value",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "stock": "AAPL",
+          "invested_amount": 5000,
+          "expected_annual_return": 0.07,
+          "years": 5
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "invested_amount": "5000",
+          "expected_annual_return": "7%",
+          "years": "5 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the future value of the investment in Microsoft Corporation (MSFT).",
+        "tool": "portfolio_future_value",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "stock": "MSFT",
+          "invested_amount": 8000,
+          "expected_annual_return": 0.06,
+          "years": 7
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "invested_amount": "8000",
+          "expected_annual_return": "6%",
+          "years": "7 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Calculate the future value of the investment in Amazon.com, Inc. (AMZN).",
+        "tool": "portfolio_future_value",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "stock": "AMZN",
+          "invested_amount": 10000,
+          "expected_annual_return": 0.08,
+          "years": 10
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "invested_amount": "10000",
+          "expected_annual_return": "8%",
+          "years": "10 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the future value of the investment in Apple Inc. (AAPL).",
+          "tool": "portfolio_future_value",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "stock": "AAPL",
+            "invested_amount": 5000,
+            "expected_annual_return": 0.07,
+            "years": 5
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "invested_amount": "5000",
+            "expected_annual_return": "7%",
+            "years": "5 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"stock\": \"AAPL\", \"invested_amount\": 5000, \"expected_annual_return\": 0.07, \"years\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "stock": "AAPL",
+          "invested_amount": 5000,
+          "expected_annual_return": 0.07,
+          "years": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "stock": "AAPL",
+          "invested_amount": 5000,
+          "expected_annual_return": 0.07,
+          "years": 5
+        },
+        "arguments_after_contract": {
+          "stock": "AAPL",
+          "invested_amount": 5000,
+          "expected_annual_return": 0.07,
+          "years": 5
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the future value of the investment in Microsoft Corporation (MSFT).",
+          "tool": "portfolio_future_value",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "stock": "MSFT",
+            "invested_amount": 8000,
+            "expected_annual_return": 0.06,
+            "years": 7
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "invested_amount": "8000",
+            "expected_annual_return": "6%",
+            "years": "7 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"stock\": \"MSFT\", \"invested_amount\": 8000, \"expected_annual_return\": 0.06, \"years\": 7}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "stock": "MSFT",
+          "invested_amount": 8000,
+          "expected_annual_return": 0.06,
+          "years": 7
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "stock": "MSFT",
+          "invested_amount": 8000,
+          "expected_annual_return": 0.06,
+          "years": 7
+        },
+        "arguments_after_contract": {
+          "stock": "MSFT",
+          "invested_amount": 8000,
+          "expected_annual_return": 0.06,
+          "years": 7
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Calculate the future value of the investment in Amazon.com, Inc. (AMZN).",
+          "tool": "portfolio_future_value",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "stock": "AMZN",
+            "invested_amount": 10000,
+            "expected_annual_return": 0.08,
+            "years": 10
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "invested_amount": "10000",
+            "expected_annual_return": "8%",
+            "years": "10 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"stock\": \"AMZN\", \"invested_amount\": 10000, \"expected_annual_return\": 0.08, \"years\": 10}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "stock": "AMZN",
+          "invested_amount": 10000,
+          "expected_annual_return": 0.08,
+          "years": 10
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "stock": "AMZN",
+          "invested_amount": 10000,
+          "expected_annual_return": 0.08,
+          "years": 10
+        },
+        "arguments_after_contract": {
+          "stock": "AMZN",
+          "invested_amount": 10000,
+          "expected_annual_return": 0.08,
+          "years": 10
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"Could you please calculate the future value of my investments? I have invested $5000 in Apple Inc. (AAPL) and expect an annual return of 7% over the next 5 years. I have also invested $8000 in Microsoft Corporation (MSFT) with an expected annual return of 6% for the next 7 years. Lastly, I have invested $10000 in Amazon.com, Inc. (AMZN) expecting an annual return of 8% for the next 10 years.\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [
+      "invested_amount"
+    ],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [
+    {
+      "tool": "portfolio_future_value",
+      "field": "invested_amount",
+      "source_span": "5000",
+      "before": 5000,
+      "after": 5000,
+      "checked": true
+    },
+    {
+      "tool": "portfolio_future_value",
+      "field": "invested_amount",
+      "source_span": "8000",
+      "before": 8000,
+      "after": 8000,
+      "checked": true
+    },
+    {
+      "tool": "portfolio_future_value",
+      "field": "invested_amount",
+      "source_span": "10000",
+      "before": 10000,
+      "after": 10000,
+      "checked": true
+    }
+  ],
+  "case_ids": []
+}

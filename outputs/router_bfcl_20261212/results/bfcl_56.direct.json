@@ -1,0 +1,40 @@
+{
+  "id": "bfcl_56",
+  "arm": "direct",
+  "split": "dev",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 591,
+  "truncated": 0,
+  "seconds": 3.792013299999894,
+  "calls": [
+    {
+      "tool": "recipe_search",
+      "args": {
+        "ingredient": "spaghetti",
+        "dietary_requirements": [
+          "gluten_free"
+        ],
+        "isHomemade": true
+      }
+    },
+    {
+      "tool": "recipe_prep_time",
+      "args": {
+        "recipe": "Homemade Gluten-Free Spaghetti"
+      }
+    },
+    {
+      "tool": "recipe_nutrition_info",
+      "args": {
+        "recipe": "Homemade Gluten-Free Spaghetti"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

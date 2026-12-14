@@ -1,0 +1,354 @@
+{
+  "id": "parallel_123",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 3723,
+  "truncated": 0,
+  "seconds": 14.567923800000244,
+  "calls": [
+    {
+      "tool": "generate_DNA_sequence",
+      "args": {
+        "length": 500,
+        "preferences": [
+          "A"
+        ]
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "generate_DNA_sequence",
+      "args": {
+        "length": 500,
+        "preferences": [
+          "T"
+        ]
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "generate_DNA_sequence",
+      "args": {
+        "length": 500,
+        "preferences": [
+          "C"
+        ]
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "generate_DNA_sequence",
+      "args": {
+        "length": 500,
+        "preferences": [
+          "G"
+        ]
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Generate a DNA sequence with length 500 and preference for nucleotide 'A'",
+        "tool": "generate_DNA_sequence",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "length": 500,
+          "preferences": [
+            "A"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "length": "500",
+          "preferences": "nucleotide 'A'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Generate a DNA sequence with length 500 and preference for nucleotide 'T'",
+        "tool": "generate_DNA_sequence",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "length": 500,
+          "preferences": [
+            "T"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "length": "500",
+          "preferences": "nucleotide 'T'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Generate a DNA sequence with length 500 and preference for nucleotide 'C'",
+        "tool": "generate_DNA_sequence",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "length": 500,
+          "preferences": [
+            "C"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "length": "500",
+          "preferences": "nucleotide 'C'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Generate a DNA sequence with length 500 and preference for nucleotide 'G'",
+        "tool": "generate_DNA_sequence",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "length": 500,
+          "preferences": [
+            "G"
+          ]
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "length": "500",
+          "preferences": "nucleotide 'G'"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Generate a DNA sequence with length 500 and preference for nucleotide 'A'",
+          "tool": "generate_DNA_sequence",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "length": 500,
+            "preferences": [
+              "A"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "length": "500",
+            "preferences": "nucleotide 'A'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"length\": 500, \"preferences\": [\"A\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "length": 500,
+          "preferences": [
+            "A"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "length": 500,
+          "preferences": [
+            "A"
+          ]
+        },
+        "arguments_after_contract": {
+          "length": 500,
+          "preferences": [
+            "A"
+          ]
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Generate a DNA sequence with length 500 and preference for nucleotide 'T'",
+          "tool": "generate_DNA_sequence",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "length": 500,
+            "preferences": [
+              "T"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "length": "500",
+            "preferences": "nucleotide 'T'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"length\": 500, \"preferences\": [\"T\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "length": 500,
+          "preferences": [
+            "T"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "length": 500,
+          "preferences": [
+            "T"
+          ]
+        },
+        "arguments_after_contract": {
+          "length": 500,
+          "preferences": [
+            "T"
+          ]
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Generate a DNA sequence with length 500 and preference for nucleotide 'C'",
+          "tool": "generate_DNA_sequence",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "length": 500,
+            "preferences": [
+              "C"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "length": "500",
+            "preferences": "nucleotide 'C'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"length\": 500, \"preferences\": [\"C\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "length": 500,
+          "preferences": [
+            "C"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "length": 500,
+          "preferences": [
+            "C"
+          ]
+        },
+        "arguments_after_contract": {
+          "length": 500,
+          "preferences": [
+            "C"
+          ]
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Generate a DNA sequence with length 500 and preference for nucleotide 'G'",
+          "tool": "generate_DNA_sequence",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "length": 500,
+            "preferences": [
+              "G"
+            ]
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "length": "500",
+            "preferences": "nucleotide 'G'"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"length\": 500, \"preferences\": [\"G\"]}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "length": 500,
+          "preferences": [
+            "G"
+          ]
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "length": 500,
+          "preferences": [
+            "G"
+          ]
+        },
+        "arguments_after_contract": {
+          "length": 500,
+          "preferences": [
+            "G"
+          ]
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "Can you generate four different DNA sequences each with a length of 500, where the first sequence has a preference for nucleotide 'A', the second sequence has a preference for nucleotide 'T', the third sequence has a preference for nucleotide 'C', and the fourth sequence has a preference for nucleotide 'G'?"
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

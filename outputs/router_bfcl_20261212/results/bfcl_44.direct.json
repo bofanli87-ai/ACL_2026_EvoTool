@@ -1,0 +1,40 @@
+{
+  "id": "bfcl_44",
+  "arm": "direct",
+  "split": "dev",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 528,
+  "truncated": 0,
+  "seconds": 3.6223377999999684,
+  "calls": [
+    {
+      "tool": "get_artwork_price",
+      "args": {
+        "museum_location": "Philadelphia",
+        "sculpture_material": "marble",
+        "sculpture_size": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "tool": "get_artwork_price",
+      "args": {
+        "museum_location": "New York",
+        "sculpture_material": "bronze",
+        "sculpture_size": [
+          6,
+          3
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,262 @@
+{
+  "id": "parallel_92",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 2583,
+  "truncated": 0,
+  "seconds": 9.895570599999928,
+  "calls": [
+    {
+      "tool": "get_shortest_driving_distance",
+      "args": {
+        "origin": "New York City",
+        "destination": "Los Angeles",
+        "unit": "miles"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_shortest_driving_distance",
+      "args": {
+        "origin": "Los Angeles",
+        "destination": "Miami",
+        "unit": "miles"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_shortest_driving_distance",
+      "args": {
+        "origin": "Miami",
+        "destination": "New York City",
+        "unit": "miles"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate the shortest driving distance from New York City to Los Angeles in miles.",
+        "tool": "get_shortest_driving_distance",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "origin": "New York City",
+          "destination": "Los Angeles",
+          "unit": "miles"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "origin": "New York City",
+          "destination": "Los Angeles",
+          "unit": "miles"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate the shortest driving distance from Los Angeles to Miami in miles.",
+        "tool": "get_shortest_driving_distance",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "origin": "Los Angeles",
+          "destination": "Miami",
+          "unit": "miles"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "origin": "Los Angeles",
+          "destination": "Miami",
+          "unit": "miles"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Calculate the shortest driving distance from Miami to New York City in miles.",
+        "tool": "get_shortest_driving_distance",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "origin": "Miami",
+          "destination": "New York City",
+          "unit": "miles"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "origin": "Miami",
+          "destination": "New York City",
+          "unit": "miles"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate the shortest driving distance from New York City to Los Angeles in miles.",
+          "tool": "get_shortest_driving_distance",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "origin": "New York City",
+            "destination": "Los Angeles",
+            "unit": "miles"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "origin": "New York City",
+            "destination": "Los Angeles",
+            "unit": "miles"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"origin\": \"New York City\", \"destination\": \"Los Angeles\", \"unit\": \"miles\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "origin": "New York City",
+          "destination": "Los Angeles",
+          "unit": "miles"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "origin": "New York City",
+          "destination": "Los Angeles",
+          "unit": "miles"
+        },
+        "arguments_after_contract": {
+          "origin": "New York City",
+          "destination": "Los Angeles",
+          "unit": "miles"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate the shortest driving distance from Los Angeles to Miami in miles.",
+          "tool": "get_shortest_driving_distance",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "origin": "Los Angeles",
+            "destination": "Miami",
+            "unit": "miles"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "origin": "Los Angeles",
+            "destination": "Miami",
+            "unit": "miles"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"origin\": \"Los Angeles\", \"destination\": \"Miami\", \"unit\": \"miles\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "origin": "Los Angeles",
+          "destination": "Miami",
+          "unit": "miles"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "origin": "Los Angeles",
+          "destination": "Miami",
+          "unit": "miles"
+        },
+        "arguments_after_contract": {
+          "origin": "Los Angeles",
+          "destination": "Miami",
+          "unit": "miles"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Calculate the shortest driving distance from Miami to New York City in miles.",
+          "tool": "get_shortest_driving_distance",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "origin": "Miami",
+            "destination": "New York City",
+            "unit": "miles"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "origin": "Miami",
+            "destination": "New York City",
+            "unit": "miles"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"origin\": \"Miami\", \"destination\": \"New York City\", \"unit\": \"miles\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "origin": "Miami",
+          "destination": "New York City",
+          "unit": "miles"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "origin": "Miami",
+          "destination": "New York City",
+          "unit": "miles"
+        },
+        "arguments_after_contract": {
+          "origin": "Miami",
+          "destination": "New York City",
+          "unit": "miles"
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "What is the shortest driving distance in miles from New York City to Los Angeles",
+      "from Los Angeles to Miami, considering that you have to return to New York City from Miami?"
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

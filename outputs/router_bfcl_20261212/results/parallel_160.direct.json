@@ -1,0 +1,42 @@
+{
+  "id": "parallel_160",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 481,
+  "truncated": 0,
+  "seconds": 4.628861999999572,
+  "calls": [
+    {
+      "tool": "prob_dist.binomial",
+      "args": {
+        "trials": 20,
+        "successes": 5,
+        "p": 0.3
+      }
+    },
+    {
+      "tool": "prob_dist.binomial",
+      "args": {
+        "trials": 50,
+        "successes": 15,
+        "p": 0.3
+      }
+    },
+    {
+      "tool": "prob_dist.bin,omial",
+      "args": {
+        "trials": 100,
+        "successes": 30,
+        "p": 0.3
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

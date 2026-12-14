@@ -108,6 +108,11 @@ class PlanStepContract:
         ref_overlap = set(refs) & set(omitted)
         if ref_overlap:
             raise ValueError(f"argument_refs and omitted_args overlap: {sorted(ref_overlap)}")
+        lock_ref_overlap = set(refs) & set(locked)
+        if lock_ref_overlap:
+            raise ValueError(
+                f"locked_args and argument_refs overlap: {sorted(lock_ref_overlap)}"
+            )
         simulated_output = (
             copy.deepcopy(raw["simulated_output"])
             if "simulated_output" in raw
@@ -153,6 +158,54 @@ class ContractResult:
     errors: list[dict]
     edits: list[dict]
     reference_sources: dict[str, str]
+
+
+def validate_plan_step_schema(
+    step: PlanStepContract,
+    parameter_schema: dict | None,
+) -> list[dict]:
+    """Validate declared bindings without pretending the tool has executed."""
+    schema = parameter_schema if isinstance(parameter_schema, dict) else {}
+    properties = schema.get("properties") or {}
+    required = set(schema.get("required") or [])
+    errors: list[dict] = []
+    declared = (
+        set(step.argument_intent)
+        | set(step.locked_args)
+        | set(step.omitted_args)
+        | set(step.source_spans)
+        | set(step.argument_refs)
+    )
+    for name in sorted(declared - set(properties)):
+        errors.append({"field": name, "issue": "unknown_contract_field"})
+    for name in sorted(required & set(step.omitted_args)):
+        errors.append({"field": name, "issue": "required_field_omitted"})
+    for name in sorted(
+        set(step.source_spans)
+        - set(step.locked_args)
+        - set(step.argument_intent)
+        - set(step.argument_refs)
+    ):
+        errors.append({"field": name, "issue": "source_without_binding"})
+    for name, value in step.locked_args.items():
+        field_schema = properties.get(name)
+        if not isinstance(field_schema, dict):
+            continue
+        if not _type_matches(value, field_schema.get("type")):
+            errors.append({
+                "field": name,
+                "issue": "locked_type_mismatch",
+                "expected": field_schema.get("type"),
+                "actual": type(value).__name__,
+            })
+        enum = field_schema.get("enum")
+        if isinstance(enum, list) and value not in enum:
+            errors.append({
+                "field": name,
+                "issue": "locked_enum_mismatch",
+                "allowed": enum,
+            })
+    return errors
 
 
 def enforce_plan_step(

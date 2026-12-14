@@ -1,0 +1,36 @@
+{
+  "id": "parallel_96",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 615,
+  "truncated": 0,
+  "seconds": 3.8959323999988555,
+  "calls": [
+    {
+      "tool": "electromagnetic_force",
+      "args": {
+        "charge1": 5,
+        "charge2": 10,
+        "distance": 2,
+        "medium_permittivity": 8.854e-12
+      }
+    },
+    {
+      "tool": "electromagnetic_force",
+      "args": {
+        "charge1": 5,
+        "charge2": 10,
+        "distance": 2,
+        "medium_permittivity": 5e-12
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

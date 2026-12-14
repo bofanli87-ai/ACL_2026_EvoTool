@@ -1,0 +1,40 @@
+{
+  "id": "parallel_40",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 412,
+  "truncated": 0,
+  "seconds": 4.0360880000007455,
+  "calls": [
+    {
+      "tool": "museum.exhibition_detail",
+      "args": {
+        "exhibition_name": "Wonder of Nature",
+        "museum_name": "Louvre museum",
+        "visitor_type": [
+          "child",
+          "adult"
+        ]
+      }
+    },
+    {
+      "tool": "museum.exhibition_detail",
+      "args": {
+        "exhibition_name": "Age of Reptiles",
+        "museum_name": "British Museum",
+        "visitor_type": [
+          "child",
+          "adult"
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

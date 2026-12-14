@@ -1,0 +1,72 @@
+{
+  "bfcl_55": {
+    "D_combined": {
+      "successes": 0,
+      "attempts": 1,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 7255,
+      "seconds": 10.540596599999844
+    }
+  },
+  "bfcl_109": {
+    "D_combined": {
+      "successes": 0,
+      "attempts": 1,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 7201,
+      "seconds": 8.67841290000024
+    }
+  },
+  "bfcl_149": {
+    "D_combined": {
+      "successes": 1,
+      "attempts": 1,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 6829,
+      "seconds": 7.974958300000253
+    }
+  },
+  "bfcl_29": {
+    "D_combined": {
+      "successes": 0,
+      "attempts": 1,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 4692,
+      "seconds": 5.343208899999809
+    }
+  },
+  "bfcl_56": {
+    "D_combined": {
+      "successes": 0,
+      "attempts": 1,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 6357,
+      "seconds": 9.12296460000016
+    }
+  },
+  "bfcl_44": {
+    "D_combined": {
+      "successes": 1,
+      "attempts": 1,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 5167,
+      "seconds": 5.787922600000002
+    }
+  },
+  "bfcl_145": {
+    "D_combined": {
+      "successes": 0,
+      "attempts": 1,
+      "infra_errors": 0,
+      "truncated_calls": 0,
+      "tokens": 5243,
+      "seconds": 7.339197499999955
+    }
+  }
+}

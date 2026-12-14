@@ -1,0 +1,190 @@
+{
+  "id": "parallel_179",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 1974,
+  "truncated": 0,
+  "seconds": 9.747555400001147,
+  "calls": [
+    {
+      "tool": "get_stock_price",
+      "args": {
+        "company": "AAPL",
+        "days": 10,
+        "exchange": "NASDAQ"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "get_stock_price",
+      "args": {
+        "company": "MSFT",
+        "days": 15,
+        "exchange": "NYSE"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Retrieve the stock price of Apple Inc. listed on NASDAQ for the past 10 days.",
+        "tool": "get_stock_price",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "company": "AAPL",
+          "days": 10,
+          "exchange": "NASDAQ"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "company": "Apple Inc.",
+          "days": "10",
+          "exchange": "NASDAQ"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Retrieve the stock price of Microsoft Corporation listed on NYSE for the past 15 days.",
+        "tool": "get_stock_price",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "company": "MSFT",
+          "days": 15,
+          "exchange": "NYSE"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "company": "Microsoft Corporation",
+          "days": "15",
+          "exchange": "NYSE"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Retrieve the stock price of Apple Inc. listed on NASDAQ for the past 10 days.",
+          "tool": "get_stock_price",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "company": "AAPL",
+            "days": 10,
+            "exchange": "NASDAQ"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "company": "Apple Inc.",
+            "days": "10",
+            "exchange": "NASDAQ"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"company\": \"AAPL\", \"days\": 10, \"exchange\": \"NASDAQ\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "company": "AAPL",
+          "days": 10,
+          "exchange": "NASDAQ"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "company": "AAPL",
+          "days": 10,
+          "exchange": "NASDAQ"
+        },
+        "arguments_after_contract": {
+          "company": "AAPL",
+          "days": 10,
+          "exchange": "NASDAQ"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Retrieve the stock price of Microsoft Corporation listed on NYSE for the past 15 days.",
+          "tool": "get_stock_price",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "company": "MSFT",
+            "days": 15,
+            "exchange": "NYSE"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "company": "Microsoft Corporation",
+            "days": "15",
+            "exchange": "NYSE"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"company\": \"MSFT\", \"days\": 15, \"exchange\": \"NYSE\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "company": "MSFT",
+          "days": 15,
+          "exchange": "NYSE"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "company": "MSFT",
+          "days": 15,
+          "exchange": "NYSE"
+        },
+        "arguments_after_contract": {
+          "company": "MSFT",
+          "days": 15,
+          "exchange": "NYSE"
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "10",
+        "offset": 112
+      },
+      {
+        "text": "15",
+        "offset": 119
+      }
+    ],
+    "schema_field_candidates": [],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

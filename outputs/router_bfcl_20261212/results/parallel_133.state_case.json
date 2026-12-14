@@ -1,0 +1,157 @@
+{
+  "id": "parallel_133",
+  "arm": "state_case",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 1,
+  "tokens": 1303,
+  "truncated": 0,
+  "seconds": 15.07085589999997,
+  "calls": [],
+  "error": "argument reference requires step_id and path",
+  "trace": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a planning agent. Your task is to decompose the user's complex instruction into a sequential list of clear, executable subgoals.\n\nReturn JSON only with this shape:\n{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"...\",\"tool\":\"exact tool name\",\"locked_args\":{},\"omitted_args\":[],\"source_spans\":{},\"argument_refs\":{},\"depends_on\":[]}]}\n\nEach PlanStep must represent exactly one executable tool call. Use only tool names\nfrom AVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA. Copy every explicit entity,\nnumber, constraint, and normalized date from the user task into the matching\nstep. Put values already determined by the task into locked_args. Every optional\nfield not requested for that exact step belongs in omitted_args; never copy a\nschema default unless the user requested it. source_spans values must be scalar\nexact substrings of the user task, including the raw text behind normalized\nvalues. For a downstream argument that must\ncome from an earlier tool result, use argument_refs in the form\n{\"arg\":{\"step_id\":\"step_1\",\"path\":\"output.name\"}}. A fallback is allowed only\nwhen it is the exact minimal entity from the user task; never use placeholders\nsuch as \"found_item\". Keep JSON compact: omit empty optional keys, entity_id, and\nargument_intent. Never invent tool results, never include simulated_output, and\nnever use benchmark answers or gold labels.\n"
+      },
+      {
+        "role": "user",
+        "content": "USER_TASK:\nWhat is the total distance in kilometers if you were to travel from the Eiffel Tower in Paris (48.8584° N, 2.2945° E) to the Colosseum in Rome (41.8902° N, 12.4922° E), then to the Acropolis in Athens (37.9715° N, 23.7257° E), and finally to the Pyramids of Giza in Egypt (29.9792° N, 31.1342° E)?\n\nAVAILABLE_TOOLS_WITH_FULL_PARAMETER_SCHEMA:\n[{\"name\":\"calculate_distance\",\"description\":\"Calculate the distance between two GPS coordinates.\",\"parameter_schema\":{\"type\":\"dict\",\"properties\":{\"coord1\":{\"type\":\"tuple\",\"description\":\"The first coordinate as (latitude, longitude).\",\"items\":{\"type\":\"float\"}},\"coord2\":{\"type\":\"tuple\",\"description\":\"The second coordinate as (latitude, longitude).\",\"items\":{\"type\":\"float\"}},\"unit\":{\"type\":\"string\",\"description\":\"The unit of distance. Defaults to miles if not specified.\"}},\"required\":[\"coord1\",\"coord2\",\"unit\"]}}]\n\nSHARED_TASK_STATE (intent metadata, not a solved plan):\n{\"request_segments\":[\"What is the total distance in kilometers if you were to travel from the Eiffel Tower in Paris (48.8584° N, 2.2945° E) to the Colosseum in Rome (41.8902° N, 12.4922° E), then to the Acropolis in Athens (37.9715° N, 23.7257° E), and finally to the Pyramids of Giza in Egypt (29.9792° N, 31.1342° E)?\"],\"result_dependency_cue\":false,\"observation\":\"no_execution\",\"binding_instruction\":\"Bind each requested entity and constraint to its own step. Keep unresolved references explicit.\"}"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "raw_output": "{\"plan\":[{\"step_id\":\"step_1\",\"goal\":\"Calculate the distance from the Eiffel Tower in Paris to the Colosseum in Rome.\",\"tool\":\"calculate_distance\",\"locked_args\":{\"coord1\":[48.8584,2.2945],\"coord2\":[41.8902,12.4922],\"unit\":\"kilometers\"},\"omitted_args\":[],\"source_spans\":{\"coord1\":\"48.8584° N, 2.2945° E\",\"coord2\":\"41.8902° N, 12.4922° E\",\"unit\":\"kilometers\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_2\",\"goal\":\"Calculate the distance from the Colosseum in Rome to the Acropolis in Athens.\",\"tool\":\"calculate_distance\",\"locked_args\":{\"coord1\":[41.8902,12.4922],\"coord2\":[37.9715,23.7257],\"unit\":\"kilometers\"},\"omitted_args\":[],\"source_spans\":{\"coord1\":\"41.8902° N, 12.4922° E\",\"coord2\":\"37.9715° N, 23.7257° E\",\"unit\":\"kilometers\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_3\",\"goal\":\"Calculate the distance from the Acropolis in Athens to the Pyramids of Giza in Egypt.\",\"tool\":\"calculate_distance\",\"locked_args\":{\"coord1\":[37.9715,23.7257],\"coord2\":[29.9792,31.1342],\"unit\":\"kilometers\"},\"omitted_args\":[],\"source_spans\":{\"coord1\":\"37.9715° N, 23.7257° E\",\"coord2\":\"29.9792° N, 31.1342° E\",\"unit\":\"kilometers\"},\"argument_refs\":{},\"depends_on\":[]},{\"step_id\":\"step_4\",\"goal\":\"Sum the distances from all three legs of the journey.\",\"tool\":\"sum\",\"locked_args\":{\"inputs\":[],\"unit\":\"kilometers\"},\"omitted_args\":[],\"source_spans\":{\"unit\":\"kilometers\"},\"argument_refs\":{\"inputs\":[{\"step_id\":\"step_1\",\"path\":\"output.distance\"},{\"step_id\":\"step_2\",\"path\":\"output.distance\"},{\"step_id\":\"step_3\",\"path\":\"output.distance\"}]}}]}",
+        "parse_success": true,
+        "parsed_output": {
+          "plan": [
+            {
+              "step_id": "step_1",
+              "goal": "Calculate the distance from the Eiffel Tower in Paris to the Colosseum in Rome.",
+              "tool": "calculate_distance",
+              "locked_args": {
+                "coord1": [
+                  48.8584,
+                  2.2945
+                ],
+                "coord2": [
+                  41.8902,
+                  12.4922
+                ],
+                "unit": "kilometers"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "coord1": "48.8584° N, 2.2945° E",
+                "coord2": "41.8902° N, 12.4922° E",
+                "unit": "kilometers"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_2",
+              "goal": "Calculate the distance from the Colosseum in Rome to the Acropolis in Athens.",
+              "tool": "calculate_distance",
+              "locked_args": {
+                "coord1": [
+                  41.8902,
+                  12.4922
+                ],
+                "coord2": [
+                  37.9715,
+                  23.7257
+                ],
+                "unit": "kilometers"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "coord1": "41.8902° N, 12.4922° E",
+                "coord2": "37.9715° N, 23.7257° E",
+                "unit": "kilometers"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_3",
+              "goal": "Calculate the distance from the Acropolis in Athens to the Pyramids of Giza in Egypt.",
+              "tool": "calculate_distance",
+              "locked_args": {
+                "coord1": [
+                  37.9715,
+                  23.7257
+                ],
+                "coord2": [
+                  29.9792,
+                  31.1342
+                ],
+                "unit": "kilometers"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "coord1": "37.9715° N, 23.7257° E",
+                "coord2": "29.9792° N, 31.1342° E",
+                "unit": "kilometers"
+              },
+              "argument_refs": {},
+              "depends_on": []
+            },
+            {
+              "step_id": "step_4",
+              "goal": "Sum the distances from all three legs of the journey.",
+              "tool": "sum",
+              "locked_args": {
+                "inputs": [],
+                "unit": "kilometers"
+              },
+              "omitted_args": [],
+              "source_spans": {
+                "unit": "kilometers"
+              },
+              "argument_refs": {
+                "inputs": [
+                  {
+                    "step_id": "step_1",
+                    "path": "output.distance"
+                  },
+                  {
+                    "step_id": "step_2",
+                    "path": "output.distance"
+                  },
+                  {
+                    "step_id": "step_3",
+                    "path": "output.distance"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "canonicalization_edits": [
+          {
+            "step_index": 3,
+            "action": "prefer_reference_over_locked",
+            "fields": [
+              "inputs"
+            ]
+          }
+        ],
+        "validation_error": "argument reference requires step_id and path"
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "What is the total distance in kilometers if you were to travel from the Eiffel Tower in Paris (48.8584° N, 2.2945° E) to the Colosseum in Rome (41.8902° N, 12.4922° E), then to the Acropolis in Athens (37.9715° N, 23.7257° E), and finally to the Pyramids of Giza in Egypt (29.9792° N, 31.1342° E)?"
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

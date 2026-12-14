@@ -1,0 +1,32 @@
+{
+  "id": "parallel_78",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 298,
+  "truncated": 0,
+  "seconds": 2.6143730000003416,
+  "calls": [
+    {
+      "tool": "number_theory.gcd",
+      "args": {
+        "number1": 45,
+        "number2": 60
+      }
+    },
+    {
+      "tool": "number_theory.gcd",
+      "args": {
+        "number1": 81,
+        "number2": 63
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

@@ -1,0 +1,339 @@
+{
+  "id": "parallel_170",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 4,
+  "tokens": 3824,
+  "truncated": 0,
+  "seconds": 16.072491199998694,
+  "calls": [
+    {
+      "tool": "calculate_compound_interest",
+      "args": {
+        "principal": 5000,
+        "rate": 0.025,
+        "time": 2,
+        "n": 4
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "calculate_compound_interest",
+      "args": {
+        "principal": 5000,
+        "rate": 0.025,
+        "time": 3,
+        "n": 4
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "calculate_compound_interest",
+      "args": {
+        "principal": 5000,
+        "rate": 0.025,
+        "time": 5,
+        "n": 4
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate compound interest for the first 2 years",
+        "tool": "calculate_compound_interest",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 2,
+          "n": 4
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "principal": "I initially invested $5000 as the principal amount.",
+          "rate": "The bank offers an annual interest rate of 2.5%.",
+          "time": "I plan to keep my money in the bank for 10 years.",
+          "n": "Also, the interest is compounded quarterly, so it's compounded 4 times in a year."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Calculate compound interest for the first 3 years",
+        "tool": "calculate_compound_interest",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 3,
+          "n": 4
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "principal": "I initially invested $5000 as the principal amount.",
+          "rate": "The bank offers an annual interest rate of 2.5%.",
+          "time": "I plan to keep my money in the bank for 10 years.",
+          "n": "Also, the interest is compounded quarterly, so it's compounded 4 times in a year."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Calculate compound interest for the first 5 years",
+        "tool": "calculate_compound_interest",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 5,
+          "n": 4
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "principal": "I initially invested $5000 as the principal amount.",
+          "rate": "The bank offers an annual interest rate of 2.5%.",
+          "time": "I plan to keep my money in the bank for 10 years.",
+          "n": "Also, the interest is compounded quarterly, so it's compounded 4 times in a year."
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate compound interest for the first 2 years",
+          "tool": "calculate_compound_interest",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "principal": 5000,
+            "rate": 0.025,
+            "time": 2,
+            "n": 4
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "principal": "I initially invested $5000 as the principal amount.",
+            "rate": "The bank offers an annual interest rate of 2.5%.",
+            "time": "I plan to keep my money in the bank for 10 years.",
+            "n": "Also, the interest is compounded quarterly, so it's compounded 4 times in a year."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"principal\": 5000, \"rate\": 0.025, \"time\": 2, \"n\": 4}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 2,
+          "n": 4
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 2,
+          "n": 4
+        },
+        "arguments_after_contract": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 2,
+          "n": 4
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Calculate compound interest for the first 3 years",
+          "tool": "calculate_compound_interest",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "principal": 5000,
+            "rate": 0.025,
+            "time": 3,
+            "n": 4
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "principal": "I initially invested $5000 as the principal amount.",
+            "rate": "The bank offers an annual interest rate of 2.5%.",
+            "time": "I plan to keep my money in the bank for 10 years.",
+            "n": "Also, the interest is compounded quarterly, so it's compounded 4 times in a year."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"principal\": 5000, \"rate\": 0.025, \"time\": 3, \"n\": 4}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 3,
+          "n": 4
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 3,
+          "n": 4
+        },
+        "arguments_after_contract": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 3,
+          "n": 4
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Calculate compound interest for the first 5 years",
+          "tool": "calculate_compound_interest",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "principal": 5000,
+            "rate": 0.025,
+            "time": 5,
+            "n": 4
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "principal": "I initially invested $5000 as the principal amount.",
+            "rate": "The bank offers an annual interest rate of 2.5%.",
+            "time": "I plan to keep my money in the bank for 10 years.",
+            "n": "Also, the interest is compounded quarterly, so it's compounded 4 times in a year."
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"principal\": 5000, \"rate\": 0.025, \"time\": 5, \"n\": 4}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 5,
+          "n": 4
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 5,
+          "n": 4
+        },
+        "arguments_after_contract": {
+          "principal": 5000,
+          "rate": 0.025,
+          "time": 5,
+          "n": 4
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"Can you help me calculate the compound interest for my savings? I initially invested $5000 as the principal amount. The bank offers an annual interest rate of 2.5%. I plan to keep my money in the bank for 10 years. Also, the interest is compounded quarterly, so it's compounded 4 times in a year. Can you calculate the compound interest I would get for the first 2 years, first 3 years and first 5 years?\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [
+      "rate",
+      "time"
+    ],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [
+    {
+      "tool": "calculate_compound_interest",
+      "field": "rate",
+      "source_span": "The bank offers an annual interest rate of 2.5%.",
+      "before": 0.025,
+      "after": 0.025,
+      "checked": false
+    },
+    {
+      "tool": "calculate_compound_interest",
+      "field": "time",
+      "source_span": "I plan to keep my money in the bank for 10 years.",
+      "before": 2,
+      "after": 2,
+      "checked": false
+    },
+    {
+      "tool": "calculate_compound_interest",
+      "field": "rate",
+      "source_span": "The bank offers an annual interest rate of 2.5%.",
+      "before": 0.025,
+      "after": 0.025,
+      "checked": false
+    },
+    {
+      "tool": "calculate_compound_interest",
+      "field": "time",
+      "source_span": "I plan to keep my money in the bank for 10 years.",
+      "before": 3,
+      "after": 3,
+      "checked": false
+    },
+    {
+      "tool": "calculate_compound_interest",
+      "field": "rate",
+      "source_span": "The bank offers an annual interest rate of 2.5%.",
+      "before": 0.025,
+      "after": 0.025,
+      "checked": false
+    },
+    {
+      "tool": "calculate_compound_interest",
+      "field": "time",
+      "source_span": "I plan to keep my money in the bank for 10 years.",
+      "before": 5,
+      "after": 5,
+      "checked": false
+    }
+  ],
+  "case_ids": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "parallel_multiple_190",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 850,
+  "truncated": 0,
+  "seconds": 4.601610599999958,
+  "calls": [
+    {
+      "tool": "maps.get_distance_duration",
+      "args": {
+        "start_location": "New York",
+        "end_location": "Boston",
+        "traffic": true
+      }
+    },
+    {
+      "tool": "board_game.chess.get_top_players",
+      "args": {
+        "location": "San Francisco",
+        "minimum_rating": 2500,
+        "number_of_players": 5
+      }
+    },
+    {
+      "tool": "get_historical_GDP",
+      "args": {
+        "country": "Japan",
+        "start_year": 2000,
+        "end_year": 2020
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

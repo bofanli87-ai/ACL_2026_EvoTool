@@ -1,0 +1,214 @@
+{
+  "id": "parallel_multiple_160",
+  "arm": "data",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": false,
+  "request_count": 3,
+  "tokens": 2795,
+  "truncated": 0,
+  "seconds": 8.506976500000064,
+  "calls": [
+    {
+      "tool": "compound_interest",
+      "args": {
+        "principal": 5000,
+        "annual_rate": 5.0,
+        "compounding_freq": "quarterly",
+        "time_in_years": 7
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "lawsuits_search",
+      "args": {
+        "company_name": "Tech Corp",
+        "location": "San Francisco",
+        "year": 2018
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Calculate compound interest for the investment.",
+        "tool": "compound_interest",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "principal": 5000,
+          "annual_rate": 5.0,
+          "compounding_freq": "quarterly",
+          "time_in_years": 7
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "principal": "I invested $5000",
+          "annual_rate": "annual interest rate of 5%",
+          "compounding_freq": "compounded quarterly",
+          "time_in_years": "keep the money invested for 7 years"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Search for lawsuits against 'Tech Corp' in San Francisco in 2018.",
+        "tool": "lawsuits_search",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "company_name": "Tech Corp",
+          "location": "San Francisco",
+          "year": 2018
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "company_name": "company named 'Tech Corp'",
+          "location": "in 'San Francisco'",
+          "year": "in the year 2018"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Calculate compound interest for the investment.",
+          "tool": "compound_interest",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "principal": 5000,
+            "annual_rate": 5.0,
+            "compounding_freq": "quarterly",
+            "time_in_years": 7
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "principal": "I invested $5000",
+            "annual_rate": "annual interest rate of 5%",
+            "compounding_freq": "compounded quarterly",
+            "time_in_years": "keep the money invested for 7 years"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"principal\": 5000, \"annual_rate\": 5.0, \"compounding_freq\": \"quarterly\", \"time_in_years\": 7}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "principal": 5000,
+          "annual_rate": 5.0,
+          "compounding_freq": "quarterly",
+          "time_in_years": 7
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "principal": 5000,
+          "annual_rate": 5.0,
+          "compounding_freq": "quarterly",
+          "time_in_years": 7
+        },
+        "arguments_after_contract": {
+          "principal": 5000,
+          "annual_rate": 5.0,
+          "compounding_freq": "quarterly",
+          "time_in_years": 7
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Search for lawsuits against 'Tech Corp' in San Francisco in 2018.",
+          "tool": "lawsuits_search",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "company_name": "Tech Corp",
+            "location": "San Francisco",
+            "year": 2018
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "company_name": "company named 'Tech Corp'",
+            "location": "in 'San Francisco'",
+            "year": "in the year 2018"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"company_name\": \"Tech Corp\", \"location\": \"San Francisco\", \"year\": 2018}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "company_name": "Tech Corp",
+          "location": "San Francisco",
+          "year": 2018
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "company_name": "Tech Corp",
+          "location": "San Francisco",
+          "year": 2018
+        },
+        "arguments_after_contract": {
+          "company_name": "Tech Corp",
+          "location": "San Francisco",
+          "year": 2018
+        }
+      }
+    ]
+  },
+  "state": {
+    "source_literals": [
+      {
+        "text": "\"Can you help me with two tasks? First, I want to calculate the compound interest on an investment I made. I invested $5000 with an annual interest rate of 5%. The interest is compounded quarterly and I plan to keep the money invested for 7 years. Secondly, I heard some rumors about a company named 'Tech Corp' and I want to check if there were any lawsuits filed against them in 'San Francisco' in the year 2018. Can you find this information for me?\"",
+        "offset": 0
+      }
+    ],
+    "schema_field_candidates": [
+      "annual_rate",
+      "time_in_years"
+    ],
+    "binding_instruction": "For each exact field, bind its role and entity to its own verbatim source span. Normalize only to the specified unit, format and schema type."
+  },
+  "data_checks": [
+    {
+      "tool": "compound_interest",
+      "field": "annual_rate",
+      "source_span": "annual interest rate of 5%",
+      "before": 5.0,
+      "after": 5.0,
+      "checked": false
+    },
+    {
+      "tool": "compound_interest",
+      "field": "time_in_years",
+      "source_span": "keep the money invested for 7 years",
+      "before": 7,
+      "after": 7,
+      "checked": false
+    }
+  ],
+  "case_ids": []
+}

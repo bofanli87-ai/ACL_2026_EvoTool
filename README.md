@@ -1,3 +1,29 @@
+# EvoTool 工具调用实验数据与代码
+
+本页按 2026 年 12 月的八组实验列出原始输出、输入和执行程序。点击数据列可查看逐题记录。原项目说明和引用信息保留在下方。
+
+| 实验 | 原始记录 | 执行代码 |
+| --- | --- | --- |
+| 01 模型规模 | [8B](reports/weekly_20261130/better_model_8b_matched_20261202/episodes.jsonl) / [30B](reports/weekly_20261130/better_model_30b_20261202/episodes.jsonl) | [模型对照](bad_cases/run_focused_validation.py) |
+| 02 人工计划与执行约束 | [离线](results/multilevel_intervention_20261130/offline_query_anchor.episodes.jsonl) / [在线](results/multilevel_intervention_20261130/caller_contract_query_anchor_20261201.episodes.jsonl) / [消融](results/multilevel_intervention_20261130/prompt_contract_ablation_20261201.episodes.jsonl) | [首版](https://github.com/bofanli87-ai/ACL_2026_EvoTool/blob/b7e2a6a053b5c197217e7766436d79149976cca4/scripts/run_bfcl_multilevel_interventions.py) / [约束](src/policy/structured_contract.py) |
+| 03 自动计划与共享状态 | [首轮](results/multilevel_intervention_20261130/generated_plan_pilot_20261201.episodes.jsonl) / [校验与重试](results/multilevel_intervention_20261203/) / [配对](results/coarse_shared_state_20261206/paired_r3.episodes.jsonl) | [自动计划](scripts/run_bfcl_multilevel_interventions.py) / [共享状态](scripts/run_bfcl_coarse_shared_state_pilot.py) / [状态结构](src/policy/shared_state.py) |
+| 04 外部案例 | [首轮及消融](results/case_injection_20261201/) / [145 补测](reports/weekly_20261130/case_injection_safe_bfcl145_20261202/) / [V2](outputs/case_library_v2/) / [V3](outputs/case_library_v3/) / [V4](outputs/case_library_v4/) | [首轮](scripts/run_bfcl_case_injection.py) / [V2](outputs/case_library_v2/run_experiment.py) / [V3](outputs/case_library_v3/run_experiment.py) / [V4](outputs/case_library_v4/run_experiment.py) |
+| 05 组合与单题回退 | [五题](outputs/evotool_review/state_case_combined_corrected_20261206/episodes.jsonl) / 第 56 题 [仅案例](outputs/evotool_review/bfcl56_case_only_query_anchor_v3_20261206/episodes.jsonl) / [仅状态](outputs/evotool_review/bfcl56_state_only_query_anchor_v3_20261206/episodes.jsonl) / [组合](outputs/evotool_review/bfcl56_combined_query_anchor_v3_20261206/episodes.jsonl) | [组合执行器](scripts/run_bfcl_state_case_combined.py) / [任务标签](experiments/multilevel_intervention/coarse_shared_state.json) |
+| 06 结构化路由 | [逐题输出](outputs/router_bfcl_20261212/results/) / [分组和路由决定](outputs/router_bfcl_20261212/protocol.json) | [运行](outputs/router_bfcl_20261212/run.py) / [分流](outputs/router_bfcl_20261212/router.py) |
+| 07 初稿与专家复核 | [按方法查看](outputs/router_v2_20261212/results/) / [题目](outputs/router_v2_20261212/questions.json) / [参考答案](outputs/router_v2_20261212/labels.json) / [复核判分](outputs/router_v2_20261212/REVIEWED_SCORES.json) | [运行](outputs/router_v2_20261212/experiment.py) / [专家](outputs/router_v2_20261212/experts.py) / [专项题生成](outputs/router_v2_20261212/special.py) |
+| 08 工具干扰 | 新增 [0](outputs/router_tools_20261213/results/level_0/) / [5](outputs/router_tools_20261213/results/level_5/) / [10](outputs/router_tools_20261213/results/level_10/) / [20](outputs/router_tools_20261213/results/level_20/) / [50](outputs/router_tools_20261213/results/level_50/) 个工具的[逐题配对](outputs/router_tools_20261213/results/) | [工具池](outputs/router_tools_20261213/prepare.py) / [筛选](outputs/router_tools_20261213/selection.py) / [运行](outputs/router_tools_20261213/run.py) |
+
+### 记录格式与复核
+
+- 01–05 的 `episodes.jsonl` 每行是一次运行。V2、V3 的目标题分为 `smoke_r1` 和 `repeat_r2_r3`，控制题在 `controls_r1_r3`。V4 的单轮与三轮数据分开。05 的 [excluded](outputs/evotool_review/excluded/) 为模块注入错误的无效批次，不计分。第 56 题定向复跑与五题批次独立。
+- 06 有 657 条已保存记录，测试题取六个条件完整的 98 题。07 有 2,250 条，按题号和方法匹配。08 读取 `*.pair.json` 中的 `arms`，`ast` 为原判，`reviewed` 为复核判分，另有[两道中止题的重试记录](outputs/router_tools_20261213/results/errors.jsonl)。[BFCL 输入](outputs/evotool_review/generalization/raw/) 和 [AST 评分器](src/eval_bfcl_ast.py)。
+- 克隆后在仓库根目录用 Python 3.11 运行 `python scripts/check_december.py`，核对 [outputs 的 SHA-256 清单](outputs/SHA256SUMS) 并离线复算 06–08，无需调用模型。大型文件可在 GitHub 点击 Raw 或下载后查看。
+- 为便于浏览，07 按方法、08 按干扰数量分目录。运行 `python scripts/check_december.py --export ../bfcl-work` 在新目录还原 Windows 执行布局。原始脚本依赖本地 Ollama 和 Qwen3，部分脚本使用 Windows 文件锁。V4 单独运行使用导出副本中的 `run_portable.py`。案例协议中的本机路径已改为相对路径，历史协议哈希指向当时的输入版本。不同重试批次共用的脚本保留可获得的版本。
+- [历史文档](reports/archive/) 和 [原项目规范](SPEC.md)。
+
+---
+
+
 <div align="center">
 
 # EvoTool: Self-Evolving Tool-Use Policy Optimization in LLM Agents<br>via Blame-Aware Mutation and Diversity-Aware Selection
@@ -59,7 +85,7 @@ MODEL=Qwen/Qwen3-8B bash scripts/launch_vllm.sh
 
 For the `bofanli87-ai` fork's paper/code alignment status, school-machine setup,
 and exact BFCL Static-vs-Evolution commands, see
-[SCHOOL_HANDOFF_AND_RUNBOOK_ZH.md](SCHOOL_HANDOFF_AND_RUNBOOK_ZH.md).
+[SCHOOL_HANDOFF_AND_RUNBOOK_ZH.md](reports/archive/SCHOOL_HANDOFF_AND_RUNBOOK_ZH.md).
 
 `data/` ships small demo subsets (150 instances per benchmark; τ-bench is built locally in one command, below) so the evolution loop runs out of the box. ***The paper evaluates on the four full official benchmarks***:
 

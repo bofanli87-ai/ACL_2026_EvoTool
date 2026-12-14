@@ -1,0 +1,363 @@
+{
+  "id": "parallel_90",
+  "arm": "base",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 5,
+  "tokens": 3897,
+  "truncated": 0,
+  "seconds": 15.986088499999823,
+  "calls": [
+    {
+      "tool": "travel_itinerary_generator",
+      "args": {
+        "destination": "Tokyo",
+        "days": 7,
+        "daily_budget": 200,
+        "exploration_type": "urban"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "travel_itinerary_generator",
+      "args": {
+        "destination": "Paris",
+        "days": 10,
+        "daily_budget": 150,
+        "exploration_type": "history"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "travel_itinerary_generator",
+      "args": {
+        "destination": "Sydney",
+        "days": 5,
+        "daily_budget": 100,
+        "exploration_type": "nature"
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "travel_itinerary_generator",
+      "args": {
+        "destination": "Rome",
+        "days": 12,
+        "daily_budget": 180,
+        "exploration_type": "culture"
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Generate a travel itinerary for a 7-day trip to Tokyo with a daily budget of $200 focusing on urban exploration.",
+        "tool": "travel_itinerary_generator",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "destination": "Tokyo",
+          "days": 7,
+          "daily_budget": 200,
+          "exploration_type": "urban"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "destination": "Tokyo",
+          "days": "7",
+          "daily_budget": "200",
+          "exploration_type": "urban"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Generate a travel itinerary for a 10-day trip to Paris with a daily budget of $150 focusing on history.",
+        "tool": "travel_itinerary_generator",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "destination": "Paris",
+          "days": 10,
+          "daily_budget": 150,
+          "exploration_type": "history"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "destination": "Paris",
+          "days": "10",
+          "daily_budget": "150",
+          "exploration_type": "history"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_3",
+        "goal": "Generate a travel itinerary for a 5-day trip to Sydney with a daily budget of $100 focusing on nature.",
+        "tool": "travel_itinerary_generator",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "destination": "Sydney",
+          "days": 5,
+          "daily_budget": 100,
+          "exploration_type": "nature"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "destination": "Sydney",
+          "days": "5",
+          "daily_budget": "100",
+          "exploration_type": "nature"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_4",
+        "goal": "Generate a travel itinerary for a 12-day trip to Rome with a daily budget of $180 focusing on culture.",
+        "tool": "travel_itinerary_generator",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "destination": "Rome",
+          "days": 12,
+          "daily_budget": 180,
+          "exploration_type": "culture"
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "destination": "Rome",
+          "days": "12",
+          "daily_budget": "180",
+          "exploration_type": "culture"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Generate a travel itinerary for a 7-day trip to Tokyo with a daily budget of $200 focusing on urban exploration.",
+          "tool": "travel_itinerary_generator",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "destination": "Tokyo",
+            "days": 7,
+            "daily_budget": 200,
+            "exploration_type": "urban"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "destination": "Tokyo",
+            "days": "7",
+            "daily_budget": "200",
+            "exploration_type": "urban"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"destination\": \"Tokyo\", \"days\": 7, \"daily_budget\": 200, \"exploration_type\": \"urban\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "destination": "Tokyo",
+          "days": 7,
+          "daily_budget": 200,
+          "exploration_type": "urban"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "destination": "Tokyo",
+          "days": 7,
+          "daily_budget": 200,
+          "exploration_type": "urban"
+        },
+        "arguments_after_contract": {
+          "destination": "Tokyo",
+          "days": 7,
+          "daily_budget": 200,
+          "exploration_type": "urban"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Generate a travel itinerary for a 10-day trip to Paris with a daily budget of $150 focusing on history.",
+          "tool": "travel_itinerary_generator",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "destination": "Paris",
+            "days": 10,
+            "daily_budget": 150,
+            "exploration_type": "history"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "destination": "Paris",
+            "days": "10",
+            "daily_budget": "150",
+            "exploration_type": "history"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"destination\": \"Paris\", \"days\": 10, \"daily_budget\": 150, \"exploration_type\": \"history\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "destination": "Paris",
+          "days": 10,
+          "daily_budget": 150,
+          "exploration_type": "history"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "destination": "Paris",
+          "days": 10,
+          "daily_budget": 150,
+          "exploration_type": "history"
+        },
+        "arguments_after_contract": {
+          "destination": "Paris",
+          "days": 10,
+          "daily_budget": 150,
+          "exploration_type": "history"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_3",
+          "goal": "Generate a travel itinerary for a 5-day trip to Sydney with a daily budget of $100 focusing on nature.",
+          "tool": "travel_itinerary_generator",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "destination": "Sydney",
+            "days": 5,
+            "daily_budget": 100,
+            "exploration_type": "nature"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "destination": "Sydney",
+            "days": "5",
+            "daily_budget": "100",
+            "exploration_type": "nature"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"destination\": \"Sydney\", \"days\": 5, \"daily_budget\": 100, \"exploration_type\": \"nature\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "destination": "Sydney",
+          "days": 5,
+          "daily_budget": 100,
+          "exploration_type": "nature"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "destination": "Sydney",
+          "days": 5,
+          "daily_budget": 100,
+          "exploration_type": "nature"
+        },
+        "arguments_after_contract": {
+          "destination": "Sydney",
+          "days": 5,
+          "daily_budget": 100,
+          "exploration_type": "nature"
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_4",
+          "goal": "Generate a travel itinerary for a 12-day trip to Rome with a daily budget of $180 focusing on culture.",
+          "tool": "travel_itinerary_generator",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "destination": "Rome",
+            "days": 12,
+            "daily_budget": 180,
+            "exploration_type": "culture"
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "destination": "Rome",
+            "days": "12",
+            "daily_budget": "180",
+            "exploration_type": "culture"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"destination\": \"Rome\", \"days\": 12, \"daily_budget\": 180, \"exploration_type\": \"culture\"}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "destination": "Rome",
+          "days": 12,
+          "daily_budget": 180,
+          "exploration_type": "culture"
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "destination": "Rome",
+          "days": 12,
+          "daily_budget": 180,
+          "exploration_type": "culture"
+        },
+        "arguments_after_contract": {
+          "destination": "Rome",
+          "days": 12,
+          "daily_budget": 180,
+          "exploration_type": "culture"
+        }
+      }
+    ]
+  },
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

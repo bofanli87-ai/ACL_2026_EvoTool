@@ -1,0 +1,53 @@
+{
+  "id": "parallel_multiple_189",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 1447,
+  "truncated": 0,
+  "seconds": 6.489872999999989,
+  "calls": [
+    {
+      "tool": "vegan_restaurant.find_nearby",
+      "args": {
+        "location": "San Francisco, CA",
+        "operating_hours": 22
+      }
+    },
+    {
+      "tool": "hotel_booking",
+      "args": {
+        "location": "San Francisco, CA",
+        "room_type": "deluxe",
+        "duration": 3,
+        "start_date": "2023-07-01",
+        "preferences": [
+          "pet_friendly",
+          "gym"
+        ]
+      }
+    },
+    {
+      "tool": "sports_team.get_schedule",
+      "args": {
+        "team_name": "Golden State Warriors",
+        "num_of_games": 5,
+        "league": "NBA"
+      }
+    },
+    {
+      "tool": "find_card_in_deck",
+      "args": {
+        "rank": "Queen",
+        "suit": "Hearts"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}

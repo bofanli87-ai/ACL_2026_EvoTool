@@ -1,0 +1,185 @@
+{
+  "id": "parallel_multiple_120",
+  "arm": "state",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 3,
+  "tokens": 2126,
+  "truncated": 0,
+  "seconds": 6.708031000000119,
+  "calls": [
+    {
+      "tool": "soccer_scores.get_scores",
+      "args": {
+        "team": "Manchester United",
+        "league": "English Premier League",
+        "rounds": 5
+      },
+      "status": "no_execution"
+    },
+    {
+      "tool": "basketball_scores.get_scores",
+      "args": {
+        "team": "Los Angeles Lakers",
+        "league": "NBA",
+        "rounds": 7
+      },
+      "status": "no_execution"
+    }
+  ],
+  "error": null,
+  "trace": {
+    "plan": [
+      {
+        "step_id": "step_1",
+        "goal": "Retrieve soccer scores for Manchester United in the English Premier League for the last 5 rounds",
+        "tool": "soccer_scores.get_scores",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "team": "Manchester United",
+          "league": "English Premier League",
+          "rounds": 5
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "team": "Manchester United soccer team",
+          "league": "English Premier League",
+          "rounds": "last 5 rounds"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      },
+      {
+        "step_id": "step_2",
+        "goal": "Retrieve basketball scores for Los Angeles Lakers in the NBA for the last 7 rounds",
+        "tool": "basketball_scores.get_scores",
+        "entity_id": null,
+        "argument_intent": {},
+        "locked_args": {
+          "team": "Los Angeles Lakers",
+          "league": "NBA",
+          "rounds": 7
+        },
+        "omitted_args": [],
+        "source_spans": {
+          "team": "Los Angeles Lakers basketball team",
+          "league": "NBA",
+          "rounds": "last 7 rounds"
+        },
+        "argument_refs": {},
+        "depends_on": []
+      }
+    ],
+    "callers": [
+      {
+        "step_contract": {
+          "step_id": "step_1",
+          "goal": "Retrieve soccer scores for Manchester United in the English Premier League for the last 5 rounds",
+          "tool": "soccer_scores.get_scores",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "team": "Manchester United",
+            "league": "English Premier League",
+            "rounds": 5
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "team": "Manchester United soccer team",
+            "league": "English Premier League",
+            "rounds": "last 5 rounds"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"team\": \"Manchester United\", \"league\": \"English Premier League\", \"rounds\": 5}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "team": "Manchester United",
+          "league": "English Premier League",
+          "rounds": 5
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "team": "Manchester United",
+          "league": "English Premier League",
+          "rounds": 5
+        },
+        "arguments_after_contract": {
+          "team": "Manchester United",
+          "league": "English Premier League",
+          "rounds": 5
+        }
+      },
+      {
+        "step_contract": {
+          "step_id": "step_2",
+          "goal": "Retrieve basketball scores for Los Angeles Lakers in the NBA for the last 7 rounds",
+          "tool": "basketball_scores.get_scores",
+          "entity_id": null,
+          "argument_intent": {},
+          "locked_args": {
+            "team": "Los Angeles Lakers",
+            "league": "NBA",
+            "rounds": 7
+          },
+          "omitted_args": [],
+          "source_spans": {
+            "team": "Los Angeles Lakers basketball team",
+            "league": "NBA",
+            "rounds": "last 7 rounds"
+          },
+          "argument_refs": {},
+          "depends_on": []
+        },
+        "raw_output": "{\"arguments\": {\"team\": \"Los Angeles Lakers\", \"league\": \"NBA\", \"rounds\": 7}}",
+        "parse_success": true,
+        "arguments_is_object": true,
+        "arguments_before_contract": {
+          "team": "Los Angeles Lakers",
+          "league": "NBA",
+          "rounds": 7
+        },
+        "contract_applied": true,
+        "contract_would_change": false,
+        "contract_edits": [],
+        "contract_preview_edits": [],
+        "contract_errors": [],
+        "contract_accepted": true,
+        "reference_sources": {},
+        "contract_preview_reference_sources": {},
+        "contract_preview_arguments": {
+          "team": "Los Angeles Lakers",
+          "league": "NBA",
+          "rounds": 7
+        },
+        "arguments_after_contract": {
+          "team": "Los Angeles Lakers",
+          "league": "NBA",
+          "rounds": 7
+        }
+      }
+    ]
+  },
+  "state": {
+    "request_segments": [
+      "\"Can you tell me the scores for the Manchester United soccer team in the English Premier League for the last 5 rounds and",
+      "the scores for the Los Angeles Lakers basketball team in the NBA for the last 7 rounds?\""
+    ],
+    "result_dependency_cue": false,
+    "observation": "no_execution",
+    "binding_instruction": "Bind each requested entity and constraint to its own step. Keep unresolved references explicit."
+  },
+  "data_checks": [],
+  "case_ids": []
+}

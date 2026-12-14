@@ -1,0 +1,42 @@
+{
+  "id": "parallel_167",
+  "arm": "direct",
+  "split": "test",
+  "protocol_sha256": "211c004663f5b2161c4fc3f3edb2287cacd89af10ccd9200d15dceaeec53bb7b",
+  "success": true,
+  "request_count": 1,
+  "tokens": 452,
+  "truncated": 0,
+  "seconds": 3.6664418000000296,
+  "calls": [
+    {
+      "tool": "linear_regression.get_r_squared",
+      "args": {
+        "dataset_path": "/user/home/datasets/finance.csv",
+        "independent_variables": [
+          "income",
+          "age",
+          "education"
+        ],
+        "dependent_variable": "credit_score"
+      }
+    },
+    {
+      "tool": "linear_regression.get_r_squared",
+      "args": {
+        "dataset_path": "/user/home/datasets/finance.csv",
+        "independent_variables": [
+          "income",
+          "age",
+          "credit_score"
+        ],
+        "dependent_variable": "education"
+      }
+    }
+  ],
+  "error": null,
+  "trace": {},
+  "state": null,
+  "data_checks": [],
+  "case_ids": []
+}
