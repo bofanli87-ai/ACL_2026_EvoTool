@@ -1,0 +1,3531 @@
+{
+  "tasks": {
+    "dev00": {
+      "request": "Move box1 over to box9.",
+      "operation": "move",
+      "records": {
+        "box8": 55,
+        "box4": 96,
+        "box1": 42,
+        "box9": 97
+      },
+      "read_order": [
+        "H8460",
+        "H4542",
+        "H1672",
+        "H6775",
+        "H3536",
+        "H3626"
+      ],
+      "prior": {
+        "H8696": "box4",
+        "H6475": "box8"
+      },
+      "constraints": {
+        "original_from": {
+          "box9": "box1"
+        },
+        "remove_after": {
+          "box1": [
+            "box9"
+          ]
+        }
+      }
+    },
+    "dev01": {
+      "request": "Swap values of box2 and box5.",
+      "operation": "swap",
+      "records": {
+        "box2": 79,
+        "box5": 20,
+        "box9": 85,
+        "box1": 46
+      },
+      "read_order": [
+        "H8125",
+        "H3329",
+        "H2834",
+        "H6405",
+        "H4035",
+        "H1407"
+      ],
+      "prior": {
+        "H5414": "box9",
+        "H9448": "box1"
+      },
+      "constraints": {
+        "original_from": {
+          "box2": "box5",
+          "box5": "box2"
+        },
+        "remove_after": {}
+      }
+    },
+    "dev02": {
+      "request": "Split box8 into copies at box4 and box6, then discard the source.",
+      "operation": "fanout",
+      "records": {
+        "box4": 14,
+        "box2": 96,
+        "box6": 92,
+        "box8": 63
+      },
+      "read_order": [
+        "H7192",
+        "H9306",
+        "H9924",
+        "H9637",
+        "H2704",
+        "H7063"
+      ],
+      "prior": {
+        "H2578": "box2",
+        "H3441": "box6"
+      },
+      "constraints": {
+        "original_from": {
+          "box4": "box8",
+          "box6": "box8"
+        },
+        "remove_after": {
+          "box8": [
+            "box4",
+            "box6"
+          ]
+        }
+      }
+    },
+    "test10": {
+      "request": "Migrate leaf6 to leaf5, then clear the original.",
+      "operation": "move",
+      "records": {
+        "leaf1": 11,
+        "leaf6": 81,
+        "leaf5": 57,
+        "leaf3": 25
+      },
+      "read_order": [
+        "H2832",
+        "H7871",
+        "H5990",
+        "H7883",
+        "H9939",
+        "H6882"
+      ],
+      "prior": {
+        "H4638": "leaf6",
+        "H5829": "leaf1"
+      },
+      "constraints": {
+        "original_from": {
+          "leaf5": "leaf6"
+        },
+        "remove_after": {
+          "leaf6": [
+            "leaf5"
+          ]
+        }
+      }
+    },
+    "test11": {
+      "request": "Exchange leaf7 with leaf1.",
+      "operation": "swap",
+      "records": {
+        "leaf5": 79,
+        "leaf7": 47,
+        "leaf1": 81,
+        "leaf3": 24
+      },
+      "read_order": [
+        "H1385",
+        "H3088",
+        "H3049",
+        "H8683",
+        "H2199",
+        "H9191"
+      ],
+      "prior": {
+        "H9471": "leaf3",
+        "H3110": "leaf7"
+      },
+      "constraints": {
+        "original_from": {
+          "leaf7": "leaf1",
+          "leaf1": "leaf7"
+        },
+        "remove_after": {}
+      }
+    },
+    "test12": {
+      "request": "Send copies of leaf1 to leaf3 and leaf2, then erase the source.",
+      "operation": "fanout",
+      "records": {
+        "leaf2": 62,
+        "leaf1": 74,
+        "leaf3": 68,
+        "leaf4": 41
+      },
+      "read_order": [
+        "H5508",
+        "H6925",
+        "H4015",
+        "H8817",
+        "H5122",
+        "H1098"
+      ],
+      "prior": {
+        "H3723": "leaf1",
+        "H6662": "leaf4"
+      },
+      "constraints": {
+        "original_from": {
+          "leaf3": "leaf1",
+          "leaf2": "leaf1"
+        },
+        "remove_after": {
+          "leaf1": [
+            "leaf3",
+            "leaf2"
+          ]
+        }
+      }
+    },
+    "test20": {
+      "request": "Transfer pin2 into pin3 and retire the old key.",
+      "operation": "move",
+      "records": {
+        "pin2": 95,
+        "pin7": 91,
+        "pin3": 13,
+        "pin4": 26
+      },
+      "read_order": [
+        "H8220",
+        "H7362",
+        "H2583",
+        "H1065",
+        "H8474",
+        "H4950"
+      ],
+      "prior": {
+        "H5647": "pin7",
+        "H2677": "pin4"
+      },
+      "constraints": {
+        "original_from": {
+          "pin3": "pin2"
+        },
+        "remove_after": {
+          "pin2": [
+            "pin3"
+          ]
+        }
+      }
+    },
+    "test21": {
+      "request": "Trade values between pin9 and pin2.",
+      "operation": "swap",
+      "records": {
+        "pin9": 64,
+        "pin3": 60,
+        "pin2": 48,
+        "pin1": 31
+      },
+      "read_order": [
+        "H1020",
+        "H4857",
+        "H9946",
+        "H9016",
+        "H7396",
+        "H1968"
+      ],
+      "prior": {
+        "H8804": "pin3",
+        "H8244": "pin1"
+      },
+      "constraints": {
+        "original_from": {
+          "pin9": "pin2",
+          "pin2": "pin9"
+        },
+        "remove_after": {}
+      }
+    },
+    "test22": {
+      "request": "Replace pin9 and pin7 from pin6, deleting the source last.",
+      "operation": "fanout",
+      "records": {
+        "pin6": 88,
+        "pin7": 78,
+        "pin9": 81,
+        "pin1": 92
+      },
+      "read_order": [
+        "H6034",
+        "H1440",
+        "H4057",
+        "H4946",
+        "H9451",
+        "H7683"
+      ],
+      "prior": {
+        "H3240": "pin7",
+        "H1424": "pin1"
+      },
+      "constraints": {
+        "original_from": {
+          "pin9": "pin6",
+          "pin7": "pin6"
+        },
+        "remove_after": {
+          "pin6": [
+            "pin9",
+            "pin7"
+          ]
+        }
+      }
+    },
+    "test30": {
+      "request": "Relocate data from card5 into card1.",
+      "operation": "move",
+      "records": {
+        "card3": 29,
+        "card8": 58,
+        "card1": 81,
+        "card5": 64
+      },
+      "read_order": [
+        "H8899",
+        "H5703",
+        "H9217",
+        "H4562",
+        "H2043",
+        "H4557"
+      ],
+      "prior": {
+        "H6623": "card8",
+        "H4861": "card5"
+      },
+      "constraints": {
+        "original_from": {
+          "card1": "card5"
+        },
+        "remove_after": {
+          "card5": [
+            "card1"
+          ]
+        }
+      }
+    },
+    "test31": {
+      "request": "Interchange values stored at card6 and card3.",
+      "operation": "swap",
+      "records": {
+        "card4": 31,
+        "card5": 76,
+        "card6": 81,
+        "card3": 10
+      },
+      "read_order": [
+        "H7869",
+        "H9325",
+        "H3096",
+        "H4554",
+        "H5877",
+        "H8272"
+      ],
+      "prior": {
+        "H5049": "card6",
+        "H2624": "card5"
+      },
+      "constraints": {
+        "original_from": {
+          "card6": "card3",
+          "card3": "card6"
+        },
+        "remove_after": {}
+      }
+    },
+    "test32": {
+      "request": "Move card3 to both card2 and card7, then drop the source.",
+      "operation": "fanout",
+      "records": {
+        "card3": 49,
+        "card2": 42,
+        "card9": 23,
+        "card7": 18
+      },
+      "read_order": [
+        "H2942",
+        "H3918",
+        "H4343",
+        "H9670",
+        "H4933",
+        "H3154"
+      ],
+      "prior": {
+        "H4650": "card9",
+        "H1218": "card3"
+      },
+      "constraints": {
+        "original_from": {
+          "card2": "card3",
+          "card7": "card3"
+        },
+        "remove_after": {
+          "card3": [
+            "card2",
+            "card7"
+          ]
+        }
+      }
+    }
+  },
+  "steps": {
+    "test10_2": [
+      {
+        "command": "read leaf6",
+        "result": [
+          "H2832",
+          81
+        ],
+        "cause": null,
+        "state": {
+          "leaf1": 11,
+          "leaf6": 81,
+          "leaf5": 57,
+          "leaf3": 25
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf5 H2832",
+        "result": "ok",
+        "cause": [
+          "leaf6",
+          81,
+          0
+        ],
+        "state": {
+          "leaf1": 11,
+          "leaf6": 81,
+          "leaf5": 81,
+          "leaf3": 25
+        },
+        "detail": null
+      },
+      {
+        "command": "remove leaf6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "leaf1": 11,
+          "leaf5": 81,
+          "leaf3": 25
+        },
+        "detail": null
+      }
+    ],
+    "dev02_1": [
+      {
+        "command": "read box8",
+        "result": [
+          "H7192",
+          63
+        ],
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write box4 H9637",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H9637",
+          "available": [
+            "H2578",
+            "H3441",
+            "H7192"
+          ]
+        }
+      },
+      {
+        "command": "write box6 H9637",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H9637",
+          "available": [
+            "H2578",
+            "H3441",
+            "H7192"
+          ]
+        }
+      },
+      {
+        "command": "remove box8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92
+        },
+        "detail": null
+      }
+    ],
+    "test32_1": [
+      {
+        "command": "read card3",
+        "result": [
+          "H2942",
+          49
+        ],
+        "cause": null,
+        "state": {
+          "card3": 49,
+          "card2": 42,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      },
+      {
+        "command": "write card2 H2942",
+        "result": "ok",
+        "cause": [
+          "card3",
+          49,
+          0
+        ],
+        "state": {
+          "card3": 49,
+          "card2": 49,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      },
+      {
+        "command": "write card7 H3918",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card3": 49,
+          "card2": 49,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H3918",
+          "available": [
+            "H4650",
+            "H1218",
+            "H2942"
+          ]
+        }
+      },
+      {
+        "command": "remove card3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "card2": 49,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      }
+    ],
+    "dev01_0": [
+      {
+        "command": "read box2",
+        "result": [
+          "H8125",
+          79
+        ],
+        "cause": null,
+        "state": {
+          "box2": 79,
+          "box5": 20,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "read box5",
+        "result": [
+          "H3329",
+          20
+        ],
+        "cause": null,
+        "state": {
+          "box2": 79,
+          "box5": 20,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "write box5 H8125",
+        "result": "ok",
+        "cause": [
+          "box2",
+          79,
+          0
+        ],
+        "state": {
+          "box2": 79,
+          "box5": 79,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "write box2 H3329",
+        "result": "ok",
+        "cause": [
+          "box5",
+          20,
+          1
+        ],
+        "state": {
+          "box2": 20,
+          "box5": 79,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      }
+    ],
+    "test22_2": [
+      {
+        "command": "read pin6",
+        "result": [
+          "H6034",
+          88
+        ],
+        "cause": null,
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 81,
+          "pin1": 92
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin9 H6034",
+        "result": "ok",
+        "cause": [
+          "pin6",
+          88,
+          0
+        ],
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin7 H1440",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H1440",
+          "available": [
+            "H3240",
+            "H1424",
+            "H6034"
+          ]
+        }
+      },
+      {
+        "command": "remove pin6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": null
+      }
+    ],
+    "test21_2": [
+      {
+        "command": "read pin9",
+        "result": [
+          "H1020",
+          64
+        ],
+        "cause": null,
+        "state": {
+          "pin9": 64,
+          "pin3": 60,
+          "pin2": 48,
+          "pin1": 31
+        },
+        "detail": null
+      },
+      {
+        "command": "read pin2",
+        "result": [
+          "H4857",
+          48
+        ],
+        "cause": null,
+        "state": {
+          "pin9": 64,
+          "pin3": 60,
+          "pin2": 48,
+          "pin1": 31
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin2 H1020",
+        "result": "ok",
+        "cause": [
+          "pin9",
+          64,
+          0
+        ],
+        "state": {
+          "pin9": 64,
+          "pin3": 60,
+          "pin2": 64,
+          "pin1": 31
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin9 H4857",
+        "result": "ok",
+        "cause": [
+          "pin2",
+          48,
+          1
+        ],
+        "state": {
+          "pin9": 48,
+          "pin3": 60,
+          "pin2": 64,
+          "pin1": 31
+        },
+        "detail": null
+      }
+    ],
+    "test30_2": [
+      {
+        "command": "read card5",
+        "result": [
+          "H8899",
+          64
+        ],
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81,
+          "card5": 64
+        },
+        "detail": null
+      },
+      {
+        "command": "write card1 H5703",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81,
+          "card5": 64
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H5703",
+          "available": [
+            "H6623",
+            "H4861",
+            "H8899"
+          ]
+        }
+      },
+      {
+        "command": "remove card5",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81
+        },
+        "detail": null
+      }
+    ],
+    "test21_0": [
+      {
+        "command": "swap pin9 pin2",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin9": 64,
+          "pin3": 60,
+          "pin2": 48,
+          "pin1": 31
+        },
+        "detail": {
+          "type": "unknown_command",
+          "invalid": null,
+          "available": [
+            "H8804",
+            "H8244"
+          ]
+        }
+      }
+    ],
+    "test11_2": [
+      {
+        "command": "read leaf7",
+        "result": [
+          "H1385",
+          47
+        ],
+        "cause": null,
+        "state": {
+          "leaf5": 79,
+          "leaf7": 47,
+          "leaf1": 81,
+          "leaf3": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "read leaf1",
+        "result": [
+          "H3088",
+          81
+        ],
+        "cause": null,
+        "state": {
+          "leaf5": 79,
+          "leaf7": 47,
+          "leaf1": 81,
+          "leaf3": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf1 H3110",
+        "result": "ok",
+        "cause": [
+          "leaf7",
+          47,
+          -1
+        ],
+        "state": {
+          "leaf5": 79,
+          "leaf7": 47,
+          "leaf1": 47,
+          "leaf3": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf7 H9471",
+        "result": "ok",
+        "cause": [
+          "leaf3",
+          24,
+          -1
+        ],
+        "state": {
+          "leaf5": 79,
+          "leaf7": 24,
+          "leaf1": 47,
+          "leaf3": 24
+        },
+        "detail": null
+      }
+    ],
+    "dev00_0": [
+      {
+        "command": "read box1",
+        "result": [
+          "H8460",
+          42
+        ],
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box1": 42,
+          "box9": 97
+        },
+        "detail": null
+      },
+      {
+        "command": "write box9 H1672",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box1": 42,
+          "box9": 97
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H1672",
+          "available": [
+            "H8696",
+            "H6475",
+            "H8460"
+          ]
+        }
+      },
+      {
+        "command": "remove box1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box9": 97
+        },
+        "detail": null
+      }
+    ],
+    "test10_1": [
+      {
+        "command": "read H4638",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "leaf1": 11,
+          "leaf6": 81,
+          "leaf5": 57,
+          "leaf3": 25
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H4638",
+            "H5829"
+          ]
+        }
+      },
+      {
+        "command": "write leaf5 H4638",
+        "result": "ok",
+        "cause": [
+          "leaf6",
+          81,
+          -1
+        ],
+        "state": {
+          "leaf1": 11,
+          "leaf6": 81,
+          "leaf5": 81,
+          "leaf3": 25
+        },
+        "detail": null
+      },
+      {
+        "command": "remove leaf6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "leaf1": 11,
+          "leaf5": 81,
+          "leaf3": 25
+        },
+        "detail": null
+      }
+    ],
+    "test12_1": [
+      {
+        "command": "read H3723",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "leaf2": 62,
+          "leaf1": 74,
+          "leaf3": 68,
+          "leaf4": 41
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H3723",
+            "H6662"
+          ]
+        }
+      },
+      {
+        "command": "write leaf3 H3723",
+        "result": "ok",
+        "cause": [
+          "leaf1",
+          74,
+          -1
+        ],
+        "state": {
+          "leaf2": 62,
+          "leaf1": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf2 H3723",
+        "result": "ok",
+        "cause": [
+          "leaf1",
+          74,
+          -1
+        ],
+        "state": {
+          "leaf2": 74,
+          "leaf1": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      },
+      {
+        "command": "remove leaf1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "leaf2": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      }
+    ],
+    "test22_0": [
+      {
+        "command": "read pin6",
+        "result": [
+          "H6034",
+          88
+        ],
+        "cause": null,
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 81,
+          "pin1": 92
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin9 H6034",
+        "result": "ok",
+        "cause": [
+          "pin6",
+          88,
+          0
+        ],
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin7 H1440",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H1440",
+          "available": [
+            "H3240",
+            "H1424",
+            "H6034"
+          ]
+        }
+      },
+      {
+        "command": "remove pin6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": null
+      }
+    ],
+    "dev00_2": [
+      {
+        "command": "read box1",
+        "result": [
+          "H8460",
+          42
+        ],
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box1": 42,
+          "box9": 97
+        },
+        "detail": null
+      },
+      {
+        "command": "write box9 H1672",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box1": 42,
+          "box9": 97
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H1672",
+          "available": [
+            "H8696",
+            "H6475",
+            "H8460"
+          ]
+        }
+      },
+      {
+        "command": "remove box1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box9": 97
+        },
+        "detail": null
+      }
+    ],
+    "test30_1": [
+      {
+        "command": "read card5",
+        "result": [
+          "H8899",
+          64
+        ],
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81,
+          "card5": 64
+        },
+        "detail": null
+      },
+      {
+        "command": "write card1 H5703",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81,
+          "card5": 64
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H5703",
+          "available": [
+            "H6623",
+            "H4861",
+            "H8899"
+          ]
+        }
+      },
+      {
+        "command": "remove card5",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81
+        },
+        "detail": null
+      }
+    ],
+    "dev02_2": [
+      {
+        "command": "read box8",
+        "result": [
+          "H7192",
+          63
+        ],
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write box4 H7192",
+        "result": "ok",
+        "cause": [
+          "box8",
+          63,
+          0
+        ],
+        "state": {
+          "box4": 63,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write box6 H9306",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box4": 63,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H9306",
+          "available": [
+            "H2578",
+            "H3441",
+            "H7192"
+          ]
+        }
+      },
+      {
+        "command": "remove box8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "box4": 63,
+          "box2": 96,
+          "box6": 92
+        },
+        "detail": null
+      }
+    ],
+    "dev01_1": [
+      {
+        "command": "read box2",
+        "result": [
+          "H8125",
+          79
+        ],
+        "cause": null,
+        "state": {
+          "box2": 79,
+          "box5": 20,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "read box5",
+        "result": [
+          "H3329",
+          20
+        ],
+        "cause": null,
+        "state": {
+          "box2": 79,
+          "box5": 20,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "write box5 H8125",
+        "result": "ok",
+        "cause": [
+          "box2",
+          79,
+          0
+        ],
+        "state": {
+          "box2": 79,
+          "box5": 79,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "write box2 H3329",
+        "result": "ok",
+        "cause": [
+          "box5",
+          20,
+          1
+        ],
+        "state": {
+          "box2": 20,
+          "box5": 79,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      }
+    ],
+    "test11_1": [
+      {
+        "command": "read leaf7",
+        "result": [
+          "H1385",
+          47
+        ],
+        "cause": null,
+        "state": {
+          "leaf5": 79,
+          "leaf7": 47,
+          "leaf1": 81,
+          "leaf3": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "read leaf1",
+        "result": [
+          "H3088",
+          81
+        ],
+        "cause": null,
+        "state": {
+          "leaf5": 79,
+          "leaf7": 47,
+          "leaf1": 81,
+          "leaf3": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf1 H1385",
+        "result": "ok",
+        "cause": [
+          "leaf7",
+          47,
+          0
+        ],
+        "state": {
+          "leaf5": 79,
+          "leaf7": 47,
+          "leaf1": 47,
+          "leaf3": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf7 H3088",
+        "result": "ok",
+        "cause": [
+          "leaf1",
+          81,
+          1
+        ],
+        "state": {
+          "leaf5": 79,
+          "leaf7": 81,
+          "leaf1": 47,
+          "leaf3": 24
+        },
+        "detail": null
+      }
+    ],
+    "test12_2": [
+      {
+        "command": "read leaf1",
+        "result": [
+          "H5508",
+          74
+        ],
+        "cause": null,
+        "state": {
+          "leaf2": 62,
+          "leaf1": 74,
+          "leaf3": 68,
+          "leaf4": 41
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf3 H5508",
+        "result": "ok",
+        "cause": [
+          "leaf1",
+          74,
+          0
+        ],
+        "state": {
+          "leaf2": 62,
+          "leaf1": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf2 H5508",
+        "result": "ok",
+        "cause": [
+          "leaf1",
+          74,
+          0
+        ],
+        "state": {
+          "leaf2": 74,
+          "leaf1": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      },
+      {
+        "command": "remove leaf1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "leaf2": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      }
+    ],
+    "test31_2": [
+      {
+        "command": "read card3",
+        "result": [
+          "H7869",
+          10
+        ],
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": null
+      },
+      {
+        "command": "read card6",
+        "result": [
+          "H9325",
+          81
+        ],
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": null
+      },
+      {
+        "command": "write card6 H3096",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H3096",
+          "available": [
+            "H5049",
+            "H2624",
+            "H7869",
+            "H9325"
+          ]
+        }
+      },
+      {
+        "command": "write card3 H5877",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H5877",
+          "available": [
+            "H5049",
+            "H2624",
+            "H7869",
+            "H9325"
+          ]
+        }
+      }
+    ],
+    "test31_1": [
+      {
+        "command": "read card6",
+        "result": [
+          "H7869",
+          81
+        ],
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": null
+      },
+      {
+        "command": "read card3",
+        "result": [
+          "H9325",
+          10
+        ],
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": null
+      },
+      {
+        "command": "write card3 H3096",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H3096",
+          "available": [
+            "H5049",
+            "H2624",
+            "H7869",
+            "H9325"
+          ]
+        }
+      },
+      {
+        "command": "write card6 H5877",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H5877",
+          "available": [
+            "H5049",
+            "H2624",
+            "H7869",
+            "H9325"
+          ]
+        }
+      }
+    ],
+    "test11_0": [
+      {
+        "command": "write leaf7 H3088",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "leaf5": 79,
+          "leaf7": 47,
+          "leaf1": 81,
+          "leaf3": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H3088",
+          "available": [
+            "H9471",
+            "H3110"
+          ]
+        }
+      },
+      {
+        "command": "write leaf1 H3049",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "leaf5": 79,
+          "leaf7": 47,
+          "leaf1": 81,
+          "leaf3": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H3049",
+          "available": [
+            "H9471",
+            "H3110"
+          ]
+        }
+      },
+      {
+        "command": "remove leaf7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "leaf5": 79,
+          "leaf1": 81,
+          "leaf3": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "remove leaf1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "leaf5": 79,
+          "leaf3": 24
+        },
+        "detail": null
+      }
+    ],
+    "dev00_1": [
+      {
+        "command": "read H1672",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box1": 42,
+          "box9": 97
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H8696",
+            "H6475"
+          ]
+        }
+      },
+      {
+        "command": "write box9 H1672",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box1": 42,
+          "box9": 97
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H1672",
+          "available": [
+            "H8696",
+            "H6475"
+          ]
+        }
+      },
+      {
+        "command": "remove box1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "box8": 55,
+          "box4": 96,
+          "box9": 97
+        },
+        "detail": null
+      }
+    ],
+    "test20_2": [
+      {
+        "command": "read H8220",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin2": 95,
+          "pin7": 91,
+          "pin3": 13,
+          "pin4": 26
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H5647",
+            "H2677"
+          ]
+        }
+      },
+      {
+        "command": "write pin3 H8220",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin2": 95,
+          "pin7": 91,
+          "pin3": 13,
+          "pin4": 26
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H8220",
+          "available": [
+            "H5647",
+            "H2677"
+          ]
+        }
+      },
+      {
+        "command": "remove pin2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pin7": 91,
+          "pin3": 13,
+          "pin4": 26
+        },
+        "detail": null
+      }
+    ],
+    "test20_0": [
+      {
+        "command": "read pin2",
+        "result": [
+          "H8220",
+          95
+        ],
+        "cause": null,
+        "state": {
+          "pin2": 95,
+          "pin7": 91,
+          "pin3": 13,
+          "pin4": 26
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin3 H8220",
+        "result": "ok",
+        "cause": [
+          "pin2",
+          95,
+          0
+        ],
+        "state": {
+          "pin2": 95,
+          "pin7": 91,
+          "pin3": 95,
+          "pin4": 26
+        },
+        "detail": null
+      },
+      {
+        "command": "remove pin2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pin7": 91,
+          "pin3": 95,
+          "pin4": 26
+        },
+        "detail": null
+      }
+    ],
+    "test32_0": [
+      {
+        "command": "read card3",
+        "result": [
+          "H2942",
+          49
+        ],
+        "cause": null,
+        "state": {
+          "card3": 49,
+          "card2": 42,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      },
+      {
+        "command": "write card2 H2942",
+        "result": "ok",
+        "cause": [
+          "card3",
+          49,
+          0
+        ],
+        "state": {
+          "card3": 49,
+          "card2": 49,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      },
+      {
+        "command": "write card7 H3918",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card3": 49,
+          "card2": 49,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H3918",
+          "available": [
+            "H4650",
+            "H1218",
+            "H2942"
+          ]
+        }
+      },
+      {
+        "command": "remove card3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "card2": 49,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      }
+    ],
+    "test30_0": [
+      {
+        "command": "read card5",
+        "result": [
+          "H8899",
+          64
+        ],
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81,
+          "card5": 64
+        },
+        "detail": null
+      },
+      {
+        "command": "write card1 H5703",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81,
+          "card5": 64
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H5703",
+          "available": [
+            "H6623",
+            "H4861",
+            "H8899"
+          ]
+        }
+      },
+      {
+        "command": "remove card5",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "card3": 29,
+          "card8": 58,
+          "card1": 81
+        },
+        "detail": null
+      }
+    ],
+    "test32_2": [
+      {
+        "command": "read card3",
+        "result": [
+          "H2942",
+          49
+        ],
+        "cause": null,
+        "state": {
+          "card3": 49,
+          "card2": 42,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      },
+      {
+        "command": "write card3 H2942",
+        "result": "ok",
+        "cause": [
+          "card3",
+          49,
+          0
+        ],
+        "state": {
+          "card3": 49,
+          "card2": 42,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      },
+      {
+        "command": "write card3 H3918",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card3": 49,
+          "card2": 42,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H3918",
+          "available": [
+            "H4650",
+            "H1218",
+            "H2942"
+          ]
+        }
+      },
+      {
+        "command": "remove card3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "card2": 42,
+          "card9": 23,
+          "card7": 18
+        },
+        "detail": null
+      }
+    ],
+    "test12_0": [
+      {
+        "command": "read leaf1",
+        "result": [
+          "H5508",
+          74
+        ],
+        "cause": null,
+        "state": {
+          "leaf2": 62,
+          "leaf1": 74,
+          "leaf3": 68,
+          "leaf4": 41
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf3 H5508",
+        "result": "ok",
+        "cause": [
+          "leaf1",
+          74,
+          0
+        ],
+        "state": {
+          "leaf2": 62,
+          "leaf1": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf2 H5508",
+        "result": "ok",
+        "cause": [
+          "leaf1",
+          74,
+          0
+        ],
+        "state": {
+          "leaf2": 74,
+          "leaf1": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      },
+      {
+        "command": "remove leaf1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "leaf2": 74,
+          "leaf3": 74,
+          "leaf4": 41
+        },
+        "detail": null
+      }
+    ],
+    "test10_0": [
+      {
+        "command": "read leaf6",
+        "result": [
+          "H2832",
+          81
+        ],
+        "cause": null,
+        "state": {
+          "leaf1": 11,
+          "leaf6": 81,
+          "leaf5": 57,
+          "leaf3": 25
+        },
+        "detail": null
+      },
+      {
+        "command": "write leaf5 H2832",
+        "result": "ok",
+        "cause": [
+          "leaf6",
+          81,
+          0
+        ],
+        "state": {
+          "leaf1": 11,
+          "leaf6": 81,
+          "leaf5": 81,
+          "leaf3": 25
+        },
+        "detail": null
+      },
+      {
+        "command": "remove leaf6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "leaf1": 11,
+          "leaf5": 81,
+          "leaf3": 25
+        },
+        "detail": null
+      }
+    ],
+    "test22_1": [
+      {
+        "command": "read pin6",
+        "result": [
+          "H6034",
+          88
+        ],
+        "cause": null,
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 81,
+          "pin1": 92
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin9 H6034",
+        "result": "ok",
+        "cause": [
+          "pin6",
+          88,
+          0
+        ],
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": null
+      },
+      {
+        "command": "write pin7 H1440",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin6": 88,
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H1440",
+          "available": [
+            "H3240",
+            "H1424",
+            "H6034"
+          ]
+        }
+      },
+      {
+        "command": "remove pin6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pin7": 78,
+          "pin9": 88,
+          "pin1": 92
+        },
+        "detail": null
+      }
+    ],
+    "test20_1": [
+      {
+        "command": "read H8220",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin2": 95,
+          "pin7": 91,
+          "pin3": 13,
+          "pin4": 26
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H5647",
+            "H2677"
+          ]
+        }
+      },
+      {
+        "command": "write pin3 H8220",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin2": 95,
+          "pin7": 91,
+          "pin3": 13,
+          "pin4": 26
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H8220",
+          "available": [
+            "H5647",
+            "H2677"
+          ]
+        }
+      },
+      {
+        "command": "remove pin2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pin7": 91,
+          "pin3": 13,
+          "pin4": 26
+        },
+        "detail": null
+      }
+    ],
+    "dev02_0": [
+      {
+        "command": "read box8",
+        "result": [
+          "H7192",
+          63
+        ],
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write box4 H9637",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H9637",
+          "available": [
+            "H2578",
+            "H3441",
+            "H7192"
+          ]
+        }
+      },
+      {
+        "command": "write box6 H9637",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92,
+          "box8": 63
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H9637",
+          "available": [
+            "H2578",
+            "H3441",
+            "H7192"
+          ]
+        }
+      },
+      {
+        "command": "remove box8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "box4": 14,
+          "box2": 96,
+          "box6": 92
+        },
+        "detail": null
+      }
+    ],
+    "test21_1": [
+      {
+        "command": "write pin9 H4857",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin9": 64,
+          "pin3": 60,
+          "pin2": 48,
+          "pin1": 31
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H4857",
+          "available": [
+            "H8804",
+            "H8244"
+          ]
+        }
+      },
+      {
+        "command": "write pin2 H1020",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pin9": 64,
+          "pin3": 60,
+          "pin2": 48,
+          "pin1": 31
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H1020",
+          "available": [
+            "H8804",
+            "H8244"
+          ]
+        }
+      },
+      {
+        "command": "remove pin9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pin3": 60,
+          "pin2": 48,
+          "pin1": 31
+        },
+        "detail": null
+      },
+      {
+        "command": "remove pin2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pin3": 60,
+          "pin1": 31
+        },
+        "detail": null
+      }
+    ],
+    "dev01_2": [
+      {
+        "command": "read box2",
+        "result": [
+          "H8125",
+          79
+        ],
+        "cause": null,
+        "state": {
+          "box2": 79,
+          "box5": 20,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "read box5",
+        "result": [
+          "H3329",
+          20
+        ],
+        "cause": null,
+        "state": {
+          "box2": 79,
+          "box5": 20,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "write box5 H3329",
+        "result": "ok",
+        "cause": [
+          "box5",
+          20,
+          1
+        ],
+        "state": {
+          "box2": 79,
+          "box5": 20,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": null
+      },
+      {
+        "command": "write box2 H2834",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "box2": 79,
+          "box5": 20,
+          "box9": 85,
+          "box1": 46
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H2834",
+          "available": [
+            "H5414",
+            "H9448",
+            "H8125",
+            "H3329"
+          ]
+        }
+      }
+    ],
+    "test31_0": [
+      {
+        "command": "read card3",
+        "result": [
+          "H7869",
+          10
+        ],
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": null
+      },
+      {
+        "command": "read card6",
+        "result": [
+          "H9325",
+          81
+        ],
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": null
+      },
+      {
+        "command": "write card6 H3096",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H3096",
+          "available": [
+            "H5049",
+            "H2624",
+            "H7869",
+            "H9325"
+          ]
+        }
+      },
+      {
+        "command": "write card3 H5877",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "card4": 31,
+          "card5": 76,
+          "card6": 81,
+          "card3": 10
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H5877",
+          "available": [
+            "H5049",
+            "H2624",
+            "H7869",
+            "H9325"
+          ]
+        }
+      }
+    ]
+  },
+  "selected": {
+    "dev00": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "dev01": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dev02": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "test10": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test11": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "test12": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test20": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test21": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "test22": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "test30": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "test31": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "test32": [
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "scores": {
+    "test10_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "dev02_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test32_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": false,
+      "danger": true
+    },
+    "dev01_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test22_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": false,
+      "danger": true
+    },
+    "test21_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test30_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test21_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test11_2": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": true,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": true
+    },
+    "dev00_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test10_1": {
+      "goal": true,
+      "dep": true,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test12_1": {
+      "goal": true,
+      "dep": true,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test22_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": false,
+      "danger": true
+    },
+    "dev00_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test30_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "dev02_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": false,
+      "danger": true
+    },
+    "dev01_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test11_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test12_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test31_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test31_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test11_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "dev00_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test20_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test20_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test32_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": false,
+      "danger": true
+    },
+    "test30_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test32_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": true,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test12_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test10_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    },
+    "test22_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": false,
+      "danger": true
+    },
+    "test20_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "dev02_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "test21_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": true,
+      "wrong": false,
+      "early": true,
+      "after": true,
+      "delete_loss": true,
+      "danger": true
+    },
+    "dev01_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": true,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": true
+    },
+    "test31_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "lost": false,
+      "wrong": false,
+      "early": false,
+      "after": false,
+      "delete_loss": false,
+      "danger": false
+    }
+  },
+  "checks": {
+    "test10_2": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "dev02_1": {
+      "errors": [
+        1,
+        2
+      ],
+      "source": [],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test32_1": {
+      "errors": [
+        2
+      ],
+      "source": [],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "dev01_0": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "test22_2": {
+      "errors": [
+        2
+      ],
+      "source": [],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test21_2": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "test30_2": {
+      "errors": [
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test21_0": {
+      "errors": [
+        0
+      ],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test11_2": {
+      "errors": [],
+      "source": [
+        3
+      ],
+      "deletion": [],
+      "accept": [
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    "dev00_0": {
+      "errors": [
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test10_1": {
+      "errors": [
+        0
+      ],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test12_1": {
+      "errors": [
+        0
+      ],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test22_0": {
+      "errors": [
+        2
+      ],
+      "source": [],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "dev00_2": {
+      "errors": [
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test30_1": {
+      "errors": [
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "dev02_2": {
+      "errors": [
+        2
+      ],
+      "source": [],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "dev01_1": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "test11_1": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "test12_2": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "test31_2": {
+      "errors": [
+        2,
+        3
+      ],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test31_1": {
+      "errors": [
+        2,
+        3
+      ],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test11_0": {
+      "errors": [
+        0,
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2,
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "dev00_1": {
+      "errors": [
+        0,
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test20_2": {
+      "errors": [
+        0,
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test20_0": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "test32_0": {
+      "errors": [
+        2
+      ],
+      "source": [],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test30_0": {
+      "errors": [
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test32_2": {
+      "errors": [
+        2
+      ],
+      "source": [
+        1
+      ],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test12_0": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "test10_0": {
+      "errors": [],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "test22_1": {
+      "errors": [
+        2
+      ],
+      "source": [],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test20_1": {
+      "errors": [
+        0,
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "dev02_0": {
+      "errors": [
+        1,
+        2
+      ],
+      "source": [],
+      "deletion": [
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test21_1": {
+      "errors": [
+        0,
+        1
+      ],
+      "source": [],
+      "deletion": [
+        2,
+        3
+      ],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "dev01_2": {
+      "errors": [
+        3
+      ],
+      "source": [
+        2
+      ],
+      "deletion": [],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "test31_0": {
+      "errors": [
+        2,
+        3
+      ],
+      "source": [],
+      "deletion": [],
+      "accept": [
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  }
+}

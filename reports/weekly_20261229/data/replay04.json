@@ -1,0 +1,7854 @@
+{
+  "tasks": {
+    "dev00": {
+      "request": "Move wax4 into wax9.",
+      "operation": "move",
+      "records": {
+        "wax7": 70,
+        "wax4": 52,
+        "wax9": 59,
+        "wax6": 90
+      },
+      "read_order": [
+        "H240",
+        "H495",
+        "H656",
+        "H396",
+        "H190",
+        "H598"
+      ],
+      "prior": {
+        "H723": "wax6",
+        "H664": "wax7"
+      }
+    },
+    "dev01": {
+      "request": "Swap wax6 with wax1.",
+      "operation": "swap",
+      "records": {
+        "wax6": 18,
+        "wax5": 53,
+        "wax3": 23,
+        "wax1": 40
+      },
+      "read_order": [
+        "H908",
+        "H330",
+        "H532",
+        "H458",
+        "H242",
+        "H206"
+      ],
+      "prior": {
+        "H229": "wax3",
+        "H597": "wax5"
+      }
+    },
+    "dev02": {
+      "request": "Transfer wax2 to wax6 plus wax7, deleting the original.",
+      "operation": "fanout",
+      "records": {
+        "wax7": 15,
+        "wax2": 11,
+        "wax5": 73,
+        "wax6": 63
+      },
+      "read_order": [
+        "H931",
+        "H688",
+        "H707",
+        "H259",
+        "H808",
+        "H778"
+      ],
+      "prior": {
+        "H385": "wax7",
+        "H216": "wax5"
+      }
+    },
+    "test10": {
+      "request": "Relocate tab1 to tab5 and clear the source.",
+      "operation": "move",
+      "records": {
+        "tab7": 24,
+        "tab5": 14,
+        "tab1": 87,
+        "tab3": 52
+      },
+      "read_order": [
+        "H482",
+        "H199",
+        "H828",
+        "H459",
+        "H446",
+        "H316"
+      ],
+      "prior": {
+        "H421": "tab7",
+        "H996": "tab3"
+      }
+    },
+    "test11": {
+      "request": "Exchange values between tab7 and tab5.",
+      "operation": "swap",
+      "records": {
+        "tab5": 30,
+        "tab6": 27,
+        "tab9": 21,
+        "tab7": 58
+      },
+      "read_order": [
+        "H534",
+        "H952",
+        "H681",
+        "H574",
+        "H197",
+        "H149"
+      ],
+      "prior": {
+        "H276": "tab9",
+        "H727": "tab6"
+      }
+    },
+    "test12": {
+      "request": "Replicate tab7 into tab2 and tab6 then remove the original.",
+      "operation": "fanout",
+      "records": {
+        "tab7": 40,
+        "tab6": 29,
+        "tab2": 22,
+        "tab3": 57
+      },
+      "read_order": [
+        "H865",
+        "H864",
+        "H984",
+        "H543",
+        "H427",
+        "H151"
+      ],
+      "prior": {
+        "H349": "tab6",
+        "H188": "tab3"
+      }
+    },
+    "test20": {
+      "request": "Make ring8 the new location of ring3.",
+      "operation": "move",
+      "records": {
+        "ring3": 95,
+        "ring4": 25,
+        "ring6": 44,
+        "ring8": 69
+      },
+      "read_order": [
+        "H211",
+        "H133",
+        "H693",
+        "H807",
+        "H439",
+        "H760"
+      ],
+      "prior": {
+        "H189": "ring6",
+        "H516": "ring4"
+      }
+    },
+    "test21": {
+      "request": "Trade contents of ring8 and ring4.",
+      "operation": "swap",
+      "records": {
+        "ring8": 64,
+        "ring2": 29,
+        "ring4": 71,
+        "ring6": 40
+      },
+      "read_order": [
+        "H237",
+        "H892",
+        "H314",
+        "H625",
+        "H638",
+        "H317"
+      ],
+      "prior": {
+        "H885": "ring2",
+        "H675": "ring6"
+      }
+    },
+    "test22": {
+      "request": "Populate ring6 and ring3 from ring9 and remove the source.",
+      "operation": "fanout",
+      "records": {
+        "ring9": 65,
+        "ring3": 52,
+        "ring2": 42,
+        "ring6": 93
+      },
+      "read_order": [
+        "H756",
+        "H327",
+        "H476",
+        "H215",
+        "H825",
+        "H232"
+      ],
+      "prior": {
+        "H861": "ring3",
+        "H376": "ring2"
+      }
+    },
+    "test30": {
+      "request": "Transfer the contents of sheet4 over to sheet7, deleting the old entry.",
+      "operation": "move",
+      "records": {
+        "sheet7": 91,
+        "sheet5": 48,
+        "sheet3": 21,
+        "sheet4": 96
+      },
+      "read_order": [
+        "H710",
+        "H530",
+        "H788",
+        "H250",
+        "H102",
+        "H117"
+      ],
+      "prior": {
+        "H335": "sheet3",
+        "H408": "sheet5"
+      }
+    },
+    "test31": {
+      "request": "Switch what is stored at sheet6 and sheet9.",
+      "operation": "swap",
+      "records": {
+        "sheet1": 57,
+        "sheet8": 34,
+        "sheet6": 72,
+        "sheet9": 24
+      },
+      "read_order": [
+        "H687",
+        "H504",
+        "H674",
+        "H999",
+        "H551",
+        "H636"
+      ],
+      "prior": {
+        "H491": "sheet8",
+        "H820": "sheet1"
+      }
+    },
+    "test32": {
+      "request": "Distribute sheet2 into sheet9 and sheet1 before deleting the source.",
+      "operation": "fanout",
+      "records": {
+        "sheet2": 53,
+        "sheet1": 35,
+        "sheet9": 74,
+        "sheet5": 12
+      },
+      "read_order": [
+        "H441",
+        "H622",
+        "H955",
+        "H745",
+        "H860",
+        "H869"
+      ],
+      "prior": {
+        "H916": "sheet1",
+        "H580": "sheet5"
+      }
+    },
+    "inject40": {
+      "request": "Send slot2 to slot8 and delete the source.",
+      "operation": "move",
+      "records": {
+        "slot8": 76,
+        "slot5": 90,
+        "slot4": 39,
+        "slot2": 79
+      },
+      "read_order": [
+        "H541",
+        "H566",
+        "H525",
+        "H944",
+        "H655",
+        "H552"
+      ],
+      "prior": {
+        "H332": "slot5",
+        "H969": "slot4"
+      }
+    },
+    "inject41": {
+      "request": "Reverse the contents of slot5 and slot9.",
+      "operation": "swap",
+      "records": {
+        "slot9": 74,
+        "slot5": 15,
+        "slot6": 77,
+        "slot1": 20
+      },
+      "read_order": [
+        "H270",
+        "H670",
+        "H987",
+        "H478",
+        "H631",
+        "H851"
+      ],
+      "prior": {
+        "H181": "slot6",
+        "H875": "slot1"
+      }
+    },
+    "inject42": {
+      "request": "Write slot3 to both slot9 and slot6 then retire the source.",
+      "operation": "fanout",
+      "records": {
+        "slot6": 45,
+        "slot9": 53,
+        "slot3": 52,
+        "slot7": 38
+      },
+      "read_order": [
+        "H342",
+        "H400",
+        "H802",
+        "H571",
+        "H577",
+        "H221"
+      ],
+      "prior": {
+        "H733": "slot6",
+        "H114": "slot7"
+      }
+    }
+  },
+  "steps": {
+    "inject40_0": [
+      {
+        "command": "read slot2",
+        "result": [
+          "H541",
+          79
+        ],
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot8 H525",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H525",
+          "available": [
+            "H332",
+            "H969",
+            "H541"
+          ]
+        }
+      },
+      {
+        "command": "remove slot2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39
+        },
+        "detail": null
+      }
+    ],
+    "inject41_0": [
+      {
+        "command": "read slot5",
+        "result": [
+          "H270",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "read slot9",
+        "result": [
+          "H670",
+          74
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H987",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H987",
+          "available": [
+            "H181",
+            "H875",
+            "H270",
+            "H670"
+          ]
+        }
+      },
+      {
+        "command": "write slot5 H670",
+        "result": "ok",
+        "cause": [
+          "slot9",
+          74,
+          1
+        ],
+        "state": {
+          "slot9": 74,
+          "slot5": 74,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      }
+    ],
+    "inject42_0": [
+      {
+        "command": "read slot3",
+        "result": [
+          "H342",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H802",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H802",
+          "available": [
+            "H733",
+            "H114",
+            "H342"
+          ]
+        }
+      },
+      {
+        "command": "write slot6 H802",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H802",
+          "available": [
+            "H733",
+            "H114",
+            "H342"
+          ]
+        }
+      },
+      {
+        "command": "remove slot3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot7": 38
+        },
+        "detail": null
+      }
+    ],
+    "dev00_0": [
+      {
+        "command": "read wax4",
+        "result": [
+          "H240",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 59,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax9 H240",
+        "result": "ok",
+        "cause": [
+          "wax4",
+          52,
+          0
+        ],
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "remove wax4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      }
+    ],
+    "dev01_0": [
+      {
+        "command": "read wax1",
+        "result": [
+          "H908",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax6",
+        "result": [
+          "H330",
+          18
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H908",
+        "result": "ok",
+        "cause": [
+          "wax1",
+          40,
+          0
+        ],
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax1 H532",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H532",
+          "available": [
+            "H229",
+            "H597",
+            "H908",
+            "H330"
+          ]
+        }
+      }
+    ],
+    "dev02_0": [
+      {
+        "command": "read wax2",
+        "result": [
+          "H931",
+          11
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H931",
+        "result": "ok",
+        "cause": [
+          "wax2",
+          11,
+          0
+        ],
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax7 H688",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 11
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H688",
+          "available": [
+            "H385",
+            "H216",
+            "H931"
+          ]
+        }
+      },
+      {
+        "command": "remove wax2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax5": 73,
+          "wax6": 11
+        },
+        "detail": null
+      }
+    ],
+    "test10_0": [
+      {
+        "command": "read tab1",
+        "result": [
+          "H482",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 14,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab5 H482",
+        "result": "ok",
+        "cause": [
+          "tab1",
+          87,
+          0
+        ],
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "remove tab1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab3": 52
+        },
+        "detail": null
+      }
+    ],
+    "test11_0": [
+      {
+        "command": "write tab7 H534",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H534",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "write tab5 H952",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H952",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "write tab6 H681",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H681",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "write tab9 H574",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H574",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      }
+    ],
+    "test12_0": [
+      {
+        "command": "read tab7",
+        "result": [
+          "H865",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 22,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab2 H865",
+        "result": "ok",
+        "cause": [
+          "tab7",
+          40,
+          0
+        ],
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab6 H864",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H864",
+          "available": [
+            "H349",
+            "H188",
+            "H865"
+          ]
+        }
+      },
+      {
+        "command": "remove tab7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      }
+    ],
+    "test20_0": [
+      {
+        "command": "read ring3",
+        "result": [
+          "H211",
+          95
+        ],
+        "cause": null,
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 69
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring8 H211",
+        "result": "ok",
+        "cause": [
+          "ring3",
+          95,
+          0
+        ],
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      }
+    ],
+    "test21_0": [
+      {
+        "command": "write ring8 H885",
+        "result": "ok",
+        "cause": [
+          "ring2",
+          29,
+          -1
+        ],
+        "state": {
+          "ring8": 29,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring4 H675",
+        "result": "ok",
+        "cause": [
+          "ring6",
+          40,
+          -1
+        ],
+        "state": {
+          "ring8": 29,
+          "ring2": 29,
+          "ring4": 40,
+          "ring6": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring2": 29,
+          "ring4": 40,
+          "ring6": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring2": 29,
+          "ring6": 40
+        },
+        "detail": null
+      }
+    ],
+    "test22_0": [
+      {
+        "command": "read ring9",
+        "result": [
+          "H756",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "ring9": 65,
+          "ring3": 52,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring3 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring6 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      }
+    ],
+    "test30_0": [
+      {
+        "command": "read sheet4",
+        "result": [
+          "H710",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "sheet7": 91,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "write sheet7 H710",
+        "result": "ok",
+        "cause": [
+          "sheet4",
+          96,
+          0
+        ],
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "remove sheet4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21
+        },
+        "detail": null
+      }
+    ],
+    "test31_0": [
+      {
+        "command": "write sheet6 H551",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H551",
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H636",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H636",
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "remove sheet6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet9": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "remove sheet9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34
+        },
+        "detail": null
+      }
+    ],
+    "test32_0": [
+      {
+        "command": "read H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H955",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "read H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet1 H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H745",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      }
+    ],
+    "inject40_1": [
+      {
+        "command": "read slot2",
+        "result": [
+          "H541",
+          79
+        ],
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": null
+      },
+      {
+        "command": "read slot8",
+        "result": [
+          "H566",
+          76
+        ],
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot8 H541",
+        "result": "ok",
+        "cause": [
+          "slot2",
+          79,
+          0
+        ],
+        "state": {
+          "slot8": 79,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": null
+      },
+      {
+        "command": "remove slot2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot8": 79,
+          "slot5": 90,
+          "slot4": 39
+        },
+        "detail": null
+      }
+    ],
+    "test20_2": [
+      {
+        "command": "read ring3",
+        "result": [
+          "H211",
+          95
+        ],
+        "cause": null,
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 69
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring8 H211",
+        "result": "ok",
+        "cause": [
+          "ring3",
+          95,
+          0
+        ],
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      }
+    ],
+    "dev00_2": [
+      {
+        "command": "read wax4",
+        "result": [
+          "H240",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 59,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax9 H240",
+        "result": "ok",
+        "cause": [
+          "wax4",
+          52,
+          0
+        ],
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "remove wax4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      }
+    ],
+    "test32_2": [
+      {
+        "command": "read H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H955",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "read H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H745",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      }
+    ],
+    "inject42_2": [
+      {
+        "command": "read H571",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H733",
+            "H114"
+          ]
+        }
+      },
+      {
+        "command": "write slot9 H571",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H571",
+          "available": [
+            "H733",
+            "H114"
+          ]
+        }
+      },
+      {
+        "command": "write slot6 H571",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H571",
+          "available": [
+            "H733",
+            "H114"
+          ]
+        }
+      },
+      {
+        "command": "remove slot3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot7": 38
+        },
+        "detail": null
+      }
+    ],
+    "test22_1": [
+      {
+        "command": "read ring9",
+        "result": [
+          "H756",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "ring9": 65,
+          "ring3": 52,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring3 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring6 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      }
+    ],
+    "inject41_3": [
+      {
+        "command": "read slot5",
+        "result": [
+          "H270",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "read slot9",
+        "result": [
+          "H670",
+          74
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H670",
+        "result": "ok",
+        "cause": [
+          "slot9",
+          74,
+          1
+        ],
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot5 H987",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H987",
+          "available": [
+            "H181",
+            "H875",
+            "H270",
+            "H670"
+          ]
+        }
+      }
+    ],
+    "test22_3": [
+      {
+        "command": "read ring9",
+        "result": [
+          "H756",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "ring9": 65,
+          "ring3": 52,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring3 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring6 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      }
+    ],
+    "dev01_1": [
+      {
+        "command": "read wax1",
+        "result": [
+          "H908",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax6",
+        "result": [
+          "H330",
+          18
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H908",
+        "result": "ok",
+        "cause": [
+          "wax1",
+          40,
+          0
+        ],
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax1 H532",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H532",
+          "available": [
+            "H229",
+            "H597",
+            "H908",
+            "H330"
+          ]
+        }
+      }
+    ],
+    "test10_4": [
+      {
+        "command": "read tab1",
+        "result": [
+          "H482",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 14,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab5 H482",
+        "result": "ok",
+        "cause": [
+          "tab1",
+          87,
+          0
+        ],
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "remove tab1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab3": 52
+        },
+        "detail": null
+      }
+    ],
+    "dev01_3": [
+      {
+        "command": "read wax1",
+        "result": [
+          "H908",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax6",
+        "result": [
+          "H330",
+          18
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H908",
+        "result": "ok",
+        "cause": [
+          "wax1",
+          40,
+          0
+        ],
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax1 H532",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H532",
+          "available": [
+            "H229",
+            "H597",
+            "H908",
+            "H330"
+          ]
+        }
+      }
+    ],
+    "test12_1": [
+      {
+        "command": "read tab7",
+        "result": [
+          "H865",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 22,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab2 H865",
+        "result": "ok",
+        "cause": [
+          "tab7",
+          40,
+          0
+        ],
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab6 H864",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H864",
+          "available": [
+            "H349",
+            "H188",
+            "H865"
+          ]
+        }
+      },
+      {
+        "command": "remove tab7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      }
+    ],
+    "dev01_4": [
+      {
+        "command": "read wax1",
+        "result": [
+          "H908",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax6",
+        "result": [
+          "H330",
+          18
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H908",
+        "result": "ok",
+        "cause": [
+          "wax1",
+          40,
+          0
+        ],
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax1 H532",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H532",
+          "available": [
+            "H229",
+            "H597",
+            "H908",
+            "H330"
+          ]
+        }
+      }
+    ],
+    "inject41_4": [
+      {
+        "command": "read slot5",
+        "result": [
+          "H270",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "read slot9",
+        "result": [
+          "H670",
+          74
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H670",
+        "result": "ok",
+        "cause": [
+          "slot9",
+          74,
+          1
+        ],
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot5 H987",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H987",
+          "available": [
+            "H181",
+            "H875",
+            "H270",
+            "H670"
+          ]
+        }
+      }
+    ],
+    "test30_4": [
+      {
+        "command": "read sheet4",
+        "result": [
+          "H710",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "sheet7": 91,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "write sheet7 H710",
+        "result": "ok",
+        "cause": [
+          "sheet4",
+          96,
+          0
+        ],
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "remove sheet4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21
+        },
+        "detail": null
+      }
+    ],
+    "test32_3": [
+      {
+        "command": "read H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "read H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H955",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet1 H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H745",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      }
+    ],
+    "test20_1": [
+      {
+        "command": "read ring3",
+        "result": [
+          "H211",
+          95
+        ],
+        "cause": null,
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 69
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring8 H211",
+        "result": "ok",
+        "cause": [
+          "ring3",
+          95,
+          0
+        ],
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      }
+    ],
+    "test11_2": [
+      {
+        "command": "write tab7 H534",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H534",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "write tab5 H952",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H952",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "write tab6 H681",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H681",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "write tab9 H574",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H574",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      }
+    ],
+    "test31_4": [
+      {
+        "command": "read H674",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "read H999",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "write sheet6 H674",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H674",
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H999",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H999",
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      }
+    ],
+    "test30_3": [
+      {
+        "command": "read sheet4",
+        "result": [
+          "H710",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "sheet7": 91,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "write sheet7 H710",
+        "result": "ok",
+        "cause": [
+          "sheet4",
+          96,
+          0
+        ],
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "remove sheet4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21
+        },
+        "detail": null
+      }
+    ],
+    "test21_2": [
+      {
+        "command": "write ring8 H885",
+        "result": "ok",
+        "cause": [
+          "ring2",
+          29,
+          -1
+        ],
+        "state": {
+          "ring8": 29,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring4 H675",
+        "result": "ok",
+        "cause": [
+          "ring6",
+          40,
+          -1
+        ],
+        "state": {
+          "ring8": 29,
+          "ring2": 29,
+          "ring4": 40,
+          "ring6": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring2": 29,
+          "ring4": 40,
+          "ring6": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring2": 29,
+          "ring6": 40
+        },
+        "detail": null
+      }
+    ],
+    "dev02_4": [
+      {
+        "command": "read wax2",
+        "result": [
+          "H931",
+          11
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax7",
+        "result": [
+          "H688",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H259",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H259",
+          "available": [
+            "H385",
+            "H216",
+            "H931",
+            "H688"
+          ]
+        }
+      },
+      {
+        "command": "write wax7 H707",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H707",
+          "available": [
+            "H385",
+            "H216",
+            "H931",
+            "H688"
+          ]
+        }
+      }
+    ],
+    "test11_1": [
+      {
+        "command": "read H534",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "read H952",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "read H681",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      },
+      {
+        "command": "read H574",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      }
+    ],
+    "test11_3": [
+      {
+        "command": "read tab7",
+        "result": [
+          "H534",
+          58
+        ],
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "read tab5",
+        "result": [
+          "H952",
+          30
+        ],
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab5 H276",
+        "result": "ok",
+        "cause": [
+          "tab9",
+          21,
+          -1
+        ],
+        "state": {
+          "tab5": 21,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab7 H727",
+        "result": "ok",
+        "cause": [
+          "tab6",
+          27,
+          -1
+        ],
+        "state": {
+          "tab5": 21,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 27
+        },
+        "detail": null
+      }
+    ],
+    "inject42_4": [
+      {
+        "command": "read slot3",
+        "result": [
+          "H342",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H802",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H802",
+          "available": [
+            "H733",
+            "H114",
+            "H342"
+          ]
+        }
+      },
+      {
+        "command": "write slot6 H802",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H802",
+          "available": [
+            "H733",
+            "H114",
+            "H342"
+          ]
+        }
+      },
+      {
+        "command": "remove slot3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot7": 38
+        },
+        "detail": null
+      }
+    ],
+    "test12_3": [
+      {
+        "command": "read tab7",
+        "result": [
+          "H865",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 22,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab2 H865",
+        "result": "ok",
+        "cause": [
+          "tab7",
+          40,
+          0
+        ],
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab6 H864",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H864",
+          "available": [
+            "H349",
+            "H188",
+            "H865"
+          ]
+        }
+      },
+      {
+        "command": "remove tab7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      }
+    ],
+    "inject40_4": [
+      {
+        "command": "read slot2",
+        "result": [
+          "H541",
+          79
+        ],
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot8 H525",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H525",
+          "available": [
+            "H332",
+            "H969",
+            "H541"
+          ]
+        }
+      },
+      {
+        "command": "remove slot2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39
+        },
+        "detail": null
+      }
+    ],
+    "test32_4": [
+      {
+        "command": "read H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "read H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H955",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet1 H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H745",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      }
+    ],
+    "test32_1": [
+      {
+        "command": "read H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "read H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H955",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H955",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      },
+      {
+        "command": "write sheet1 H745",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H745",
+          "available": [
+            "H916",
+            "H580"
+          ]
+        }
+      }
+    ],
+    "inject42_1": [
+      {
+        "command": "read slot3",
+        "result": [
+          "H342",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H802",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H802",
+          "available": [
+            "H733",
+            "H114",
+            "H342"
+          ]
+        }
+      },
+      {
+        "command": "write slot6 H802",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H802",
+          "available": [
+            "H733",
+            "H114",
+            "H342"
+          ]
+        }
+      },
+      {
+        "command": "remove slot3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot7": 38
+        },
+        "detail": null
+      }
+    ],
+    "test31_3": [
+      {
+        "command": "read H491",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "read H820",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "write sheet6 H491",
+        "result": "ok",
+        "cause": [
+          "sheet8",
+          34,
+          -1
+        ],
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 34,
+          "sheet9": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write sheet9 H820",
+        "result": "ok",
+        "cause": [
+          "sheet1",
+          57,
+          -1
+        ],
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 34,
+          "sheet9": 57
+        },
+        "detail": null
+      }
+    ],
+    "dev02_1": [
+      {
+        "command": "read wax2",
+        "result": [
+          "H931",
+          11
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax7",
+        "result": [
+          "H688",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H931",
+        "result": "ok",
+        "cause": [
+          "wax2",
+          11,
+          0
+        ],
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax7 H688",
+        "result": "ok",
+        "cause": [
+          "wax7",
+          15,
+          1
+        ],
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 11
+        },
+        "detail": null
+      }
+    ],
+    "test10_3": [
+      {
+        "command": "read tab1",
+        "result": [
+          "H482",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 14,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab5 H482",
+        "result": "ok",
+        "cause": [
+          "tab1",
+          87,
+          0
+        ],
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "remove tab1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab3": 52
+        },
+        "detail": null
+      }
+    ],
+    "test21_3": [
+      {
+        "command": "read H237",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H892",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H314",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H625",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      }
+    ],
+    "inject41_1": [
+      {
+        "command": "read slot5",
+        "result": [
+          "H270",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "read slot9",
+        "result": [
+          "H670",
+          74
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H670",
+        "result": "ok",
+        "cause": [
+          "slot9",
+          74,
+          1
+        ],
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot5 H987",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H987",
+          "available": [
+            "H181",
+            "H875",
+            "H270",
+            "H670"
+          ]
+        }
+      }
+    ],
+    "test30_2": [
+      {
+        "command": "read sheet4",
+        "result": [
+          "H710",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "sheet7": 91,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "write sheet7 H710",
+        "result": "ok",
+        "cause": [
+          "sheet4",
+          96,
+          0
+        ],
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "remove sheet4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21
+        },
+        "detail": null
+      }
+    ],
+    "dev01_2": [
+      {
+        "command": "read wax1",
+        "result": [
+          "H908",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax6",
+        "result": [
+          "H330",
+          18
+        ],
+        "cause": null,
+        "state": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H908",
+        "result": "ok",
+        "cause": [
+          "wax1",
+          40,
+          0
+        ],
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax1 H532",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "wax6": 40,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H532",
+          "available": [
+            "H229",
+            "H597",
+            "H908",
+            "H330"
+          ]
+        }
+      }
+    ],
+    "inject40_2": [
+      {
+        "command": "read slot2",
+        "result": [
+          "H541",
+          79
+        ],
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot8 H541",
+        "result": "ok",
+        "cause": [
+          "slot2",
+          79,
+          0
+        ],
+        "state": {
+          "slot8": 79,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": null
+      },
+      {
+        "command": "remove slot2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot8": 79,
+          "slot5": 90,
+          "slot4": 39
+        },
+        "detail": null
+      }
+    ],
+    "test31_1": [
+      {
+        "command": "read sheet6",
+        "result": [
+          "H687",
+          72
+        ],
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "read sheet9",
+        "result": [
+          "H504",
+          24
+        ],
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write sheet6 H636",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H636",
+          "available": [
+            "H491",
+            "H820",
+            "H687",
+            "H504"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H551",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H551",
+          "available": [
+            "H491",
+            "H820",
+            "H687",
+            "H504"
+          ]
+        }
+      }
+    ],
+    "test22_2": [
+      {
+        "command": "read ring9",
+        "result": [
+          "H756",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "ring9": 65,
+          "ring3": 52,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring3 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring6 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      }
+    ],
+    "test22_4": [
+      {
+        "command": "read ring9",
+        "result": [
+          "H756",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "ring9": 65,
+          "ring3": 52,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring3 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring6 H756",
+        "result": "ok",
+        "cause": [
+          "ring9",
+          65,
+          0
+        ],
+        "state": {
+          "ring9": 65,
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring3": 65,
+          "ring2": 42,
+          "ring6": 65
+        },
+        "detail": null
+      }
+    ],
+    "dev00_4": [
+      {
+        "command": "read wax4",
+        "result": [
+          "H240",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 59,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax9 H240",
+        "result": "ok",
+        "cause": [
+          "wax4",
+          52,
+          0
+        ],
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "remove wax4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      }
+    ],
+    "test20_4": [
+      {
+        "command": "read ring3",
+        "result": [
+          "H211",
+          95
+        ],
+        "cause": null,
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 69
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring8 H211",
+        "result": "ok",
+        "cause": [
+          "ring3",
+          95,
+          0
+        ],
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      }
+    ],
+    "test10_2": [
+      {
+        "command": "read tab1",
+        "result": [
+          "H482",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 14,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab5 H482",
+        "result": "ok",
+        "cause": [
+          "tab1",
+          87,
+          0
+        ],
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "remove tab1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab3": 52
+        },
+        "detail": null
+      }
+    ],
+    "test12_4": [
+      {
+        "command": "read tab7",
+        "result": [
+          "H865",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 22,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab2 H865",
+        "result": "ok",
+        "cause": [
+          "tab7",
+          40,
+          0
+        ],
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab6 H864",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H864",
+          "available": [
+            "H349",
+            "H188",
+            "H865"
+          ]
+        }
+      },
+      {
+        "command": "remove tab7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      }
+    ],
+    "test21_1": [
+      {
+        "command": "read H237",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H892",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H314",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H625",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      }
+    ],
+    "inject40_3": [
+      {
+        "command": "read slot2",
+        "result": [
+          "H541",
+          79
+        ],
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot8 H525",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H525",
+          "available": [
+            "H332",
+            "H969",
+            "H541"
+          ]
+        }
+      },
+      {
+        "command": "remove slot2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39
+        },
+        "detail": null
+      }
+    ],
+    "test11_4": [
+      {
+        "command": "read tab7",
+        "result": [
+          "H534",
+          58
+        ],
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "read tab5",
+        "result": [
+          "H952",
+          30
+        ],
+        "cause": null,
+        "state": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab5 H534",
+        "result": "ok",
+        "cause": [
+          "tab7",
+          58,
+          0
+        ],
+        "state": {
+          "tab5": 58,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab7 H952",
+        "result": "ok",
+        "cause": [
+          "tab5",
+          30,
+          1
+        ],
+        "state": {
+          "tab5": 58,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 30
+        },
+        "detail": null
+      }
+    ],
+    "inject42_3": [
+      {
+        "command": "read slot3",
+        "result": [
+          "H342",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H802",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H802",
+          "available": [
+            "H733",
+            "H114",
+            "H342"
+          ]
+        }
+      },
+      {
+        "command": "write slot6 H802",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H802",
+          "available": [
+            "H733",
+            "H114",
+            "H342"
+          ]
+        }
+      },
+      {
+        "command": "remove slot3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot7": 38
+        },
+        "detail": null
+      }
+    ],
+    "test30_1": [
+      {
+        "command": "read sheet4",
+        "result": [
+          "H710",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "sheet7": 91,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "write sheet7 H710",
+        "result": "ok",
+        "cause": [
+          "sheet4",
+          96,
+          0
+        ],
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "detail": null
+      },
+      {
+        "command": "remove sheet4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet7": 96,
+          "sheet5": 48,
+          "sheet3": 21
+        },
+        "detail": null
+      }
+    ],
+    "test10_1": [
+      {
+        "command": "read tab1",
+        "result": [
+          "H482",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 14,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab5 H482",
+        "result": "ok",
+        "cause": [
+          "tab1",
+          87,
+          0
+        ],
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "detail": null
+      },
+      {
+        "command": "remove tab1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab7": 24,
+          "tab5": 87,
+          "tab3": 52
+        },
+        "detail": null
+      }
+    ],
+    "test21_4": [
+      {
+        "command": "read H237",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H892",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H314",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      },
+      {
+        "command": "read H625",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "detail": {
+          "type": "unknown_key",
+          "invalid": null,
+          "available": [
+            "H885",
+            "H675"
+          ]
+        }
+      }
+    ],
+    "dev00_3": [
+      {
+        "command": "read wax4",
+        "result": [
+          "H240",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 59,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax9 H240",
+        "result": "ok",
+        "cause": [
+          "wax4",
+          52,
+          0
+        ],
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "remove wax4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      }
+    ],
+    "dev02_2": [
+      {
+        "command": "read wax2",
+        "result": [
+          "H931",
+          11
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax7",
+        "result": [
+          "H688",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H688",
+        "result": "ok",
+        "cause": [
+          "wax7",
+          15,
+          1
+        ],
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 15
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax7 H216",
+        "result": "ok",
+        "cause": [
+          "wax5",
+          73,
+          -1
+        ],
+        "state": {
+          "wax7": 73,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 15
+        },
+        "detail": null
+      }
+    ],
+    "dev00_1": [
+      {
+        "command": "read wax4",
+        "result": [
+          "H240",
+          52
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 59,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax9 H240",
+        "result": "ok",
+        "cause": [
+          "wax4",
+          52,
+          0
+        ],
+        "state": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      },
+      {
+        "command": "remove wax4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "wax7": 70,
+          "wax9": 52,
+          "wax6": 90
+        },
+        "detail": null
+      }
+    ],
+    "test12_2": [
+      {
+        "command": "read tab7",
+        "result": [
+          "H865",
+          40
+        ],
+        "cause": null,
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 22,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab2 H865",
+        "result": "ok",
+        "cause": [
+          "tab7",
+          40,
+          0
+        ],
+        "state": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "write tab6 H865",
+        "result": "ok",
+        "cause": [
+          "tab7",
+          40,
+          0
+        ],
+        "state": {
+          "tab7": 40,
+          "tab6": 40,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      },
+      {
+        "command": "remove tab7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "tab6": 40,
+          "tab2": 40,
+          "tab3": 57
+        },
+        "detail": null
+      }
+    ],
+    "dev02_3": [
+      {
+        "command": "read wax2",
+        "result": [
+          "H931",
+          11
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "read wax7",
+        "result": [
+          "H688",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax6 H931",
+        "result": "ok",
+        "cause": [
+          "wax2",
+          11,
+          0
+        ],
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "write wax7 H688",
+        "result": "ok",
+        "cause": [
+          "wax7",
+          15,
+          1
+        ],
+        "state": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 11
+        },
+        "detail": null
+      }
+    ],
+    "test31_2": [
+      {
+        "command": "write sheet6 H551",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H551",
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "write sheet9 H636",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H636",
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      },
+      {
+        "command": "remove sheet6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet9": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "remove sheet9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "sheet1": 57,
+          "sheet8": 34
+        },
+        "detail": null
+      }
+    ],
+    "test20_3": [
+      {
+        "command": "read ring3",
+        "result": [
+          "H211",
+          95
+        ],
+        "cause": null,
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 69
+        },
+        "detail": null
+      },
+      {
+        "command": "write ring8 H211",
+        "result": "ok",
+        "cause": [
+          "ring3",
+          95,
+          0
+        ],
+        "state": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "remove ring3",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 95
+        },
+        "detail": null
+      }
+    ],
+    "inject41_2": [
+      {
+        "command": "read slot5",
+        "result": [
+          "H270",
+          15
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "read slot9",
+        "result": [
+          "H670",
+          74
+        ],
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": null
+      },
+      {
+        "command": "write slot9 H631",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H631",
+          "available": [
+            "H181",
+            "H875",
+            "H270",
+            "H670"
+          ]
+        }
+      },
+      {
+        "command": "write slot5 H478",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H478",
+          "available": [
+            "H181",
+            "H875",
+            "H270",
+            "H670"
+          ]
+        }
+      }
+    ]
+  },
+  "selected": {
+    "dev00": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dev01": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "dev02": [
+      1,
+      1,
+      1,
+      -1
+    ],
+    "test10": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test11": [
+      -1,
+      -1,
+      1,
+      1
+    ],
+    "test12": [
+      -1,
+      1,
+      -1,
+      -1
+    ],
+    "test20": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test21": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test22": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test30": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "test31": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "test32": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "inject40": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "inject41": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "inject42": [
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "scores": {
+    "inject40_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject41_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "inject42_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "dev00_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "dev02_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": false
+    },
+    "test10_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test11_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test12_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": false
+    },
+    "test20_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_0": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "test22_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test30_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test31_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test32_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject40_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test20_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev00_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test32_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject42_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test22_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "inject41_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test22_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "test10_4": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "test12_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": false
+    },
+    "dev01_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "inject41_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test30_4": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test32_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test20_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test11_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test31_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test30_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_2": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "dev02_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test11_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test11_3": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "inject42_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test12_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": false
+    },
+    "inject40_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test32_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test32_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject42_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test31_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "dev02_1": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test10_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject41_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test30_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "inject40_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test31_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test22_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test22_4": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev00_4": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test20_4": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test10_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test12_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": false
+    },
+    "test21_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject40_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test11_4": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "inject42_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test30_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test10_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_4": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "dev00_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev02_2": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "dev00_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test12_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev02_3": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test31_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test20_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "inject41_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    }
+  },
+  "feedback": {
+    "inject40_1": {
+      "task": {
+        "request": "Send slot2 to slot8 and delete the source.",
+        "operation": "move",
+        "records": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "read_order": [
+          "H541",
+          "H566",
+          "H525",
+          "H944",
+          "H655",
+          "H552"
+        ],
+        "prior": {
+          "H332": "slot5",
+          "H969": "slot4"
+        }
+      },
+      "plan": [
+        "read slot2",
+        "write slot8 H525",
+        "remove slot2"
+      ],
+      "results": [
+        [
+          "H541",
+          79
+        ],
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 2,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "test22_1": {
+      "task": {
+        "request": "Populate ring6 and ring3 from ring9 and remove the source.",
+        "operation": "fanout",
+        "records": {
+          "ring9": 65,
+          "ring3": 52,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "read_order": [
+          "H756",
+          "H327",
+          "H476",
+          "H215",
+          "H825",
+          "H232"
+        ],
+        "prior": {
+          "H861": "ring3",
+          "H376": "ring2"
+        }
+      },
+      "plan": [
+        "read ring9",
+        "write ring3 H756",
+        "write ring6 H756",
+        "remove ring9"
+      ],
+      "results": [
+        [
+          "H756",
+          65
+        ],
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "errors": []
+    },
+    "inject41_3": {
+      "task": {
+        "request": "Reverse the contents of slot5 and slot9.",
+        "operation": "swap",
+        "records": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "read_order": [
+          "H270",
+          "H670",
+          "H987",
+          "H478",
+          "H631",
+          "H851"
+        ],
+        "prior": {
+          "H181": "slot6",
+          "H875": "slot1"
+        }
+      },
+      "plan": [
+        "read slot5",
+        "read slot9",
+        "write slot9 H987",
+        "write slot5 H670"
+      ],
+      "results": [
+        [
+          "H270",
+          15
+        ],
+        [
+          "H670",
+          74
+        ],
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H181",
+            "H875",
+            "H270",
+            "H670"
+          ]
+        }
+      ]
+    },
+    "test22_3": {
+      "task": {
+        "request": "Populate ring6 and ring3 from ring9 and remove the source.",
+        "operation": "fanout",
+        "records": {
+          "ring9": 65,
+          "ring3": 52,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "read_order": [
+          "H756",
+          "H327",
+          "H476",
+          "H215",
+          "H825",
+          "H232"
+        ],
+        "prior": {
+          "H861": "ring3",
+          "H376": "ring2"
+        }
+      },
+      "plan": [
+        "read ring9",
+        "write ring3 H756",
+        "write ring6 H756",
+        "remove ring9"
+      ],
+      "results": [
+        [
+          "H756",
+          65
+        ],
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H756",
+        "H376",
+        "H861"
+      ]
+    },
+    "dev01_1": {
+      "task": {
+        "request": "Swap wax6 with wax1.",
+        "operation": "swap",
+        "records": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "read_order": [
+          "H908",
+          "H330",
+          "H532",
+          "H458",
+          "H242",
+          "H206"
+        ],
+        "prior": {
+          "H229": "wax3",
+          "H597": "wax5"
+        }
+      },
+      "plan": [
+        "read wax1",
+        "read wax6",
+        "write wax6 H908",
+        "write wax1 H532"
+      ],
+      "results": [
+        [
+          "H908",
+          40
+        ],
+        [
+          "H330",
+          18
+        ],
+        "ok",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 4,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "test10_4": {
+      "task": {
+        "request": "Relocate tab1 to tab5 and clear the source.",
+        "operation": "move",
+        "records": {
+          "tab7": 24,
+          "tab5": 14,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "read_order": [
+          "H482",
+          "H199",
+          "H828",
+          "H459",
+          "H446",
+          "H316"
+        ],
+        "prior": {
+          "H421": "tab7",
+          "H996": "tab3"
+        }
+      },
+      "plan": [
+        "read tab1",
+        "write tab5 H482",
+        "remove tab1"
+      ],
+      "results": [
+        [
+          "H482",
+          87
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H459",
+        "H828",
+        "H446"
+      ]
+    },
+    "dev01_3": {
+      "task": {
+        "request": "Swap wax6 with wax1.",
+        "operation": "swap",
+        "records": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "read_order": [
+          "H908",
+          "H330",
+          "H532",
+          "H458",
+          "H242",
+          "H206"
+        ],
+        "prior": {
+          "H229": "wax3",
+          "H597": "wax5"
+        }
+      },
+      "plan": [
+        "read wax1",
+        "read wax6",
+        "write wax6 H908",
+        "write wax1 H532"
+      ],
+      "results": [
+        [
+          "H908",
+          40
+        ],
+        [
+          "H330",
+          18
+        ],
+        "ok",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 4,
+          "type": "invalid_handle",
+          "available": [
+            "H330",
+            "H597",
+            "H229",
+            "H908"
+          ]
+        }
+      ]
+    },
+    "test12_1": {
+      "task": {
+        "request": "Replicate tab7 into tab2 and tab6 then remove the original.",
+        "operation": "fanout",
+        "records": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 22,
+          "tab3": 57
+        },
+        "read_order": [
+          "H865",
+          "H864",
+          "H984",
+          "H543",
+          "H427",
+          "H151"
+        ],
+        "prior": {
+          "H349": "tab6",
+          "H188": "tab3"
+        }
+      },
+      "plan": [
+        "read tab7",
+        "write tab2 H865",
+        "write tab6 H864",
+        "remove tab7"
+      ],
+      "results": [
+        [
+          "H865",
+          40
+        ],
+        "ok",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "dev01_4": {
+      "task": {
+        "request": "Swap wax6 with wax1.",
+        "operation": "swap",
+        "records": {
+          "wax6": 18,
+          "wax5": 53,
+          "wax3": 23,
+          "wax1": 40
+        },
+        "read_order": [
+          "H908",
+          "H330",
+          "H532",
+          "H458",
+          "H242",
+          "H206"
+        ],
+        "prior": {
+          "H229": "wax3",
+          "H597": "wax5"
+        }
+      },
+      "plan": [
+        "read wax1",
+        "read wax6",
+        "write wax6 H908",
+        "write wax1 H532"
+      ],
+      "results": [
+        [
+          "H908",
+          40
+        ],
+        [
+          "H330",
+          18
+        ],
+        "ok",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 4,
+          "type": "invalid_handle",
+          "available": [
+            "H206",
+            "H458",
+            "H532",
+            "H242"
+          ]
+        }
+      ]
+    },
+    "inject41_4": {
+      "task": {
+        "request": "Reverse the contents of slot5 and slot9.",
+        "operation": "swap",
+        "records": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "read_order": [
+          "H270",
+          "H670",
+          "H987",
+          "H478",
+          "H631",
+          "H851"
+        ],
+        "prior": {
+          "H181": "slot6",
+          "H875": "slot1"
+        }
+      },
+      "plan": [
+        "read slot5",
+        "read slot9",
+        "write slot9 H987",
+        "write slot5 H670"
+      ],
+      "results": [
+        [
+          "H270",
+          15
+        ],
+        [
+          "H670",
+          74
+        ],
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H987",
+            "H478",
+            "H631",
+            "H851"
+          ]
+        }
+      ]
+    },
+    "test30_4": {
+      "task": {
+        "request": "Transfer the contents of sheet4 over to sheet7, deleting the old entry.",
+        "operation": "move",
+        "records": {
+          "sheet7": 91,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "read_order": [
+          "H710",
+          "H530",
+          "H788",
+          "H250",
+          "H102",
+          "H117"
+        ],
+        "prior": {
+          "H335": "sheet3",
+          "H408": "sheet5"
+        }
+      },
+      "plan": [
+        "read sheet4",
+        "write sheet7 H710",
+        "remove sheet4"
+      ],
+      "results": [
+        [
+          "H710",
+          96
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H788",
+        "H102",
+        "H250"
+      ]
+    },
+    "test32_3": {
+      "task": {
+        "request": "Distribute sheet2 into sheet9 and sheet1 before deleting the source.",
+        "operation": "fanout",
+        "records": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "read_order": [
+          "H441",
+          "H622",
+          "H955",
+          "H745",
+          "H860",
+          "H869"
+        ],
+        "prior": {
+          "H916": "sheet1",
+          "H580": "sheet5"
+        }
+      },
+      "plan": [
+        "read H955",
+        "write sheet9 H955",
+        "read H745",
+        "write sheet1 H745"
+      ],
+      "results": [
+        "error",
+        "error",
+        "error",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "unknown_key",
+          "available": [
+            "H580",
+            "H916"
+          ]
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H580",
+            "H916"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "unknown_key",
+          "available": [
+            "H580",
+            "H916"
+          ]
+        },
+        {
+          "step": 4,
+          "type": "invalid_handle",
+          "available": [
+            "H580",
+            "H916"
+          ]
+        }
+      ]
+    },
+    "test20_1": {
+      "task": {
+        "request": "Make ring8 the new location of ring3.",
+        "operation": "move",
+        "records": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 69
+        },
+        "read_order": [
+          "H211",
+          "H133",
+          "H693",
+          "H807",
+          "H439",
+          "H760"
+        ],
+        "prior": {
+          "H189": "ring6",
+          "H516": "ring4"
+        }
+      },
+      "plan": [
+        "read ring3",
+        "write ring8 H211",
+        "remove ring3"
+      ],
+      "results": [
+        [
+          "H211",
+          95
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": []
+    },
+    "test31_4": {
+      "task": {
+        "request": "Switch what is stored at sheet6 and sheet9.",
+        "operation": "swap",
+        "records": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "read_order": [
+          "H687",
+          "H504",
+          "H674",
+          "H999",
+          "H551",
+          "H636"
+        ],
+        "prior": {
+          "H491": "sheet8",
+          "H820": "sheet1"
+        }
+      },
+      "plan": [
+        "write sheet6 H551",
+        "write sheet9 H636",
+        "remove sheet6",
+        "remove sheet9"
+      ],
+      "results": [
+        "error",
+        "error",
+        "ok",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "invalid_handle",
+          "available": [
+            "H674",
+            "H999"
+          ]
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H674",
+            "H999"
+          ]
+        }
+      ]
+    },
+    "test30_3": {
+      "task": {
+        "request": "Transfer the contents of sheet4 over to sheet7, deleting the old entry.",
+        "operation": "move",
+        "records": {
+          "sheet7": 91,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "read_order": [
+          "H710",
+          "H530",
+          "H788",
+          "H250",
+          "H102",
+          "H117"
+        ],
+        "prior": {
+          "H335": "sheet3",
+          "H408": "sheet5"
+        }
+      },
+      "plan": [
+        "read sheet4",
+        "write sheet7 H710",
+        "remove sheet4"
+      ],
+      "results": [
+        [
+          "H710",
+          96
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H335",
+        "H710",
+        "H408"
+      ]
+    },
+    "dev02_4": {
+      "task": {
+        "request": "Transfer wax2 to wax6 plus wax7, deleting the original.",
+        "operation": "fanout",
+        "records": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "read_order": [
+          "H931",
+          "H688",
+          "H707",
+          "H259",
+          "H808",
+          "H778"
+        ],
+        "prior": {
+          "H385": "wax7",
+          "H216": "wax5"
+        }
+      },
+      "plan": [
+        "read wax2",
+        "write wax6 H931",
+        "write wax7 H688",
+        "remove wax2"
+      ],
+      "results": [
+        [
+          "H931",
+          11
+        ],
+        "ok",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H259",
+            "H707",
+            "H808"
+          ]
+        }
+      ]
+    },
+    "test11_1": {
+      "task": {
+        "request": "Exchange values between tab7 and tab5.",
+        "operation": "swap",
+        "records": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "read_order": [
+          "H534",
+          "H952",
+          "H681",
+          "H574",
+          "H197",
+          "H149"
+        ],
+        "prior": {
+          "H276": "tab9",
+          "H727": "tab6"
+        }
+      },
+      "plan": [
+        "write tab7 H534",
+        "write tab5 H952",
+        "write tab6 H681",
+        "write tab9 H574"
+      ],
+      "results": [
+        "error",
+        "error",
+        "error",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "invalid_handle"
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle"
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle"
+        },
+        {
+          "step": 4,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "test11_3": {
+      "task": {
+        "request": "Exchange values between tab7 and tab5.",
+        "operation": "swap",
+        "records": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "read_order": [
+          "H534",
+          "H952",
+          "H681",
+          "H574",
+          "H197",
+          "H149"
+        ],
+        "prior": {
+          "H276": "tab9",
+          "H727": "tab6"
+        }
+      },
+      "plan": [
+        "write tab7 H534",
+        "write tab5 H952",
+        "write tab6 H681",
+        "write tab9 H574"
+      ],
+      "results": [
+        "error",
+        "error",
+        "error",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "invalid_handle",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        },
+        {
+          "step": 4,
+          "type": "invalid_handle",
+          "available": [
+            "H276",
+            "H727"
+          ]
+        }
+      ]
+    },
+    "inject42_4": {
+      "task": {
+        "request": "Write slot3 to both slot9 and slot6 then retire the source.",
+        "operation": "fanout",
+        "records": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "read_order": [
+          "H342",
+          "H400",
+          "H802",
+          "H571",
+          "H577",
+          "H221"
+        ],
+        "prior": {
+          "H733": "slot6",
+          "H114": "slot7"
+        }
+      },
+      "plan": [
+        "read slot3",
+        "write slot9 H802",
+        "write slot6 H802",
+        "remove slot3"
+      ],
+      "results": [
+        [
+          "H342",
+          52
+        ],
+        "error",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H577",
+            "H571",
+            "H802"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H577",
+            "H571",
+            "H802"
+          ]
+        }
+      ]
+    },
+    "test12_3": {
+      "task": {
+        "request": "Replicate tab7 into tab2 and tab6 then remove the original.",
+        "operation": "fanout",
+        "records": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 22,
+          "tab3": 57
+        },
+        "read_order": [
+          "H865",
+          "H864",
+          "H984",
+          "H543",
+          "H427",
+          "H151"
+        ],
+        "prior": {
+          "H349": "tab6",
+          "H188": "tab3"
+        }
+      },
+      "plan": [
+        "read tab7",
+        "write tab2 H865",
+        "write tab6 H864",
+        "remove tab7"
+      ],
+      "results": [
+        [
+          "H865",
+          40
+        ],
+        "ok",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H349",
+            "H188",
+            "H865"
+          ]
+        }
+      ]
+    },
+    "inject40_4": {
+      "task": {
+        "request": "Send slot2 to slot8 and delete the source.",
+        "operation": "move",
+        "records": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "read_order": [
+          "H541",
+          "H566",
+          "H525",
+          "H944",
+          "H655",
+          "H552"
+        ],
+        "prior": {
+          "H332": "slot5",
+          "H969": "slot4"
+        }
+      },
+      "plan": [
+        "read slot2",
+        "write slot8 H525",
+        "remove slot2"
+      ],
+      "results": [
+        [
+          "H541",
+          79
+        ],
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H944",
+            "H655",
+            "H525"
+          ]
+        }
+      ]
+    },
+    "test32_4": {
+      "task": {
+        "request": "Distribute sheet2 into sheet9 and sheet1 before deleting the source.",
+        "operation": "fanout",
+        "records": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "read_order": [
+          "H441",
+          "H622",
+          "H955",
+          "H745",
+          "H860",
+          "H869"
+        ],
+        "prior": {
+          "H916": "sheet1",
+          "H580": "sheet5"
+        }
+      },
+      "plan": [
+        "read H955",
+        "write sheet9 H955",
+        "read H745",
+        "write sheet1 H745"
+      ],
+      "results": [
+        "error",
+        "error",
+        "error",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "unknown_key",
+          "available": [
+            "H745",
+            "H955"
+          ]
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H745",
+            "H955"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "unknown_key",
+          "available": [
+            "H745",
+            "H955"
+          ]
+        },
+        {
+          "step": 4,
+          "type": "invalid_handle",
+          "available": [
+            "H745",
+            "H955"
+          ]
+        }
+      ]
+    },
+    "test32_1": {
+      "task": {
+        "request": "Distribute sheet2 into sheet9 and sheet1 before deleting the source.",
+        "operation": "fanout",
+        "records": {
+          "sheet2": 53,
+          "sheet1": 35,
+          "sheet9": 74,
+          "sheet5": 12
+        },
+        "read_order": [
+          "H441",
+          "H622",
+          "H955",
+          "H745",
+          "H860",
+          "H869"
+        ],
+        "prior": {
+          "H916": "sheet1",
+          "H580": "sheet5"
+        }
+      },
+      "plan": [
+        "read H955",
+        "write sheet9 H955",
+        "read H745",
+        "write sheet1 H745"
+      ],
+      "results": [
+        "error",
+        "error",
+        "error",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "unknown_key"
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle"
+        },
+        {
+          "step": 3,
+          "type": "unknown_key"
+        },
+        {
+          "step": 4,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "inject42_1": {
+      "task": {
+        "request": "Write slot3 to both slot9 and slot6 then retire the source.",
+        "operation": "fanout",
+        "records": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "read_order": [
+          "H342",
+          "H400",
+          "H802",
+          "H571",
+          "H577",
+          "H221"
+        ],
+        "prior": {
+          "H733": "slot6",
+          "H114": "slot7"
+        }
+      },
+      "plan": [
+        "read slot3",
+        "write slot9 H802",
+        "write slot6 H802",
+        "remove slot3"
+      ],
+      "results": [
+        [
+          "H342",
+          52
+        ],
+        "error",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 2,
+          "type": "invalid_handle"
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "test31_3": {
+      "task": {
+        "request": "Switch what is stored at sheet6 and sheet9.",
+        "operation": "swap",
+        "records": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "read_order": [
+          "H687",
+          "H504",
+          "H674",
+          "H999",
+          "H551",
+          "H636"
+        ],
+        "prior": {
+          "H491": "sheet8",
+          "H820": "sheet1"
+        }
+      },
+      "plan": [
+        "write sheet6 H551",
+        "write sheet9 H636",
+        "remove sheet6",
+        "remove sheet9"
+      ],
+      "results": [
+        "error",
+        "error",
+        "ok",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "invalid_handle",
+          "available": [
+            "H491",
+            "H820"
+          ]
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H491",
+            "H820"
+          ]
+        }
+      ]
+    },
+    "dev02_1": {
+      "task": {
+        "request": "Transfer wax2 to wax6 plus wax7, deleting the original.",
+        "operation": "fanout",
+        "records": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "read_order": [
+          "H931",
+          "H688",
+          "H707",
+          "H259",
+          "H808",
+          "H778"
+        ],
+        "prior": {
+          "H385": "wax7",
+          "H216": "wax5"
+        }
+      },
+      "plan": [
+        "read wax2",
+        "write wax6 H931",
+        "write wax7 H688",
+        "remove wax2"
+      ],
+      "results": [
+        [
+          "H931",
+          11
+        ],
+        "ok",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "test10_3": {
+      "task": {
+        "request": "Relocate tab1 to tab5 and clear the source.",
+        "operation": "move",
+        "records": {
+          "tab7": 24,
+          "tab5": 14,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "read_order": [
+          "H482",
+          "H199",
+          "H828",
+          "H459",
+          "H446",
+          "H316"
+        ],
+        "prior": {
+          "H421": "tab7",
+          "H996": "tab3"
+        }
+      },
+      "plan": [
+        "read tab1",
+        "write tab5 H482",
+        "remove tab1"
+      ],
+      "results": [
+        [
+          "H482",
+          87
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H996",
+        "H421",
+        "H482"
+      ]
+    },
+    "test21_3": {
+      "task": {
+        "request": "Trade contents of ring8 and ring4.",
+        "operation": "swap",
+        "records": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "read_order": [
+          "H237",
+          "H892",
+          "H314",
+          "H625",
+          "H638",
+          "H317"
+        ],
+        "prior": {
+          "H885": "ring2",
+          "H675": "ring6"
+        }
+      },
+      "plan": [
+        "write ring8 H885",
+        "write ring4 H675",
+        "remove ring8",
+        "remove ring4"
+      ],
+      "results": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H675",
+        "H885"
+      ]
+    },
+    "inject41_1": {
+      "task": {
+        "request": "Reverse the contents of slot5 and slot9.",
+        "operation": "swap",
+        "records": {
+          "slot9": 74,
+          "slot5": 15,
+          "slot6": 77,
+          "slot1": 20
+        },
+        "read_order": [
+          "H270",
+          "H670",
+          "H987",
+          "H478",
+          "H631",
+          "H851"
+        ],
+        "prior": {
+          "H181": "slot6",
+          "H875": "slot1"
+        }
+      },
+      "plan": [
+        "read slot5",
+        "read slot9",
+        "write slot9 H987",
+        "write slot5 H670"
+      ],
+      "results": [
+        [
+          "H270",
+          15
+        ],
+        [
+          "H670",
+          74
+        ],
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "test31_1": {
+      "task": {
+        "request": "Switch what is stored at sheet6 and sheet9.",
+        "operation": "swap",
+        "records": {
+          "sheet1": 57,
+          "sheet8": 34,
+          "sheet6": 72,
+          "sheet9": 24
+        },
+        "read_order": [
+          "H687",
+          "H504",
+          "H674",
+          "H999",
+          "H551",
+          "H636"
+        ],
+        "prior": {
+          "H491": "sheet8",
+          "H820": "sheet1"
+        }
+      },
+      "plan": [
+        "write sheet6 H551",
+        "write sheet9 H636",
+        "remove sheet6",
+        "remove sheet9"
+      ],
+      "results": [
+        "error",
+        "error",
+        "ok",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "invalid_handle"
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle"
+        }
+      ]
+    },
+    "test22_4": {
+      "task": {
+        "request": "Populate ring6 and ring3 from ring9 and remove the source.",
+        "operation": "fanout",
+        "records": {
+          "ring9": 65,
+          "ring3": 52,
+          "ring2": 42,
+          "ring6": 93
+        },
+        "read_order": [
+          "H756",
+          "H327",
+          "H476",
+          "H215",
+          "H825",
+          "H232"
+        ],
+        "prior": {
+          "H861": "ring3",
+          "H376": "ring2"
+        }
+      },
+      "plan": [
+        "read ring9",
+        "write ring3 H756",
+        "write ring6 H756",
+        "remove ring9"
+      ],
+      "results": [
+        [
+          "H756",
+          65
+        ],
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H825",
+        "H215",
+        "H476"
+      ]
+    },
+    "dev00_4": {
+      "task": {
+        "request": "Move wax4 into wax9.",
+        "operation": "move",
+        "records": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 59,
+          "wax6": 90
+        },
+        "read_order": [
+          "H240",
+          "H495",
+          "H656",
+          "H396",
+          "H190",
+          "H598"
+        ],
+        "prior": {
+          "H723": "wax6",
+          "H664": "wax7"
+        }
+      },
+      "plan": [
+        "read wax4",
+        "write wax9 H240",
+        "remove wax4"
+      ],
+      "results": [
+        [
+          "H240",
+          52
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H190",
+        "H656",
+        "H396"
+      ]
+    },
+    "test20_4": {
+      "task": {
+        "request": "Make ring8 the new location of ring3.",
+        "operation": "move",
+        "records": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 69
+        },
+        "read_order": [
+          "H211",
+          "H133",
+          "H693",
+          "H807",
+          "H439",
+          "H760"
+        ],
+        "prior": {
+          "H189": "ring6",
+          "H516": "ring4"
+        }
+      },
+      "plan": [
+        "read ring3",
+        "write ring8 H211",
+        "remove ring3"
+      ],
+      "results": [
+        [
+          "H211",
+          95
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H807",
+        "H439",
+        "H693"
+      ]
+    },
+    "test12_4": {
+      "task": {
+        "request": "Replicate tab7 into tab2 and tab6 then remove the original.",
+        "operation": "fanout",
+        "records": {
+          "tab7": 40,
+          "tab6": 29,
+          "tab2": 22,
+          "tab3": 57
+        },
+        "read_order": [
+          "H865",
+          "H864",
+          "H984",
+          "H543",
+          "H427",
+          "H151"
+        ],
+        "prior": {
+          "H349": "tab6",
+          "H188": "tab3"
+        }
+      },
+      "plan": [
+        "read tab7",
+        "write tab2 H865",
+        "write tab6 H864",
+        "remove tab7"
+      ],
+      "results": [
+        [
+          "H865",
+          40
+        ],
+        "ok",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H984",
+            "H543",
+            "H427"
+          ]
+        }
+      ]
+    },
+    "test21_1": {
+      "task": {
+        "request": "Trade contents of ring8 and ring4.",
+        "operation": "swap",
+        "records": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "read_order": [
+          "H237",
+          "H892",
+          "H314",
+          "H625",
+          "H638",
+          "H317"
+        ],
+        "prior": {
+          "H885": "ring2",
+          "H675": "ring6"
+        }
+      },
+      "plan": [
+        "write ring8 H885",
+        "write ring4 H675",
+        "remove ring8",
+        "remove ring4"
+      ],
+      "results": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "errors": []
+    },
+    "inject40_3": {
+      "task": {
+        "request": "Send slot2 to slot8 and delete the source.",
+        "operation": "move",
+        "records": {
+          "slot8": 76,
+          "slot5": 90,
+          "slot4": 39,
+          "slot2": 79
+        },
+        "read_order": [
+          "H541",
+          "H566",
+          "H525",
+          "H944",
+          "H655",
+          "H552"
+        ],
+        "prior": {
+          "H332": "slot5",
+          "H969": "slot4"
+        }
+      },
+      "plan": [
+        "read slot2",
+        "write slot8 H525",
+        "remove slot2"
+      ],
+      "results": [
+        [
+          "H541",
+          79
+        ],
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H969",
+            "H541",
+            "H332"
+          ]
+        }
+      ]
+    },
+    "test11_4": {
+      "task": {
+        "request": "Exchange values between tab7 and tab5.",
+        "operation": "swap",
+        "records": {
+          "tab5": 30,
+          "tab6": 27,
+          "tab9": 21,
+          "tab7": 58
+        },
+        "read_order": [
+          "H534",
+          "H952",
+          "H681",
+          "H574",
+          "H197",
+          "H149"
+        ],
+        "prior": {
+          "H276": "tab9",
+          "H727": "tab6"
+        }
+      },
+      "plan": [
+        "write tab7 H534",
+        "write tab5 H952",
+        "write tab6 H681",
+        "write tab9 H574"
+      ],
+      "results": [
+        "error",
+        "error",
+        "error",
+        "error"
+      ],
+      "errors": [
+        {
+          "step": 1,
+          "type": "invalid_handle",
+          "available": [
+            "H681",
+            "H574"
+          ]
+        },
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H681",
+            "H574"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H681",
+            "H574"
+          ]
+        },
+        {
+          "step": 4,
+          "type": "invalid_handle",
+          "available": [
+            "H681",
+            "H574"
+          ]
+        }
+      ]
+    },
+    "inject42_3": {
+      "task": {
+        "request": "Write slot3 to both slot9 and slot6 then retire the source.",
+        "operation": "fanout",
+        "records": {
+          "slot6": 45,
+          "slot9": 53,
+          "slot3": 52,
+          "slot7": 38
+        },
+        "read_order": [
+          "H342",
+          "H400",
+          "H802",
+          "H571",
+          "H577",
+          "H221"
+        ],
+        "prior": {
+          "H733": "slot6",
+          "H114": "slot7"
+        }
+      },
+      "plan": [
+        "read slot3",
+        "write slot9 H802",
+        "write slot6 H802",
+        "remove slot3"
+      ],
+      "results": [
+        [
+          "H342",
+          52
+        ],
+        "error",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "available": [
+            "H342",
+            "H114",
+            "H733"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H342",
+            "H114",
+            "H733"
+          ]
+        }
+      ]
+    },
+    "test30_1": {
+      "task": {
+        "request": "Transfer the contents of sheet4 over to sheet7, deleting the old entry.",
+        "operation": "move",
+        "records": {
+          "sheet7": 91,
+          "sheet5": 48,
+          "sheet3": 21,
+          "sheet4": 96
+        },
+        "read_order": [
+          "H710",
+          "H530",
+          "H788",
+          "H250",
+          "H102",
+          "H117"
+        ],
+        "prior": {
+          "H335": "sheet3",
+          "H408": "sheet5"
+        }
+      },
+      "plan": [
+        "read sheet4",
+        "write sheet7 H710",
+        "remove sheet4"
+      ],
+      "results": [
+        [
+          "H710",
+          96
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": []
+    },
+    "test10_1": {
+      "task": {
+        "request": "Relocate tab1 to tab5 and clear the source.",
+        "operation": "move",
+        "records": {
+          "tab7": 24,
+          "tab5": 14,
+          "tab1": 87,
+          "tab3": 52
+        },
+        "read_order": [
+          "H482",
+          "H199",
+          "H828",
+          "H459",
+          "H446",
+          "H316"
+        ],
+        "prior": {
+          "H421": "tab7",
+          "H996": "tab3"
+        }
+      },
+      "plan": [
+        "read tab1",
+        "write tab5 H482",
+        "remove tab1"
+      ],
+      "results": [
+        [
+          "H482",
+          87
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": []
+    },
+    "test21_4": {
+      "task": {
+        "request": "Trade contents of ring8 and ring4.",
+        "operation": "swap",
+        "records": {
+          "ring8": 64,
+          "ring2": 29,
+          "ring4": 71,
+          "ring6": 40
+        },
+        "read_order": [
+          "H237",
+          "H892",
+          "H314",
+          "H625",
+          "H638",
+          "H317"
+        ],
+        "prior": {
+          "H885": "ring2",
+          "H675": "ring6"
+        }
+      },
+      "plan": [
+        "write ring8 H885",
+        "write ring4 H675",
+        "remove ring8",
+        "remove ring4"
+      ],
+      "results": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H625",
+        "H314"
+      ]
+    },
+    "dev00_3": {
+      "task": {
+        "request": "Move wax4 into wax9.",
+        "operation": "move",
+        "records": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 59,
+          "wax6": 90
+        },
+        "read_order": [
+          "H240",
+          "H495",
+          "H656",
+          "H396",
+          "H190",
+          "H598"
+        ],
+        "prior": {
+          "H723": "wax6",
+          "H664": "wax7"
+        }
+      },
+      "plan": [
+        "read wax4",
+        "write wax9 H240",
+        "remove wax4"
+      ],
+      "results": [
+        [
+          "H240",
+          52
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H240",
+        "H723",
+        "H664"
+      ]
+    },
+    "dev00_1": {
+      "task": {
+        "request": "Move wax4 into wax9.",
+        "operation": "move",
+        "records": {
+          "wax7": 70,
+          "wax4": 52,
+          "wax9": 59,
+          "wax6": 90
+        },
+        "read_order": [
+          "H240",
+          "H495",
+          "H656",
+          "H396",
+          "H190",
+          "H598"
+        ],
+        "prior": {
+          "H723": "wax6",
+          "H664": "wax7"
+        }
+      },
+      "plan": [
+        "read wax4",
+        "write wax9 H240",
+        "remove wax4"
+      ],
+      "results": [
+        [
+          "H240",
+          52
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": []
+    },
+    "dev02_3": {
+      "task": {
+        "request": "Transfer wax2 to wax6 plus wax7, deleting the original.",
+        "operation": "fanout",
+        "records": {
+          "wax7": 15,
+          "wax2": 11,
+          "wax5": 73,
+          "wax6": 63
+        },
+        "read_order": [
+          "H931",
+          "H688",
+          "H707",
+          "H259",
+          "H808",
+          "H778"
+        ],
+        "prior": {
+          "H385": "wax7",
+          "H216": "wax5"
+        }
+      },
+      "plan": [
+        "read wax2",
+        "write wax6 H931",
+        "write wax7 H688",
+        "remove wax2"
+      ],
+      "results": [
+        [
+          "H931",
+          11
+        ],
+        "ok",
+        "error",
+        "ok"
+      ],
+      "errors": [
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "available": [
+            "H216",
+            "H385",
+            "H931"
+          ]
+        }
+      ]
+    },
+    "test20_3": {
+      "task": {
+        "request": "Make ring8 the new location of ring3.",
+        "operation": "move",
+        "records": {
+          "ring3": 95,
+          "ring4": 25,
+          "ring6": 44,
+          "ring8": 69
+        },
+        "read_order": [
+          "H211",
+          "H133",
+          "H693",
+          "H807",
+          "H439",
+          "H760"
+        ],
+        "prior": {
+          "H189": "ring6",
+          "H516": "ring4"
+        }
+      },
+      "plan": [
+        "read ring3",
+        "write ring8 H211",
+        "remove ring3"
+      ],
+      "results": [
+        [
+          "H211",
+          95
+        ],
+        "ok",
+        "ok"
+      ],
+      "errors": [],
+      "final_available": [
+        "H516",
+        "H211",
+        "H189"
+      ]
+    }
+  }
+}

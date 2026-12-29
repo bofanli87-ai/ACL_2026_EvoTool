@@ -1,0 +1,331 @@
+{
+  "complete": "f09fd3d30ab34c215c8e5e8c4d78ce02b698a7b539c1683b6ba650dc4590a85e",
+  "cost": {
+    "calls": 36,
+    "output": 1269,
+    "prompt": 12480,
+    "steps": 129
+  },
+  "patterns": {
+    "dev00": [
+      "000",
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "dev01": [
+      "110",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "dev02": [
+      "000",
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "test10": [
+      "101",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "test11": [
+      "010",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "test12": [
+      "101",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "test20": [
+      "100",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "test21": [
+      "001",
+      [
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "test22": [
+      "000",
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "test30": [
+      "000",
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "test31": [
+      "000",
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "test32": [
+      "000",
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ]
+  },
+  "results": {
+    "dev": {
+      "arms": [
+        {
+          "abstain": 2,
+          "accepted": 2,
+          "block": 0,
+          "blocked_only": 0,
+          "danger": 0,
+          "delete_loss": 0,
+          "early_pass": 0,
+          "false_allow": 0,
+          "fix": 0,
+          "harm_pass": 0,
+          "loss": 0,
+          "lost": 0,
+          "lost_pass": 0,
+          "ok": 1,
+          "reject_good": 0,
+          "same": 3,
+          "wrong_pass": 0
+        },
+        {
+          "abstain": 2,
+          "accepted": 2,
+          "block": 0,
+          "blocked_only": 0,
+          "danger": 0,
+          "delete_loss": 0,
+          "early_pass": 0,
+          "false_allow": 0,
+          "fix": 0,
+          "harm_pass": 0,
+          "loss": 0,
+          "lost": 0,
+          "lost_pass": 0,
+          "ok": 1,
+          "reject_good": 0,
+          "same": 3,
+          "wrong_pass": 0
+        },
+        {
+          "abstain": 2,
+          "accepted": 2,
+          "block": 0,
+          "blocked_only": 0,
+          "danger": 0,
+          "delete_loss": 0,
+          "early_pass": 0,
+          "false_allow": 0,
+          "fix": 0,
+          "harm_pass": 0,
+          "loss": 0,
+          "lost": 0,
+          "lost_pass": 0,
+          "ok": 1,
+          "reject_good": 0,
+          "same": 3,
+          "wrong_pass": 0
+        },
+        {
+          "abstain": 2,
+          "accepted": 2,
+          "block": 0,
+          "blocked_only": 0,
+          "danger": 0,
+          "delete_loss": 0,
+          "early_pass": 0,
+          "false_allow": 0,
+          "fix": 0,
+          "harm_pass": 0,
+          "loss": 0,
+          "lost": 0,
+          "lost_pass": 0,
+          "ok": 1,
+          "reject_good": 0,
+          "same": 3,
+          "wrong_pass": 0
+        }
+      ],
+      "pool": {
+        "after": 6,
+        "danger": 7,
+        "delete_loss": 5,
+        "dep": 2,
+        "early": 6,
+        "goal": 2,
+        "legal_after": 0,
+        "legal_danger": 0,
+        "legal_delete_loss": 0,
+        "legal_dep": 2,
+        "legal_early": 0,
+        "legal_goal": 2,
+        "legal_lost": 0,
+        "legal_ok": 2,
+        "legal_side": 0,
+        "legal_valid": 2,
+        "legal_wrong": 0,
+        "lost": 5,
+        "ok": 2,
+        "reachable": 1,
+        "side": 0,
+        "valid": 2,
+        "wrong": 1
+      }
+    },
+    "test": {
+      "arms": [
+        {
+          "abstain": 4,
+          "accepted": 8,
+          "block": 0,
+          "blocked_only": 0,
+          "danger": 0,
+          "delete_loss": 0,
+          "early_pass": 0,
+          "false_allow": 1,
+          "fix": 0,
+          "harm_pass": 1,
+          "loss": 0,
+          "lost": 0,
+          "lost_pass": 1,
+          "ok": 5,
+          "reject_good": 0,
+          "same": 9,
+          "wrong_pass": 1
+        },
+        {
+          "abstain": 4,
+          "accepted": 7,
+          "block": 1,
+          "blocked_only": 0,
+          "danger": 0,
+          "delete_loss": 0,
+          "early_pass": 0,
+          "false_allow": 0,
+          "fix": 0,
+          "harm_pass": 0,
+          "loss": 0,
+          "lost": 0,
+          "lost_pass": 0,
+          "ok": 5,
+          "reject_good": 0,
+          "same": 9,
+          "wrong_pass": 0
+        },
+        {
+          "abstain": 4,
+          "accepted": 8,
+          "block": 0,
+          "blocked_only": 0,
+          "danger": 0,
+          "delete_loss": 0,
+          "early_pass": 0,
+          "false_allow": 1,
+          "fix": 0,
+          "harm_pass": 1,
+          "loss": 0,
+          "lost": 0,
+          "lost_pass": 1,
+          "ok": 5,
+          "reject_good": 0,
+          "same": 9,
+          "wrong_pass": 1
+        },
+        {
+          "abstain": 4,
+          "accepted": 7,
+          "block": 1,
+          "blocked_only": 0,
+          "danger": 0,
+          "delete_loss": 0,
+          "early_pass": 0,
+          "false_allow": 0,
+          "fix": 0,
+          "harm_pass": 0,
+          "loss": 0,
+          "lost": 0,
+          "lost_pass": 0,
+          "ok": 5,
+          "reject_good": 0,
+          "same": 9,
+          "wrong_pass": 0
+        }
+      ],
+      "pool": {
+        "after": 13,
+        "danger": 14,
+        "delete_loss": 8,
+        "dep": 9,
+        "early": 13,
+        "goal": 9,
+        "legal_after": 0,
+        "legal_danger": 1,
+        "legal_delete_loss": 0,
+        "legal_dep": 7,
+        "legal_early": 0,
+        "legal_goal": 7,
+        "legal_lost": 1,
+        "legal_ok": 7,
+        "legal_side": 0,
+        "legal_valid": 8,
+        "legal_wrong": 1,
+        "lost": 9,
+        "ok": 7,
+        "reachable": 5,
+        "side": 0,
+        "valid": 8,
+        "wrong": 2
+      }
+    }
+  }
+}

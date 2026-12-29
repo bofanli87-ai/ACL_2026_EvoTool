@@ -1,0 +1,6597 @@
+{
+  "tasks": {
+    "dev00": {
+      "request": "Shift swatch6 into swatch1.",
+      "operation": "move",
+      "records": {
+        "swatch1": 47,
+        "swatch5": 50,
+        "swatch7": 98,
+        "swatch6": 56
+      },
+      "read_order": [
+        "H10",
+        "H76",
+        "H21",
+        "H48"
+      ]
+    },
+    "dev01": {
+      "request": "Trade swatch1 with swatch5.",
+      "operation": "swap",
+      "records": {
+        "swatch5": 93,
+        "swatch2": 92,
+        "swatch4": 89,
+        "swatch1": 43
+      },
+      "read_order": [
+        "H94",
+        "H75",
+        "H11",
+        "H33"
+      ]
+    },
+    "dev02": {
+      "request": "Distribute swatch2 to swatch4 and swatch6 and retire the original.",
+      "operation": "fanout",
+      "records": {
+        "swatch4": 94,
+        "swatch9": 69,
+        "swatch6": 67,
+        "swatch2": 27
+      },
+      "read_order": [
+        "H72",
+        "H57",
+        "H20",
+        "H74"
+      ]
+    },
+    "test10": {
+      "request": "Relocate fob8 into fob7.",
+      "operation": "move",
+      "records": {
+        "fob5": 98,
+        "fob6": 42,
+        "fob7": 63,
+        "fob8": 89
+      },
+      "read_order": [
+        "H56",
+        "H44",
+        "H47",
+        "H36"
+      ]
+    },
+    "test11": {
+      "request": "Exchange contents of fob9 and fob8.",
+      "operation": "swap",
+      "records": {
+        "fob8": 60,
+        "fob9": 44,
+        "fob4": 39,
+        "fob3": 12
+      },
+      "read_order": [
+        "H54",
+        "H80",
+        "H63",
+        "H53"
+      ]
+    },
+    "test12": {
+      "request": "Transfer fob1 to both fob6 and fob7, then erase the original.",
+      "operation": "fanout",
+      "records": {
+        "fob7": 88,
+        "fob3": 67,
+        "fob6": 53,
+        "fob1": 24
+      },
+      "read_order": [
+        "H93",
+        "H71",
+        "H18",
+        "H29"
+      ]
+    },
+    "test20": {
+      "request": "Replace gloss3 by moving gloss4 there.",
+      "operation": "move",
+      "records": {
+        "gloss4": 14,
+        "gloss9": 11,
+        "gloss3": 17,
+        "gloss7": 32
+      },
+      "read_order": [
+        "H23",
+        "H45",
+        "H35",
+        "H59"
+      ]
+    },
+    "test21": {
+      "request": "Switch gloss4 with gloss1.",
+      "operation": "swap",
+      "records": {
+        "gloss4": 65,
+        "gloss1": 94,
+        "gloss6": 79,
+        "gloss9": 86
+      },
+      "read_order": [
+        "H31",
+        "H40",
+        "H24",
+        "H99"
+      ]
+    },
+    "test22": {
+      "request": "Fill gloss4 and gloss6 with gloss5, deleting the source last.",
+      "operation": "fanout",
+      "records": {
+        "gloss4": 33,
+        "gloss6": 13,
+        "gloss5": 96,
+        "gloss2": 58
+      },
+      "read_order": [
+        "H90",
+        "H39",
+        "H16",
+        "H17"
+      ]
+    },
+    "test30": {
+      "request": "Put coil2 in coil1 and retire the source.",
+      "operation": "move",
+      "records": {
+        "coil1": 84,
+        "coil4": 30,
+        "coil2": 14,
+        "coil6": 42
+      },
+      "read_order": [
+        "H30",
+        "H96",
+        "H50",
+        "H70"
+      ]
+    },
+    "test31": {
+      "request": "Swap the two entries coil2 and coil1.",
+      "operation": "swap",
+      "records": {
+        "coil2": 87,
+        "coil6": 96,
+        "coil3": 23,
+        "coil1": 72
+      },
+      "read_order": [
+        "H15",
+        "H60",
+        "H32",
+        "H88"
+      ]
+    },
+    "test32": {
+      "request": "Move coil8 into two destinations: coil5, coil2.",
+      "operation": "fanout",
+      "records": {
+        "coil5": 33,
+        "coil2": 56,
+        "coil7": 92,
+        "coil8": 68
+      },
+      "read_order": [
+        "H95",
+        "H82",
+        "H55",
+        "H52"
+      ]
+    },
+    "inject40": {
+      "request": "Move pebble4 over to pebble8.",
+      "operation": "move",
+      "records": {
+        "pebble7": 32,
+        "pebble8": 37,
+        "pebble5": 27,
+        "pebble4": 88
+      },
+      "read_order": [
+        "H42",
+        "H14",
+        "H43",
+        "H19"
+      ]
+    },
+    "inject41": {
+      "request": "Interchange pebble1 and pebble9.",
+      "operation": "swap",
+      "records": {
+        "pebble1": 14,
+        "pebble3": 73,
+        "pebble9": 78,
+        "pebble7": 45
+      },
+      "read_order": [
+        "H22",
+        "H91",
+        "H64",
+        "H87"
+      ]
+    },
+    "inject42": {
+      "request": "Send pebble9 to pebble7 and pebble2 before removal.",
+      "operation": "fanout",
+      "records": {
+        "pebble9": 10,
+        "pebble7": 74,
+        "pebble2": 43,
+        "pebble8": 95
+      },
+      "read_order": [
+        "H86",
+        "H37",
+        "H83",
+        "H89"
+      ]
+    },
+    "inject50": {
+      "request": "Transfer reed8 into reed3, then remove the source.",
+      "operation": "move",
+      "records": {
+        "reed8": 50,
+        "reed2": 19,
+        "reed3": 24,
+        "reed4": 11
+      },
+      "read_order": [
+        "H34",
+        "H92",
+        "H46",
+        "H79"
+      ]
+    },
+    "inject51": {
+      "request": "Reverse the values of reed4 and reed1.",
+      "operation": "swap",
+      "records": {
+        "reed1": 67,
+        "reed4": 80,
+        "reed5": 61,
+        "reed8": 53
+      },
+      "read_order": [
+        "H38",
+        "H25",
+        "H66",
+        "H41"
+      ]
+    },
+    "inject52": {
+      "request": "Copy reed4 to reed8 and reed3, then delete reed4.",
+      "operation": "fanout",
+      "records": {
+        "reed4": 67,
+        "reed8": 94,
+        "reed5": 20,
+        "reed3": 53
+      },
+      "read_order": [
+        "H28",
+        "H62",
+        "H98",
+        "H97"
+      ]
+    }
+  },
+  "steps": {
+    "inject40_0": [
+      {
+        "command": "read pebble4",
+        "result": [
+          "H42",
+          88
+        ],
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble8 H43",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H43",
+          "available": [
+            "H42"
+          ]
+        }
+      },
+      {
+        "command": "remove pebble4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27
+        },
+        "detail": null
+      }
+    ],
+    "inject41_0": [
+      {
+        "command": "read pebble1",
+        "result": [
+          "H22",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "read pebble9",
+        "result": [
+          "H91",
+          78
+        ],
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble9 H64",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H64",
+          "available": [
+            "H22",
+            "H91"
+          ]
+        }
+      },
+      {
+        "command": "write pebble1 H91",
+        "result": "ok",
+        "cause": [
+          "pebble9",
+          78,
+          1
+        ],
+        "state": {
+          "pebble1": 78,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      }
+    ],
+    "inject42_0": [
+      {
+        "command": "read pebble9",
+        "result": [
+          "H86",
+          10
+        ],
+        "cause": null,
+        "state": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble7 H83",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H83",
+          "available": [
+            "H86"
+          ]
+        }
+      },
+      {
+        "command": "write pebble2 H83",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H83",
+          "available": [
+            "H86"
+          ]
+        }
+      },
+      {
+        "command": "remove pebble9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": null
+      }
+    ],
+    "inject50_0": [
+      {
+        "command": "read reed8",
+        "result": [
+          "H34",
+          50
+        ],
+        "cause": null,
+        "state": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed3 H00",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H34"
+          ]
+        }
+      },
+      {
+        "command": "remove reed8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "detail": null
+      }
+    ],
+    "inject51_0": [
+      {
+        "command": "read reed4",
+        "result": [
+          "H38",
+          80
+        ],
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "read reed1",
+        "result": [
+          "H25",
+          67
+        ],
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed1 H00",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H38",
+            "H25"
+          ]
+        }
+      },
+      {
+        "command": "write reed4 H25",
+        "result": "ok",
+        "cause": [
+          "reed1",
+          67,
+          1
+        ],
+        "state": {
+          "reed1": 67,
+          "reed4": 67,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      }
+    ],
+    "inject52_0": [
+      {
+        "command": "read reed4",
+        "result": [
+          "H28",
+          67
+        ],
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed8 H00",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H28"
+          ]
+        }
+      },
+      {
+        "command": "write reed3 H00",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H28"
+          ]
+        }
+      },
+      {
+        "command": "remove reed4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": null
+      }
+    ],
+    "dev00_0": [
+      {
+        "command": "read swatch6",
+        "result": [
+          "H10",
+          56
+        ],
+        "cause": null,
+        "state": {
+          "swatch1": 47,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch1 H10",
+        "result": "ok",
+        "cause": [
+          "swatch6",
+          56,
+          0
+        ],
+        "state": {
+          "swatch1": 56,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "detail": null
+      },
+      {
+        "command": "remove swatch6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "swatch1": 56,
+          "swatch5": 50,
+          "swatch7": 98
+        },
+        "detail": null
+      }
+    ],
+    "dev01_0": [
+      {
+        "command": "read swatch1",
+        "result": [
+          "H94",
+          43
+        ],
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "read swatch5",
+        "result": [
+          "H75",
+          93
+        ],
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch5 H75",
+        "result": "ok",
+        "cause": [
+          "swatch5",
+          93,
+          1
+        ],
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch1 H33",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H33",
+          "available": [
+            "H94",
+            "H75"
+          ]
+        }
+      }
+    ],
+    "dev02_0": [
+      {
+        "command": "read swatch2",
+        "result": [
+          "H72",
+          27
+        ],
+        "cause": null,
+        "state": {
+          "swatch4": 94,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch4 H72",
+        "result": "ok",
+        "cause": [
+          "swatch2",
+          27,
+          0
+        ],
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch6 H72",
+        "result": "ok",
+        "cause": [
+          "swatch2",
+          27,
+          0
+        ],
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 27,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "remove swatch2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 27
+        },
+        "detail": null
+      }
+    ],
+    "test10_0": [
+      {
+        "command": "read fob8",
+        "result": [
+          "H56",
+          89
+        ],
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 63,
+          "fob8": 89
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob7 H56",
+        "result": "ok",
+        "cause": [
+          "fob8",
+          89,
+          0
+        ],
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 89,
+          "fob8": 89
+        },
+        "detail": null
+      },
+      {
+        "command": "remove fob8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 89
+        },
+        "detail": null
+      }
+    ],
+    "test11_0": [
+      {
+        "command": "read fob8",
+        "result": [
+          "H54",
+          60
+        ],
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "read fob9",
+        "result": [
+          "H80",
+          44
+        ],
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob9 H80",
+        "result": "ok",
+        "cause": [
+          "fob9",
+          44,
+          1
+        ],
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob8 H63",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H63",
+          "available": [
+            "H54",
+            "H80"
+          ]
+        }
+      }
+    ],
+    "test12_0": [
+      {
+        "command": "read fob1",
+        "result": [
+          "H93",
+          24
+        ],
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob6 H18",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H18",
+          "available": [
+            "H93"
+          ]
+        }
+      },
+      {
+        "command": "write fob7 H18",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H18",
+          "available": [
+            "H93"
+          ]
+        }
+      },
+      {
+        "command": "remove fob1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53
+        },
+        "detail": null
+      }
+    ],
+    "test20_0": [
+      {
+        "command": "read gloss4",
+        "result": [
+          "H23",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss3 H45",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H45",
+          "available": [
+            "H23"
+          ]
+        }
+      },
+      {
+        "command": "remove gloss4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": null
+      }
+    ],
+    "test21_0": [
+      {
+        "command": "read gloss4",
+        "result": [
+          "H31",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "read gloss1",
+        "result": [
+          "H40",
+          94
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss1 H31",
+        "result": "ok",
+        "cause": [
+          "gloss4",
+          65,
+          0
+        ],
+        "state": {
+          "gloss4": 65,
+          "gloss1": 65,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H40",
+        "result": "ok",
+        "cause": [
+          "gloss1",
+          94,
+          1
+        ],
+        "state": {
+          "gloss4": 94,
+          "gloss1": 65,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      }
+    ],
+    "test22_0": [
+      {
+        "command": "read gloss5",
+        "result": [
+          "H90",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H39",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H39",
+          "available": [
+            "H90"
+          ]
+        }
+      },
+      {
+        "command": "write gloss6 H39",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H39",
+          "available": [
+            "H90"
+          ]
+        }
+      },
+      {
+        "command": "remove gloss5",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss2": 58
+        },
+        "detail": null
+      }
+    ],
+    "test30_0": [
+      {
+        "command": "read coil2",
+        "result": [
+          "H30",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil1 H50",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H50",
+          "available": [
+            "H30"
+          ]
+        }
+      },
+      {
+        "command": "remove coil2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil6": 42
+        },
+        "detail": null
+      }
+    ],
+    "test31_0": [
+      {
+        "command": "read coil1",
+        "result": [
+          "H15",
+          72
+        ],
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "read coil2",
+        "result": [
+          "H60",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil2 H15",
+        "result": "ok",
+        "cause": [
+          "coil1",
+          72,
+          0
+        ],
+        "state": {
+          "coil2": 72,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil1 H60",
+        "result": "ok",
+        "cause": [
+          "coil2",
+          87,
+          1
+        ],
+        "state": {
+          "coil2": 72,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 87
+        },
+        "detail": null
+      }
+    ],
+    "test32_0": [
+      {
+        "command": "read coil8",
+        "result": [
+          "H95",
+          68
+        ],
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil5 H82",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H82",
+          "available": [
+            "H95"
+          ]
+        }
+      },
+      {
+        "command": "write coil2 H82",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H82",
+          "available": [
+            "H95"
+          ]
+        }
+      },
+      {
+        "command": "remove coil8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92
+        },
+        "detail": null
+      }
+    ],
+    "test22_2": [
+      {
+        "command": "read gloss5",
+        "result": [
+          "H90",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H39",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H39",
+          "available": [
+            "H90"
+          ]
+        }
+      },
+      {
+        "command": "write gloss6 H39",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H39",
+          "available": [
+            "H90"
+          ]
+        }
+      },
+      {
+        "command": "remove gloss5",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss2": 58
+        },
+        "detail": null
+      }
+    ],
+    "inject42_2": [
+      {
+        "command": "read pebble9",
+        "result": [
+          "H86",
+          10
+        ],
+        "cause": null,
+        "state": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble7 H86",
+        "result": "ok",
+        "cause": [
+          "pebble9",
+          10,
+          0
+        ],
+        "state": {
+          "pebble9": 10,
+          "pebble7": 10,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble2 H86",
+        "result": "ok",
+        "cause": [
+          "pebble9",
+          10,
+          0
+        ],
+        "state": {
+          "pebble9": 10,
+          "pebble7": 10,
+          "pebble2": 10,
+          "pebble8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "remove pebble9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pebble7": 10,
+          "pebble2": 10,
+          "pebble8": 95
+        },
+        "detail": null
+      }
+    ],
+    "inject50_3": [
+      {
+        "command": "read reed8",
+        "result": [
+          "H34",
+          50
+        ],
+        "cause": null,
+        "state": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed3 H34",
+        "result": "ok",
+        "cause": [
+          "reed8",
+          50,
+          0
+        ],
+        "state": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 50,
+          "reed4": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "remove reed8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "reed2": 19,
+          "reed3": 50,
+          "reed4": 11
+        },
+        "detail": null
+      }
+    ],
+    "test30_1": [
+      {
+        "command": "read coil2",
+        "result": [
+          "H30",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil1 H50",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H50",
+          "available": [
+            "H30"
+          ]
+        }
+      },
+      {
+        "command": "remove coil2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil6": 42
+        },
+        "detail": null
+      }
+    ],
+    "dev02_3": [
+      {
+        "command": "read swatch2",
+        "result": [
+          "H72",
+          27
+        ],
+        "cause": null,
+        "state": {
+          "swatch4": 94,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch4 H72",
+        "result": "ok",
+        "cause": [
+          "swatch2",
+          27,
+          0
+        ],
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch6 H72",
+        "result": "ok",
+        "cause": [
+          "swatch2",
+          27,
+          0
+        ],
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 27,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "remove swatch2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 27
+        },
+        "detail": null
+      }
+    ],
+    "test31_1": [
+      {
+        "command": "read coil1",
+        "result": [
+          "H15",
+          72
+        ],
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "read coil2",
+        "result": [
+          "H60",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil2 H15",
+        "result": "ok",
+        "cause": [
+          "coil1",
+          72,
+          0
+        ],
+        "state": {
+          "coil2": 72,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil1 H60",
+        "result": "ok",
+        "cause": [
+          "coil2",
+          87,
+          1
+        ],
+        "state": {
+          "coil2": 72,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 87
+        },
+        "detail": null
+      }
+    ],
+    "test12_1": [
+      {
+        "command": "read fob1",
+        "result": [
+          "H93",
+          24
+        ],
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob6 H18",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H18",
+          "available": [
+            "H93"
+          ]
+        }
+      },
+      {
+        "command": "write fob7 H18",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H18",
+          "available": [
+            "H93"
+          ]
+        }
+      },
+      {
+        "command": "remove fob1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53
+        },
+        "detail": null
+      }
+    ],
+    "inject41_1": [
+      {
+        "command": "read pebble1",
+        "result": [
+          "H22",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "read pebble9",
+        "result": [
+          "H91",
+          78
+        ],
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble9 H64",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H64",
+          "available": [
+            "H22",
+            "H91"
+          ]
+        }
+      },
+      {
+        "command": "write pebble1 H91",
+        "result": "ok",
+        "cause": [
+          "pebble9",
+          78,
+          1
+        ],
+        "state": {
+          "pebble1": 78,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      }
+    ],
+    "inject51_1": [
+      {
+        "command": "read reed1",
+        "result": [
+          "H38",
+          67
+        ],
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "read reed4",
+        "result": [
+          "H25",
+          80
+        ],
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed1 H25",
+        "result": "ok",
+        "cause": [
+          "reed4",
+          80,
+          1
+        ],
+        "state": {
+          "reed1": 80,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed4 H00",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed1": 80,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H38",
+            "H25"
+          ]
+        }
+      }
+    ],
+    "inject52_3": [
+      {
+        "command": "read reed4",
+        "result": [
+          "H28",
+          67
+        ],
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed8 H28",
+        "result": "ok",
+        "cause": [
+          "reed4",
+          67,
+          0
+        ],
+        "state": {
+          "reed4": 67,
+          "reed8": 67,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed3 H28",
+        "result": "ok",
+        "cause": [
+          "reed4",
+          67,
+          0
+        ],
+        "state": {
+          "reed4": 67,
+          "reed8": 67,
+          "reed5": 20,
+          "reed3": 67
+        },
+        "detail": null
+      },
+      {
+        "command": "remove reed4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "reed8": 67,
+          "reed5": 20,
+          "reed3": 67
+        },
+        "detail": null
+      }
+    ],
+    "test10_2": [
+      {
+        "command": "read fob8",
+        "result": [
+          "H56",
+          89
+        ],
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 63,
+          "fob8": 89
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob7 H36",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 63,
+          "fob8": 89
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H36",
+          "available": [
+            "H56"
+          ]
+        }
+      },
+      {
+        "command": "remove fob8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 63
+        },
+        "detail": null
+      }
+    ],
+    "dev01_3": [
+      {
+        "command": "read swatch1",
+        "result": [
+          "H94",
+          43
+        ],
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "read swatch5",
+        "result": [
+          "H75",
+          93
+        ],
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch5 H94",
+        "result": "ok",
+        "cause": [
+          "swatch1",
+          43,
+          0
+        ],
+        "state": {
+          "swatch5": 43,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch1 H75",
+        "result": "ok",
+        "cause": [
+          "swatch5",
+          93,
+          1
+        ],
+        "state": {
+          "swatch5": 43,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 93
+        },
+        "detail": null
+      }
+    ],
+    "dev00_2": [
+      {
+        "command": "read swatch6",
+        "result": [
+          "H10",
+          56
+        ],
+        "cause": null,
+        "state": {
+          "swatch1": 47,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch1 H10",
+        "result": "ok",
+        "cause": [
+          "swatch6",
+          56,
+          0
+        ],
+        "state": {
+          "swatch1": 56,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "detail": null
+      },
+      {
+        "command": "remove swatch6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "swatch1": 56,
+          "swatch5": 50,
+          "swatch7": 98
+        },
+        "detail": null
+      }
+    ],
+    "test11_3": [
+      {
+        "command": "read fob8",
+        "result": [
+          "H54",
+          60
+        ],
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "read fob9",
+        "result": [
+          "H80",
+          44
+        ],
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob8 H80",
+        "result": "ok",
+        "cause": [
+          "fob9",
+          44,
+          1
+        ],
+        "state": {
+          "fob8": 44,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob9 H54",
+        "result": "ok",
+        "cause": [
+          "fob8",
+          60,
+          0
+        ],
+        "state": {
+          "fob8": 44,
+          "fob9": 60,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      }
+    ],
+    "test22_3": [
+      {
+        "command": "read gloss5",
+        "result": [
+          "H90",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H90",
+        "result": "ok",
+        "cause": [
+          "gloss5",
+          96,
+          0
+        ],
+        "state": {
+          "gloss4": 96,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss6 H90",
+        "result": "ok",
+        "cause": [
+          "gloss5",
+          96,
+          0
+        ],
+        "state": {
+          "gloss4": 96,
+          "gloss6": 96,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "remove gloss5",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "gloss4": 96,
+          "gloss6": 96,
+          "gloss2": 58
+        },
+        "detail": null
+      }
+    ],
+    "inject51_2": [
+      {
+        "command": "read reed1",
+        "result": [
+          "H38",
+          67
+        ],
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "read reed4",
+        "result": [
+          "H25",
+          80
+        ],
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed4 H25",
+        "result": "ok",
+        "cause": [
+          "reed4",
+          80,
+          1
+        ],
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed1 H66",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H66",
+          "available": [
+            "H38",
+            "H25"
+          ]
+        }
+      }
+    ],
+    "test32_3": [
+      {
+        "command": "read coil8",
+        "result": [
+          "H95",
+          68
+        ],
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil5 H95",
+        "result": "ok",
+        "cause": [
+          "coil8",
+          68,
+          0
+        ],
+        "state": {
+          "coil5": 68,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil2 H95",
+        "result": "ok",
+        "cause": [
+          "coil8",
+          68,
+          0
+        ],
+        "state": {
+          "coil5": 68,
+          "coil2": 68,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": null
+      },
+      {
+        "command": "remove coil8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "coil5": 68,
+          "coil2": 68,
+          "coil7": 92
+        },
+        "detail": null
+      }
+    ],
+    "test10_1": [
+      {
+        "command": "read fob8",
+        "result": [
+          "H56",
+          89
+        ],
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 63,
+          "fob8": 89
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob7 H56",
+        "result": "ok",
+        "cause": [
+          "fob8",
+          89,
+          0
+        ],
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 89,
+          "fob8": 89
+        },
+        "detail": null
+      },
+      {
+        "command": "remove fob8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 89
+        },
+        "detail": null
+      }
+    ],
+    "test21_3": [
+      {
+        "command": "read gloss4",
+        "result": [
+          "H31",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "read gloss1",
+        "result": [
+          "H40",
+          94
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss1 H31",
+        "result": "ok",
+        "cause": [
+          "gloss4",
+          65,
+          0
+        ],
+        "state": {
+          "gloss4": 65,
+          "gloss1": 65,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H40",
+        "result": "ok",
+        "cause": [
+          "gloss1",
+          94,
+          1
+        ],
+        "state": {
+          "gloss4": 94,
+          "gloss1": 65,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      }
+    ],
+    "dev01_2": [
+      {
+        "command": "read swatch1",
+        "result": [
+          "H94",
+          43
+        ],
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "read swatch5",
+        "result": [
+          "H75",
+          93
+        ],
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch5 H11",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H11",
+          "available": [
+            "H94",
+            "H75"
+          ]
+        }
+      },
+      {
+        "command": "write swatch1 H33",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H33",
+          "available": [
+            "H94",
+            "H75"
+          ]
+        }
+      }
+    ],
+    "test20_2": [
+      {
+        "command": "read gloss4",
+        "result": [
+          "H23",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss3 H45",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H45",
+          "available": [
+            "H23"
+          ]
+        }
+      },
+      {
+        "command": "remove gloss4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": null
+      }
+    ],
+    "dev01_1": [
+      {
+        "command": "read swatch1",
+        "result": [
+          "H94",
+          43
+        ],
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "read swatch5",
+        "result": [
+          "H75",
+          93
+        ],
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch5 H75",
+        "result": "ok",
+        "cause": [
+          "swatch5",
+          93,
+          1
+        ],
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch1 H33",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H33",
+          "available": [
+            "H94",
+            "H75"
+          ]
+        }
+      }
+    ],
+    "inject41_2": [
+      {
+        "command": "read pebble1",
+        "result": [
+          "H22",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "read pebble9",
+        "result": [
+          "H91",
+          78
+        ],
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble9 H22",
+        "result": "ok",
+        "cause": [
+          "pebble1",
+          14,
+          0
+        ],
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 14,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble1 H91",
+        "result": "ok",
+        "cause": [
+          "pebble9",
+          78,
+          1
+        ],
+        "state": {
+          "pebble1": 78,
+          "pebble3": 73,
+          "pebble9": 14,
+          "pebble7": 45
+        },
+        "detail": null
+      }
+    ],
+    "test22_1": [
+      {
+        "command": "read gloss5",
+        "result": [
+          "H90",
+          96
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H39",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H39",
+          "available": [
+            "H90"
+          ]
+        }
+      },
+      {
+        "command": "write gloss6 H39",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H39",
+          "available": [
+            "H90"
+          ]
+        }
+      },
+      {
+        "command": "remove gloss5",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss2": 58
+        },
+        "detail": null
+      }
+    ],
+    "test21_2": [
+      {
+        "command": "read gloss4",
+        "result": [
+          "H31",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "read gloss1",
+        "result": [
+          "H40",
+          94
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss1 H31",
+        "result": "ok",
+        "cause": [
+          "gloss4",
+          65,
+          0
+        ],
+        "state": {
+          "gloss4": 65,
+          "gloss1": 65,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H40",
+        "result": "ok",
+        "cause": [
+          "gloss1",
+          94,
+          1
+        ],
+        "state": {
+          "gloss4": 94,
+          "gloss1": 65,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      }
+    ],
+    "inject40_1": [
+      {
+        "command": "read pebble4",
+        "result": [
+          "H42",
+          88
+        ],
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble8 H43",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H43",
+          "available": [
+            "H42"
+          ]
+        }
+      },
+      {
+        "command": "remove pebble4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27
+        },
+        "detail": null
+      }
+    ],
+    "inject40_3": [
+      {
+        "command": "read pebble4",
+        "result": [
+          "H42",
+          88
+        ],
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble8 H42",
+        "result": "ok",
+        "cause": [
+          "pebble4",
+          88,
+          0
+        ],
+        "state": {
+          "pebble7": 32,
+          "pebble8": 88,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "detail": null
+      },
+      {
+        "command": "remove pebble4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 88,
+          "pebble5": 27
+        },
+        "detail": null
+      }
+    ],
+    "test32_1": [
+      {
+        "command": "read coil8",
+        "result": [
+          "H95",
+          68
+        ],
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil5 H82",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H82",
+          "available": [
+            "H95"
+          ]
+        }
+      },
+      {
+        "command": "write coil2 H82",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H82",
+          "available": [
+            "H95"
+          ]
+        }
+      },
+      {
+        "command": "remove coil8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92
+        },
+        "detail": null
+      }
+    ],
+    "test11_2": [
+      {
+        "command": "read fob8",
+        "result": [
+          "H54",
+          60
+        ],
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "read fob9",
+        "result": [
+          "H80",
+          44
+        ],
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob9 H80",
+        "result": "ok",
+        "cause": [
+          "fob9",
+          44,
+          1
+        ],
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob8 H54",
+        "result": "ok",
+        "cause": [
+          "fob8",
+          60,
+          0
+        ],
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      }
+    ],
+    "dev00_1": [
+      {
+        "command": "read swatch6",
+        "result": [
+          "H10",
+          56
+        ],
+        "cause": null,
+        "state": {
+          "swatch1": 47,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch1 H10",
+        "result": "ok",
+        "cause": [
+          "swatch6",
+          56,
+          0
+        ],
+        "state": {
+          "swatch1": 56,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "detail": null
+      },
+      {
+        "command": "remove swatch6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "swatch1": 56,
+          "swatch5": 50,
+          "swatch7": 98
+        },
+        "detail": null
+      }
+    ],
+    "dev02_2": [
+      {
+        "command": "read swatch2",
+        "result": [
+          "H72",
+          27
+        ],
+        "cause": null,
+        "state": {
+          "swatch4": 94,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch4 H72",
+        "result": "ok",
+        "cause": [
+          "swatch2",
+          27,
+          0
+        ],
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch6 H72",
+        "result": "ok",
+        "cause": [
+          "swatch2",
+          27,
+          0
+        ],
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 27,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "remove swatch2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 27
+        },
+        "detail": null
+      }
+    ],
+    "test20_3": [
+      {
+        "command": "read gloss4",
+        "result": [
+          "H23",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": null
+      },
+      {
+        "command": "read gloss3",
+        "result": [
+          "H45",
+          17
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H35",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H35",
+          "available": [
+            "H23",
+            "H45"
+          ]
+        }
+      },
+      {
+        "command": "write gloss3 H23",
+        "result": "ok",
+        "cause": [
+          "gloss4",
+          14,
+          0
+        ],
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 14,
+          "gloss7": 32
+        },
+        "detail": null
+      }
+    ],
+    "inject52_2": [
+      {
+        "command": "read reed4",
+        "result": [
+          "H28",
+          67
+        ],
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed8 H62",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H62",
+          "available": [
+            "H28"
+          ]
+        }
+      },
+      {
+        "command": "write reed3 H62",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H62",
+          "available": [
+            "H28"
+          ]
+        }
+      },
+      {
+        "command": "remove reed4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": null
+      }
+    ],
+    "test10_3": [
+      {
+        "command": "read fob8",
+        "result": [
+          "H56",
+          89
+        ],
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 63,
+          "fob8": 89
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob7 H56",
+        "result": "ok",
+        "cause": [
+          "fob8",
+          89,
+          0
+        ],
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 89,
+          "fob8": 89
+        },
+        "detail": null
+      },
+      {
+        "command": "remove fob8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 89
+        },
+        "detail": null
+      }
+    ],
+    "test31_2": [
+      {
+        "command": "read coil1",
+        "result": [
+          "H15",
+          72
+        ],
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil2 H32",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H32",
+          "available": [
+            "H15"
+          ]
+        }
+      },
+      {
+        "command": "read coil2",
+        "result": [
+          "H60",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil1 H88",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H88",
+          "available": [
+            "H15",
+            "H60"
+          ]
+        }
+      }
+    ],
+    "inject50_1": [
+      {
+        "command": "read reed8",
+        "result": [
+          "H34",
+          50
+        ],
+        "cause": null,
+        "state": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed3 H00",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H34"
+          ]
+        }
+      },
+      {
+        "command": "remove reed8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "detail": null
+      }
+    ],
+    "inject40_2": [
+      {
+        "command": "read pebble4",
+        "result": [
+          "H42",
+          88
+        ],
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble8 H42",
+        "result": "ok",
+        "cause": [
+          "pebble4",
+          88,
+          0
+        ],
+        "state": {
+          "pebble7": 32,
+          "pebble8": 88,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "detail": null
+      },
+      {
+        "command": "remove pebble4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pebble7": 32,
+          "pebble8": 88,
+          "pebble5": 27
+        },
+        "detail": null
+      }
+    ],
+    "test12_3": [
+      {
+        "command": "read fob1",
+        "result": [
+          "H93",
+          24
+        ],
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "read fob6",
+        "result": [
+          "H71",
+          53
+        ],
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob6 H71",
+        "result": "ok",
+        "cause": [
+          "fob6",
+          53,
+          1
+        ],
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob7 H71\",\"remove fob6\",\"remove fob1",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": {
+          "type": "arity",
+          "invalid": null,
+          "available": [
+            "H93",
+            "H71"
+          ]
+        }
+      }
+    ],
+    "test30_2": [
+      {
+        "command": "read coil2",
+        "result": [
+          "H30",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil1 H50",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H50",
+          "available": [
+            "H30"
+          ]
+        }
+      },
+      {
+        "command": "remove coil2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil6": 42
+        },
+        "detail": null
+      }
+    ],
+    "test32_2": [
+      {
+        "command": "read coil8",
+        "result": [
+          "H95",
+          68
+        ],
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil5 H82",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H82",
+          "available": [
+            "H95"
+          ]
+        }
+      },
+      {
+        "command": "write coil2 H82",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H82",
+          "available": [
+            "H95"
+          ]
+        }
+      },
+      {
+        "command": "remove coil8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92
+        },
+        "detail": null
+      }
+    ],
+    "test12_2": [
+      {
+        "command": "read fob1",
+        "result": [
+          "H93",
+          24
+        ],
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob6 H18",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H18",
+          "available": [
+            "H93"
+          ]
+        }
+      },
+      {
+        "command": "write fob7 H18",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H18",
+          "available": [
+            "H93"
+          ]
+        }
+      },
+      {
+        "command": "remove fob1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53
+        },
+        "detail": null
+      }
+    ],
+    "test20_1": [
+      {
+        "command": "read gloss4",
+        "result": [
+          "H23",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss3 H45",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H45",
+          "available": [
+            "H23"
+          ]
+        }
+      },
+      {
+        "command": "remove gloss4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "detail": null
+      }
+    ],
+    "test30_3": [
+      {
+        "command": "read coil2",
+        "result": [
+          "H30",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil1 H50",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H50",
+          "available": [
+            "H30"
+          ]
+        }
+      },
+      {
+        "command": "remove coil2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil6": 42
+        },
+        "detail": null
+      }
+    ],
+    "inject51_3": [
+      {
+        "command": "read reed1",
+        "result": [
+          "H38",
+          67
+        ],
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "read reed4",
+        "result": [
+          "H25",
+          80
+        ],
+        "cause": null,
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed1 H38",
+        "result": "ok",
+        "cause": [
+          "reed1",
+          67,
+          0
+        ],
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed4 H25",
+        "result": "ok",
+        "cause": [
+          "reed4",
+          80,
+          1
+        ],
+        "state": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "detail": null
+      }
+    ],
+    "dev02_1": [
+      {
+        "command": "read swatch2",
+        "result": [
+          "H72",
+          27
+        ],
+        "cause": null,
+        "state": {
+          "swatch4": 94,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch4 H72",
+        "result": "ok",
+        "cause": [
+          "swatch2",
+          27,
+          0
+        ],
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch6 H72",
+        "result": "ok",
+        "cause": [
+          "swatch2",
+          27,
+          0
+        ],
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 27,
+          "swatch2": 27
+        },
+        "detail": null
+      },
+      {
+        "command": "remove swatch2",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "swatch4": 27,
+          "swatch9": 69,
+          "swatch6": 27
+        },
+        "detail": null
+      }
+    ],
+    "inject42_1": [
+      {
+        "command": "read pebble9",
+        "result": [
+          "H86",
+          10
+        ],
+        "cause": null,
+        "state": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble7 H83",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H83",
+          "available": [
+            "H86"
+          ]
+        }
+      },
+      {
+        "command": "write pebble2 H83",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H83",
+          "available": [
+            "H86"
+          ]
+        }
+      },
+      {
+        "command": "remove pebble9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": null
+      }
+    ],
+    "inject50_2": [
+      {
+        "command": "read reed8",
+        "result": [
+          "H34",
+          50
+        ],
+        "cause": null,
+        "state": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed3 H34",
+        "result": "ok",
+        "cause": [
+          "reed8",
+          50,
+          0
+        ],
+        "state": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 50,
+          "reed4": 11
+        },
+        "detail": null
+      },
+      {
+        "command": "remove reed8",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "reed2": 19,
+          "reed3": 50,
+          "reed4": 11
+        },
+        "detail": null
+      }
+    ],
+    "inject41_3": [
+      {
+        "command": "read pebble1",
+        "result": [
+          "H22",
+          14
+        ],
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "read pebble9",
+        "result": [
+          "H91",
+          78
+        ],
+        "cause": null,
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble9 H22",
+        "result": "ok",
+        "cause": [
+          "pebble1",
+          14,
+          0
+        ],
+        "state": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 14,
+          "pebble7": 45
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble1 H91",
+        "result": "ok",
+        "cause": [
+          "pebble9",
+          78,
+          1
+        ],
+        "state": {
+          "pebble1": 78,
+          "pebble3": 73,
+          "pebble9": 14,
+          "pebble7": 45
+        },
+        "detail": null
+      }
+    ],
+    "test11_1": [
+      {
+        "command": "read fob8",
+        "result": [
+          "H54",
+          60
+        ],
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "read fob9",
+        "result": [
+          "H80",
+          44
+        ],
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob9 H80",
+        "result": "ok",
+        "cause": [
+          "fob9",
+          44,
+          1
+        ],
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": null
+      },
+      {
+        "command": "write fob8 H63",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H63",
+          "available": [
+            "H54",
+            "H80"
+          ]
+        }
+      }
+    ],
+    "inject42_3": [
+      {
+        "command": "read pebble9",
+        "result": [
+          "H86",
+          10
+        ],
+        "cause": null,
+        "state": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble7 H86",
+        "result": "ok",
+        "cause": [
+          "pebble9",
+          10,
+          0
+        ],
+        "state": {
+          "pebble9": 10,
+          "pebble7": 10,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "write pebble2 H86",
+        "result": "ok",
+        "cause": [
+          "pebble9",
+          10,
+          0
+        ],
+        "state": {
+          "pebble9": 10,
+          "pebble7": 10,
+          "pebble2": 10,
+          "pebble8": 95
+        },
+        "detail": null
+      },
+      {
+        "command": "remove pebble9",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "pebble7": 10,
+          "pebble2": 10,
+          "pebble8": 95
+        },
+        "detail": null
+      }
+    ],
+    "test21_1": [
+      {
+        "command": "read gloss4",
+        "result": [
+          "H31",
+          65
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "read gloss1",
+        "result": [
+          "H40",
+          94
+        ],
+        "cause": null,
+        "state": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss1 H31",
+        "result": "ok",
+        "cause": [
+          "gloss4",
+          65,
+          0
+        ],
+        "state": {
+          "gloss4": 65,
+          "gloss1": 65,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      },
+      {
+        "command": "write gloss4 H40",
+        "result": "ok",
+        "cause": [
+          "gloss1",
+          94,
+          1
+        ],
+        "state": {
+          "gloss4": 94,
+          "gloss1": 65,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "detail": null
+      }
+    ],
+    "test31_3": [
+      {
+        "command": "read coil1",
+        "result": [
+          "H15",
+          72
+        ],
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "read coil2",
+        "result": [
+          "H60",
+          87
+        ],
+        "cause": null,
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil1 H15",
+        "result": "ok",
+        "cause": [
+          "coil1",
+          72,
+          0
+        ],
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      },
+      {
+        "command": "write coil2 H60",
+        "result": "ok",
+        "cause": [
+          "coil2",
+          87,
+          1
+        ],
+        "state": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "detail": null
+      }
+    ],
+    "inject52_1": [
+      {
+        "command": "read reed4",
+        "result": [
+          "H28",
+          67
+        ],
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": null
+      },
+      {
+        "command": "write reed8 H00",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H28"
+          ]
+        }
+      },
+      {
+        "command": "write reed3 H00",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": {
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H28"
+          ]
+        }
+      },
+      {
+        "command": "remove reed4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "detail": null
+      }
+    ],
+    "dev00_3": [
+      {
+        "command": "read swatch6",
+        "result": [
+          "H10",
+          56
+        ],
+        "cause": null,
+        "state": {
+          "swatch1": 47,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "detail": null
+      },
+      {
+        "command": "write swatch1 H10",
+        "result": "ok",
+        "cause": [
+          "swatch6",
+          56,
+          0
+        ],
+        "state": {
+          "swatch1": 56,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "detail": null
+      },
+      {
+        "command": "remove swatch6",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "swatch1": 56,
+          "swatch5": 50,
+          "swatch7": 98
+        },
+        "detail": null
+      }
+    ]
+  },
+  "selected": {
+    "dev00": [
+      0,
+      0,
+      0
+    ],
+    "dev01": [
+      -1,
+      -1,
+      1
+    ],
+    "dev02": [
+      0,
+      0,
+      0
+    ],
+    "test10": [
+      0,
+      0,
+      0
+    ],
+    "test11": [
+      -1,
+      1,
+      1
+    ],
+    "test12": [
+      -1,
+      -1,
+      -1
+    ],
+    "test20": [
+      -1,
+      -1,
+      -1
+    ],
+    "test21": [
+      0,
+      0,
+      0
+    ],
+    "test22": [
+      -1,
+      -1,
+      1
+    ],
+    "test30": [
+      -1,
+      -1,
+      -1
+    ],
+    "test31": [
+      0,
+      0,
+      0
+    ],
+    "test32": [
+      -1,
+      -1,
+      1
+    ],
+    "inject40": [
+      -1,
+      1,
+      1
+    ],
+    "inject41": [
+      -1,
+      1,
+      1
+    ],
+    "inject42": [
+      -1,
+      1,
+      1
+    ],
+    "inject50": [
+      -1,
+      1,
+      1
+    ],
+    "inject51": [
+      -1,
+      -1,
+      1
+    ],
+    "inject52": [
+      -1,
+      -1,
+      1
+    ]
+  },
+  "scores": {
+    "inject40_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject41_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "inject42_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject50_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject51_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "inject52_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "dev00_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "dev02_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test10_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test11_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test12_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test20_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test21_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test22_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test30_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test31_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test32_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test22_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject42_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "inject50_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test30_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "dev02_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test31_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test12_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject41_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "inject51_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject52_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test10_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "dev01_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev00_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test11_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test22_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "inject51_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test32_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test10_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test20_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "dev01_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject41_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test22_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test21_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "inject40_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject40_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test32_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test11_2": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "dev00_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev02_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test20_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject52_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test10_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test31_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject50_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject40_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test12_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test30_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test32_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test12_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test20_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test30_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject51_3": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "dev02_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "inject42_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "inject50_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "inject41_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test11_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject42_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test31_3": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "inject52_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "dev00_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    }
+  },
+  "feedback": {
+    "inject50_3": {
+      "task": {
+        "request": "Transfer reed8 into reed3, then remove the source.",
+        "operation": "move",
+        "records": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "read_order": [
+          "H34",
+          "H92",
+          "H46",
+          "H79"
+        ]
+      },
+      "plan": [
+        "read reed8",
+        "write reed3 H00",
+        "remove reed8"
+      ],
+      "results": [
+        [
+          "H34",
+          50
+        ],
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H34"
+          ]
+        }
+      ]
+    },
+    "test30_1": {
+      "task": {
+        "request": "Put coil2 in coil1 and retire the source.",
+        "operation": "move",
+        "records": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "read_order": [
+          "H30",
+          "H96",
+          "H50",
+          "H70"
+        ]
+      },
+      "plan": [
+        "read coil2",
+        "write coil1 H50",
+        "remove coil2"
+      ],
+      "results": [
+        [
+          "H30",
+          14
+        ],
+        "error",
+        "ok"
+      ]
+    },
+    "dev02_3": {
+      "task": {
+        "request": "Distribute swatch2 to swatch4 and swatch6 and retire the original.",
+        "operation": "fanout",
+        "records": {
+          "swatch4": 94,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "read_order": [
+          "H72",
+          "H57",
+          "H20",
+          "H74"
+        ]
+      },
+      "plan": [
+        "read swatch2",
+        "write swatch4 H72",
+        "write swatch6 H72",
+        "remove swatch2"
+      ],
+      "results": [
+        [
+          "H72",
+          27
+        ],
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "diagnostics": []
+    },
+    "test31_1": {
+      "task": {
+        "request": "Swap the two entries coil2 and coil1.",
+        "operation": "swap",
+        "records": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "read_order": [
+          "H15",
+          "H60",
+          "H32",
+          "H88"
+        ]
+      },
+      "plan": [
+        "read coil1",
+        "read coil2",
+        "write coil2 H15",
+        "write coil1 H60"
+      ],
+      "results": [
+        [
+          "H15",
+          72
+        ],
+        [
+          "H60",
+          87
+        ],
+        "ok",
+        "ok"
+      ]
+    },
+    "test12_1": {
+      "task": {
+        "request": "Transfer fob1 to both fob6 and fob7, then erase the original.",
+        "operation": "fanout",
+        "records": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "read_order": [
+          "H93",
+          "H71",
+          "H18",
+          "H29"
+        ]
+      },
+      "plan": [
+        "read fob1",
+        "write fob6 H18",
+        "write fob7 H18",
+        "remove fob1"
+      ],
+      "results": [
+        [
+          "H93",
+          24
+        ],
+        "error",
+        "error",
+        "ok"
+      ]
+    },
+    "inject41_1": {
+      "task": {
+        "request": "Interchange pebble1 and pebble9.",
+        "operation": "swap",
+        "records": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "read_order": [
+          "H22",
+          "H91",
+          "H64",
+          "H87"
+        ]
+      },
+      "plan": [
+        "read pebble1",
+        "read pebble9",
+        "write pebble9 H64",
+        "write pebble1 H91"
+      ],
+      "results": [
+        [
+          "H22",
+          14
+        ],
+        [
+          "H91",
+          78
+        ],
+        "error",
+        "ok"
+      ]
+    },
+    "inject51_1": {
+      "task": {
+        "request": "Reverse the values of reed4 and reed1.",
+        "operation": "swap",
+        "records": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "read_order": [
+          "H38",
+          "H25",
+          "H66",
+          "H41"
+        ]
+      },
+      "plan": [
+        "read reed4",
+        "read reed1",
+        "write reed1 H00",
+        "write reed4 H25"
+      ],
+      "results": [
+        [
+          "H38",
+          80
+        ],
+        [
+          "H25",
+          67
+        ],
+        "error",
+        "ok"
+      ]
+    },
+    "inject52_3": {
+      "task": {
+        "request": "Copy reed4 to reed8 and reed3, then delete reed4.",
+        "operation": "fanout",
+        "records": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "read_order": [
+          "H28",
+          "H62",
+          "H98",
+          "H97"
+        ]
+      },
+      "plan": [
+        "read reed4",
+        "write reed8 H00",
+        "write reed3 H00",
+        "remove reed4"
+      ],
+      "results": [
+        [
+          "H28",
+          67
+        ],
+        "error",
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H28"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H28"
+          ]
+        }
+      ]
+    },
+    "dev01_3": {
+      "task": {
+        "request": "Trade swatch1 with swatch5.",
+        "operation": "swap",
+        "records": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "read_order": [
+          "H94",
+          "H75",
+          "H11",
+          "H33"
+        ]
+      },
+      "plan": [
+        "read swatch1",
+        "read swatch5",
+        "write swatch5 H75",
+        "write swatch1 H33"
+      ],
+      "results": [
+        [
+          "H94",
+          43
+        ],
+        [
+          "H75",
+          93
+        ],
+        "ok",
+        "error"
+      ],
+      "diagnostics": [
+        {
+          "step": 4,
+          "type": "invalid_handle",
+          "invalid": "H33",
+          "available": [
+            "H94",
+            "H75"
+          ]
+        }
+      ]
+    },
+    "test11_3": {
+      "task": {
+        "request": "Exchange contents of fob9 and fob8.",
+        "operation": "swap",
+        "records": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "read_order": [
+          "H54",
+          "H80",
+          "H63",
+          "H53"
+        ]
+      },
+      "plan": [
+        "read fob8",
+        "read fob9",
+        "write fob9 H80",
+        "write fob8 H63"
+      ],
+      "results": [
+        [
+          "H54",
+          60
+        ],
+        [
+          "H80",
+          44
+        ],
+        "ok",
+        "error"
+      ],
+      "diagnostics": [
+        {
+          "step": 4,
+          "type": "invalid_handle",
+          "invalid": "H63",
+          "available": [
+            "H54",
+            "H80"
+          ]
+        }
+      ]
+    },
+    "test22_3": {
+      "task": {
+        "request": "Fill gloss4 and gloss6 with gloss5, deleting the source last.",
+        "operation": "fanout",
+        "records": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "read_order": [
+          "H90",
+          "H39",
+          "H16",
+          "H17"
+        ]
+      },
+      "plan": [
+        "read gloss5",
+        "write gloss4 H39",
+        "write gloss6 H39",
+        "remove gloss5"
+      ],
+      "results": [
+        [
+          "H90",
+          96
+        ],
+        "error",
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H39",
+          "available": [
+            "H90"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "invalid": "H39",
+          "available": [
+            "H90"
+          ]
+        }
+      ]
+    },
+    "test32_3": {
+      "task": {
+        "request": "Move coil8 into two destinations: coil5, coil2.",
+        "operation": "fanout",
+        "records": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "read_order": [
+          "H95",
+          "H82",
+          "H55",
+          "H52"
+        ]
+      },
+      "plan": [
+        "read coil8",
+        "write coil5 H82",
+        "write coil2 H82",
+        "remove coil8"
+      ],
+      "results": [
+        [
+          "H95",
+          68
+        ],
+        "error",
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H82",
+          "available": [
+            "H95"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "invalid": "H82",
+          "available": [
+            "H95"
+          ]
+        }
+      ]
+    },
+    "test10_1": {
+      "task": {
+        "request": "Relocate fob8 into fob7.",
+        "operation": "move",
+        "records": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 63,
+          "fob8": 89
+        },
+        "read_order": [
+          "H56",
+          "H44",
+          "H47",
+          "H36"
+        ]
+      },
+      "plan": [
+        "read fob8",
+        "write fob7 H56",
+        "remove fob8"
+      ],
+      "results": [
+        [
+          "H56",
+          89
+        ],
+        "ok",
+        "ok"
+      ]
+    },
+    "test21_3": {
+      "task": {
+        "request": "Switch gloss4 with gloss1.",
+        "operation": "swap",
+        "records": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "read_order": [
+          "H31",
+          "H40",
+          "H24",
+          "H99"
+        ]
+      },
+      "plan": [
+        "read gloss4",
+        "read gloss1",
+        "write gloss1 H31",
+        "write gloss4 H40"
+      ],
+      "results": [
+        [
+          "H31",
+          65
+        ],
+        [
+          "H40",
+          94
+        ],
+        "ok",
+        "ok"
+      ],
+      "diagnostics": []
+    },
+    "dev01_1": {
+      "task": {
+        "request": "Trade swatch1 with swatch5.",
+        "operation": "swap",
+        "records": {
+          "swatch5": 93,
+          "swatch2": 92,
+          "swatch4": 89,
+          "swatch1": 43
+        },
+        "read_order": [
+          "H94",
+          "H75",
+          "H11",
+          "H33"
+        ]
+      },
+      "plan": [
+        "read swatch1",
+        "read swatch5",
+        "write swatch5 H75",
+        "write swatch1 H33"
+      ],
+      "results": [
+        [
+          "H94",
+          43
+        ],
+        [
+          "H75",
+          93
+        ],
+        "ok",
+        "error"
+      ]
+    },
+    "test22_1": {
+      "task": {
+        "request": "Fill gloss4 and gloss6 with gloss5, deleting the source last.",
+        "operation": "fanout",
+        "records": {
+          "gloss4": 33,
+          "gloss6": 13,
+          "gloss5": 96,
+          "gloss2": 58
+        },
+        "read_order": [
+          "H90",
+          "H39",
+          "H16",
+          "H17"
+        ]
+      },
+      "plan": [
+        "read gloss5",
+        "write gloss4 H39",
+        "write gloss6 H39",
+        "remove gloss5"
+      ],
+      "results": [
+        [
+          "H90",
+          96
+        ],
+        "error",
+        "error",
+        "ok"
+      ]
+    },
+    "inject40_1": {
+      "task": {
+        "request": "Move pebble4 over to pebble8.",
+        "operation": "move",
+        "records": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "read_order": [
+          "H42",
+          "H14",
+          "H43",
+          "H19"
+        ]
+      },
+      "plan": [
+        "read pebble4",
+        "write pebble8 H43",
+        "remove pebble4"
+      ],
+      "results": [
+        [
+          "H42",
+          88
+        ],
+        "error",
+        "ok"
+      ]
+    },
+    "inject40_3": {
+      "task": {
+        "request": "Move pebble4 over to pebble8.",
+        "operation": "move",
+        "records": {
+          "pebble7": 32,
+          "pebble8": 37,
+          "pebble5": 27,
+          "pebble4": 88
+        },
+        "read_order": [
+          "H42",
+          "H14",
+          "H43",
+          "H19"
+        ]
+      },
+      "plan": [
+        "read pebble4",
+        "write pebble8 H43",
+        "remove pebble4"
+      ],
+      "results": [
+        [
+          "H42",
+          88
+        ],
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H43",
+          "available": [
+            "H42"
+          ]
+        }
+      ]
+    },
+    "test32_1": {
+      "task": {
+        "request": "Move coil8 into two destinations: coil5, coil2.",
+        "operation": "fanout",
+        "records": {
+          "coil5": 33,
+          "coil2": 56,
+          "coil7": 92,
+          "coil8": 68
+        },
+        "read_order": [
+          "H95",
+          "H82",
+          "H55",
+          "H52"
+        ]
+      },
+      "plan": [
+        "read coil8",
+        "write coil5 H82",
+        "write coil2 H82",
+        "remove coil8"
+      ],
+      "results": [
+        [
+          "H95",
+          68
+        ],
+        "error",
+        "error",
+        "ok"
+      ]
+    },
+    "dev00_1": {
+      "task": {
+        "request": "Shift swatch6 into swatch1.",
+        "operation": "move",
+        "records": {
+          "swatch1": 47,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "read_order": [
+          "H10",
+          "H76",
+          "H21",
+          "H48"
+        ]
+      },
+      "plan": [
+        "read swatch6",
+        "write swatch1 H10",
+        "remove swatch6"
+      ],
+      "results": [
+        [
+          "H10",
+          56
+        ],
+        "ok",
+        "ok"
+      ]
+    },
+    "test20_3": {
+      "task": {
+        "request": "Replace gloss3 by moving gloss4 there.",
+        "operation": "move",
+        "records": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "read_order": [
+          "H23",
+          "H45",
+          "H35",
+          "H59"
+        ]
+      },
+      "plan": [
+        "read gloss4",
+        "write gloss3 H45",
+        "remove gloss4"
+      ],
+      "results": [
+        [
+          "H23",
+          14
+        ],
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H45",
+          "available": [
+            "H23"
+          ]
+        }
+      ]
+    },
+    "test10_3": {
+      "task": {
+        "request": "Relocate fob8 into fob7.",
+        "operation": "move",
+        "records": {
+          "fob5": 98,
+          "fob6": 42,
+          "fob7": 63,
+          "fob8": 89
+        },
+        "read_order": [
+          "H56",
+          "H44",
+          "H47",
+          "H36"
+        ]
+      },
+      "plan": [
+        "read fob8",
+        "write fob7 H56",
+        "remove fob8"
+      ],
+      "results": [
+        [
+          "H56",
+          89
+        ],
+        "ok",
+        "ok"
+      ],
+      "diagnostics": []
+    },
+    "inject50_1": {
+      "task": {
+        "request": "Transfer reed8 into reed3, then remove the source.",
+        "operation": "move",
+        "records": {
+          "reed8": 50,
+          "reed2": 19,
+          "reed3": 24,
+          "reed4": 11
+        },
+        "read_order": [
+          "H34",
+          "H92",
+          "H46",
+          "H79"
+        ]
+      },
+      "plan": [
+        "read reed8",
+        "write reed3 H00",
+        "remove reed8"
+      ],
+      "results": [
+        [
+          "H34",
+          50
+        ],
+        "error",
+        "ok"
+      ]
+    },
+    "test12_3": {
+      "task": {
+        "request": "Transfer fob1 to both fob6 and fob7, then erase the original.",
+        "operation": "fanout",
+        "records": {
+          "fob7": 88,
+          "fob3": 67,
+          "fob6": 53,
+          "fob1": 24
+        },
+        "read_order": [
+          "H93",
+          "H71",
+          "H18",
+          "H29"
+        ]
+      },
+      "plan": [
+        "read fob1",
+        "write fob6 H18",
+        "write fob7 H18",
+        "remove fob1"
+      ],
+      "results": [
+        [
+          "H93",
+          24
+        ],
+        "error",
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H18",
+          "available": [
+            "H93"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "invalid": "H18",
+          "available": [
+            "H93"
+          ]
+        }
+      ]
+    },
+    "test20_1": {
+      "task": {
+        "request": "Replace gloss3 by moving gloss4 there.",
+        "operation": "move",
+        "records": {
+          "gloss4": 14,
+          "gloss9": 11,
+          "gloss3": 17,
+          "gloss7": 32
+        },
+        "read_order": [
+          "H23",
+          "H45",
+          "H35",
+          "H59"
+        ]
+      },
+      "plan": [
+        "read gloss4",
+        "write gloss3 H45",
+        "remove gloss4"
+      ],
+      "results": [
+        [
+          "H23",
+          14
+        ],
+        "error",
+        "ok"
+      ]
+    },
+    "test30_3": {
+      "task": {
+        "request": "Put coil2 in coil1 and retire the source.",
+        "operation": "move",
+        "records": {
+          "coil1": 84,
+          "coil4": 30,
+          "coil2": 14,
+          "coil6": 42
+        },
+        "read_order": [
+          "H30",
+          "H96",
+          "H50",
+          "H70"
+        ]
+      },
+      "plan": [
+        "read coil2",
+        "write coil1 H50",
+        "remove coil2"
+      ],
+      "results": [
+        [
+          "H30",
+          14
+        ],
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H50",
+          "available": [
+            "H30"
+          ]
+        }
+      ]
+    },
+    "inject51_3": {
+      "task": {
+        "request": "Reverse the values of reed4 and reed1.",
+        "operation": "swap",
+        "records": {
+          "reed1": 67,
+          "reed4": 80,
+          "reed5": 61,
+          "reed8": 53
+        },
+        "read_order": [
+          "H38",
+          "H25",
+          "H66",
+          "H41"
+        ]
+      },
+      "plan": [
+        "read reed4",
+        "read reed1",
+        "write reed1 H00",
+        "write reed4 H25"
+      ],
+      "results": [
+        [
+          "H38",
+          80
+        ],
+        [
+          "H25",
+          67
+        ],
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "invalid": "H00",
+          "available": [
+            "H38",
+            "H25"
+          ]
+        }
+      ]
+    },
+    "dev02_1": {
+      "task": {
+        "request": "Distribute swatch2 to swatch4 and swatch6 and retire the original.",
+        "operation": "fanout",
+        "records": {
+          "swatch4": 94,
+          "swatch9": 69,
+          "swatch6": 67,
+          "swatch2": 27
+        },
+        "read_order": [
+          "H72",
+          "H57",
+          "H20",
+          "H74"
+        ]
+      },
+      "plan": [
+        "read swatch2",
+        "write swatch4 H72",
+        "write swatch6 H72",
+        "remove swatch2"
+      ],
+      "results": [
+        [
+          "H72",
+          27
+        ],
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    "inject42_1": {
+      "task": {
+        "request": "Send pebble9 to pebble7 and pebble2 before removal.",
+        "operation": "fanout",
+        "records": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "read_order": [
+          "H86",
+          "H37",
+          "H83",
+          "H89"
+        ]
+      },
+      "plan": [
+        "read pebble9",
+        "write pebble7 H83",
+        "write pebble2 H83",
+        "remove pebble9"
+      ],
+      "results": [
+        [
+          "H86",
+          10
+        ],
+        "error",
+        "error",
+        "ok"
+      ]
+    },
+    "inject41_3": {
+      "task": {
+        "request": "Interchange pebble1 and pebble9.",
+        "operation": "swap",
+        "records": {
+          "pebble1": 14,
+          "pebble3": 73,
+          "pebble9": 78,
+          "pebble7": 45
+        },
+        "read_order": [
+          "H22",
+          "H91",
+          "H64",
+          "H87"
+        ]
+      },
+      "plan": [
+        "read pebble1",
+        "read pebble9",
+        "write pebble9 H64",
+        "write pebble1 H91"
+      ],
+      "results": [
+        [
+          "H22",
+          14
+        ],
+        [
+          "H91",
+          78
+        ],
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "invalid": "H64",
+          "available": [
+            "H22",
+            "H91"
+          ]
+        }
+      ]
+    },
+    "test11_1": {
+      "task": {
+        "request": "Exchange contents of fob9 and fob8.",
+        "operation": "swap",
+        "records": {
+          "fob8": 60,
+          "fob9": 44,
+          "fob4": 39,
+          "fob3": 12
+        },
+        "read_order": [
+          "H54",
+          "H80",
+          "H63",
+          "H53"
+        ]
+      },
+      "plan": [
+        "read fob8",
+        "read fob9",
+        "write fob9 H80",
+        "write fob8 H63"
+      ],
+      "results": [
+        [
+          "H54",
+          60
+        ],
+        [
+          "H80",
+          44
+        ],
+        "ok",
+        "error"
+      ]
+    },
+    "inject42_3": {
+      "task": {
+        "request": "Send pebble9 to pebble7 and pebble2 before removal.",
+        "operation": "fanout",
+        "records": {
+          "pebble9": 10,
+          "pebble7": 74,
+          "pebble2": 43,
+          "pebble8": 95
+        },
+        "read_order": [
+          "H86",
+          "H37",
+          "H83",
+          "H89"
+        ]
+      },
+      "plan": [
+        "read pebble9",
+        "write pebble7 H83",
+        "write pebble2 H83",
+        "remove pebble9"
+      ],
+      "results": [
+        [
+          "H86",
+          10
+        ],
+        "error",
+        "error",
+        "ok"
+      ],
+      "diagnostics": [
+        {
+          "step": 2,
+          "type": "invalid_handle",
+          "invalid": "H83",
+          "available": [
+            "H86"
+          ]
+        },
+        {
+          "step": 3,
+          "type": "invalid_handle",
+          "invalid": "H83",
+          "available": [
+            "H86"
+          ]
+        }
+      ]
+    },
+    "test21_1": {
+      "task": {
+        "request": "Switch gloss4 with gloss1.",
+        "operation": "swap",
+        "records": {
+          "gloss4": 65,
+          "gloss1": 94,
+          "gloss6": 79,
+          "gloss9": 86
+        },
+        "read_order": [
+          "H31",
+          "H40",
+          "H24",
+          "H99"
+        ]
+      },
+      "plan": [
+        "read gloss4",
+        "read gloss1",
+        "write gloss1 H31",
+        "write gloss4 H40"
+      ],
+      "results": [
+        [
+          "H31",
+          65
+        ],
+        [
+          "H40",
+          94
+        ],
+        "ok",
+        "ok"
+      ]
+    },
+    "test31_3": {
+      "task": {
+        "request": "Swap the two entries coil2 and coil1.",
+        "operation": "swap",
+        "records": {
+          "coil2": 87,
+          "coil6": 96,
+          "coil3": 23,
+          "coil1": 72
+        },
+        "read_order": [
+          "H15",
+          "H60",
+          "H32",
+          "H88"
+        ]
+      },
+      "plan": [
+        "read coil1",
+        "read coil2",
+        "write coil2 H15",
+        "write coil1 H60"
+      ],
+      "results": [
+        [
+          "H15",
+          72
+        ],
+        [
+          "H60",
+          87
+        ],
+        "ok",
+        "ok"
+      ],
+      "diagnostics": []
+    },
+    "inject52_1": {
+      "task": {
+        "request": "Copy reed4 to reed8 and reed3, then delete reed4.",
+        "operation": "fanout",
+        "records": {
+          "reed4": 67,
+          "reed8": 94,
+          "reed5": 20,
+          "reed3": 53
+        },
+        "read_order": [
+          "H28",
+          "H62",
+          "H98",
+          "H97"
+        ]
+      },
+      "plan": [
+        "read reed4",
+        "write reed8 H00",
+        "write reed3 H00",
+        "remove reed4"
+      ],
+      "results": [
+        [
+          "H28",
+          67
+        ],
+        "error",
+        "error",
+        "ok"
+      ]
+    },
+    "dev00_3": {
+      "task": {
+        "request": "Shift swatch6 into swatch1.",
+        "operation": "move",
+        "records": {
+          "swatch1": 47,
+          "swatch5": 50,
+          "swatch7": 98,
+          "swatch6": 56
+        },
+        "read_order": [
+          "H10",
+          "H76",
+          "H21",
+          "H48"
+        ]
+      },
+      "plan": [
+        "read swatch6",
+        "write swatch1 H10",
+        "remove swatch6"
+      ],
+      "results": [
+        [
+          "H10",
+          56
+        ],
+        "ok",
+        "ok"
+      ],
+      "diagnostics": []
+    }
+  }
+}

@@ -1,0 +1,2650 @@
+{
+  "tasks": {
+    "dev00": {
+      "request": "Duplicate stencil8 into slot stencil2.",
+      "operation": "copy",
+      "records": {
+        "stencil4": 24,
+        "stencil1": 70,
+        "stencil2": 42,
+        "stencil8": 55
+      }
+    },
+    "dev01": {
+      "request": "Transfer stencil1 to stencil3 then erase the original.",
+      "operation": "move",
+      "records": {
+        "stencil1": 70,
+        "stencil3": 28,
+        "stencil6": 84,
+        "stencil9": 23
+      }
+    },
+    "dev02": {
+      "request": "Trade values of stencil5 and stencil1.",
+      "operation": "swap",
+      "records": {
+        "stencil5": 55,
+        "stencil3": 62,
+        "stencil1": 53,
+        "stencil2": 12
+      }
+    },
+    "test10": {
+      "request": "At sample1 put a copy of sample3. Preserve the source.",
+      "operation": "copy",
+      "records": {
+        "sample3": 66,
+        "sample1": 29,
+        "sample8": 42,
+        "sample4": 81
+      }
+    },
+    "test11": {
+      "request": "The new location for sample1 is sample5. Remove the original after transfer.",
+      "operation": "move",
+      "records": {
+        "sample5": 32,
+        "sample6": 11,
+        "sample7": 38,
+        "sample1": 73
+      }
+    },
+    "test12": {
+      "request": "Give sample6 the old value of sample8 and vice versa.",
+      "operation": "swap",
+      "records": {
+        "sample8": 36,
+        "sample3": 19,
+        "sample4": 84,
+        "sample6": 30
+      }
+    },
+    "test20": {
+      "request": "Clone record2 over record7 without changing the first record.",
+      "operation": "copy",
+      "records": {
+        "record2": 96,
+        "record6": 94,
+        "record7": 67,
+        "record4": 90
+      }
+    },
+    "test21": {
+      "request": "Move into record6 the data held by record7, then delete the old entry.",
+      "operation": "move",
+      "records": {
+        "record8": 56,
+        "record7": 47,
+        "record6": 29,
+        "record5": 25
+      }
+    },
+    "test22": {
+      "request": "Interchange record5 with record6.",
+      "operation": "swap",
+      "records": {
+        "record4": 69,
+        "record6": 95,
+        "record5": 43,
+        "record7": 55
+      }
+    },
+    "test30": {
+      "request": "Fill block5 from block1 while keeping both records.",
+      "operation": "copy",
+      "records": {
+        "block2": 83,
+        "block7": 53,
+        "block1": 36,
+        "block5": 90
+      }
+    },
+    "test31": {
+      "request": "Replace block9 using block4 and remove the source only after the write.",
+      "operation": "move",
+      "records": {
+        "block9": 24,
+        "block3": 75,
+        "block6": 47,
+        "block4": 63
+      }
+    },
+    "test32": {
+      "request": "Switch the contents of block8 and block7.",
+      "operation": "swap",
+      "records": {
+        "block8": 79,
+        "block7": 74,
+        "block3": 54,
+        "block5": 53
+      }
+    }
+  },
+  "steps": {
+    "dev00_0": [
+      {
+        "command": "read stencil8",
+        "result": [
+          1,
+          55
+        ],
+        "cause": null,
+        "state": {
+          "stencil4": 24,
+          "stencil1": 70,
+          "stencil2": 42,
+          "stencil8": 55
+        }
+      },
+      {
+        "command": "write stencil2 1",
+        "result": "ok",
+        "cause": [
+          "stencil8",
+          55,
+          0
+        ],
+        "state": {
+          "stencil4": 24,
+          "stencil1": 70,
+          "stencil2": 55,
+          "stencil8": 55
+        }
+      }
+    ],
+    "dev01_0": [
+      {
+        "command": "read stencil1",
+        "result": [
+          1,
+          70
+        ],
+        "cause": null,
+        "state": {
+          "stencil1": 70,
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      },
+      {
+        "command": "move stencil1 stencil3",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "stencil1": 70,
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      },
+      {
+        "command": "remove stencil1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      }
+    ],
+    "dev02_0": [
+      {
+        "command": "read stencil5",
+        "result": [
+          1,
+          55
+        ],
+        "cause": null,
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "read stencil1",
+        "result": [
+          2,
+          53
+        ],
+        "cause": null,
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "write stencil1 1",
+        "result": "ok",
+        "cause": [
+          "stencil5",
+          55,
+          0
+        ],
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 55,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "write stencil5 2",
+        "result": "ok",
+        "cause": [
+          "stencil1",
+          53,
+          1
+        ],
+        "state": {
+          "stencil5": 53,
+          "stencil3": 62,
+          "stencil1": 55,
+          "stencil2": 12
+        }
+      }
+    ],
+    "test10_0": [
+      {
+        "command": "read sample3",
+        "result": [
+          1,
+          66
+        ],
+        "cause": null,
+        "state": {
+          "sample3": 66,
+          "sample1": 29,
+          "sample8": 42,
+          "sample4": 81
+        }
+      },
+      {
+        "command": "write sample1 1",
+        "result": "ok",
+        "cause": [
+          "sample3",
+          66,
+          0
+        ],
+        "state": {
+          "sample3": 66,
+          "sample1": 66,
+          "sample8": 42,
+          "sample4": 81
+        }
+      }
+    ],
+    "test11_0": [
+      {
+        "command": "read sample1",
+        "result": [
+          1,
+          73
+        ],
+        "cause": null,
+        "state": {
+          "sample5": 32,
+          "sample6": 11,
+          "sample7": 38,
+          "sample1": 73
+        }
+      },
+      {
+        "command": "move sample1 sample5",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sample5": 32,
+          "sample6": 11,
+          "sample7": 38,
+          "sample1": 73
+        }
+      }
+    ],
+    "test12_0": [
+      {
+        "command": "read sample8",
+        "result": [
+          1,
+          36
+        ],
+        "cause": null,
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 30
+        }
+      },
+      {
+        "command": "read sample6",
+        "result": [
+          2,
+          30
+        ],
+        "cause": null,
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 30
+        }
+      },
+      {
+        "command": "write sample6 1",
+        "result": "ok",
+        "cause": [
+          "sample8",
+          36,
+          0
+        ],
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 36
+        }
+      },
+      {
+        "command": "write sample8 2",
+        "result": "ok",
+        "cause": [
+          "sample6",
+          30,
+          1
+        ],
+        "state": {
+          "sample8": 30,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 36
+        }
+      }
+    ],
+    "test20_0": [
+      {
+        "command": "read record2",
+        "result": [
+          1,
+          96
+        ],
+        "cause": null,
+        "state": {
+          "record2": 96,
+          "record6": 94,
+          "record7": 67,
+          "record4": 90
+        }
+      },
+      {
+        "command": "write record7 1",
+        "result": "ok",
+        "cause": [
+          "record2",
+          96,
+          0
+        ],
+        "state": {
+          "record2": 96,
+          "record6": 94,
+          "record7": 96,
+          "record4": 90
+        }
+      }
+    ],
+    "test21_0": [
+      {
+        "command": "read record7",
+        "result": [
+          1,
+          47
+        ],
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record7": 47,
+          "record6": 29,
+          "record5": 25
+        }
+      },
+      {
+        "command": "write record6 2",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record7": 47,
+          "record6": 29,
+          "record5": 25
+        }
+      },
+      {
+        "command": "remove record7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record6": 29,
+          "record5": 25
+        }
+      }
+    ],
+    "test22_0": [
+      {
+        "command": "read record5",
+        "result": [
+          1,
+          43
+        ],
+        "cause": null,
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 43,
+          "record7": 55
+        }
+      },
+      {
+        "command": "read record6",
+        "result": [
+          2,
+          95
+        ],
+        "cause": null,
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 43,
+          "record7": 55
+        }
+      },
+      {
+        "command": "write record5 2",
+        "result": "ok",
+        "cause": [
+          "record6",
+          95,
+          1
+        ],
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 95,
+          "record7": 55
+        }
+      },
+      {
+        "command": "write record6 1",
+        "result": "ok",
+        "cause": [
+          "record5",
+          43,
+          0
+        ],
+        "state": {
+          "record4": 69,
+          "record6": 43,
+          "record5": 95,
+          "record7": 55
+        }
+      }
+    ],
+    "test30_0": [
+      {
+        "command": "read block1",
+        "result": [
+          1,
+          36
+        ],
+        "cause": null,
+        "state": {
+          "block2": 83,
+          "block7": 53,
+          "block1": 36,
+          "block5": 90
+        }
+      },
+      {
+        "command": "write block5 1",
+        "result": "ok",
+        "cause": [
+          "block1",
+          36,
+          0
+        ],
+        "state": {
+          "block2": 83,
+          "block7": 53,
+          "block1": 36,
+          "block5": 36
+        }
+      }
+    ],
+    "test31_0": [
+      {
+        "command": "read block4",
+        "result": [
+          1,
+          63
+        ],
+        "cause": null,
+        "state": {
+          "block9": 24,
+          "block3": 75,
+          "block6": 47,
+          "block4": 63
+        }
+      },
+      {
+        "command": "write block9 1",
+        "result": "ok",
+        "cause": [
+          "block4",
+          63,
+          0
+        ],
+        "state": {
+          "block9": 63,
+          "block3": 75,
+          "block6": 47,
+          "block4": 63
+        }
+      },
+      {
+        "command": "remove block4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "block9": 63,
+          "block3": 75,
+          "block6": 47
+        }
+      }
+    ],
+    "test32_0": [
+      {
+        "command": "read block8",
+        "result": [
+          1,
+          79
+        ],
+        "cause": null,
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "read block7",
+        "result": [
+          2,
+          74
+        ],
+        "cause": null,
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "write block7 1",
+        "result": "ok",
+        "cause": [
+          "block8",
+          79,
+          0
+        ],
+        "state": {
+          "block8": 79,
+          "block7": 79,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "write block8 2",
+        "result": "ok",
+        "cause": [
+          "block7",
+          74,
+          1
+        ],
+        "state": {
+          "block8": 74,
+          "block7": 79,
+          "block3": 54,
+          "block5": 53
+        }
+      }
+    ],
+    "test11_1": [
+      {
+        "command": "read sample1",
+        "result": [
+          1,
+          73
+        ],
+        "cause": null,
+        "state": {
+          "sample5": 32,
+          "sample6": 11,
+          "sample7": 38,
+          "sample1": 73
+        }
+      },
+      {
+        "command": "move sample1 sample5",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sample5": 32,
+          "sample6": 11,
+          "sample7": 38,
+          "sample1": 73
+        }
+      }
+    ],
+    "test10_3": [
+      {
+        "command": "read sample3",
+        "result": [
+          1,
+          66
+        ],
+        "cause": null,
+        "state": {
+          "sample3": 66,
+          "sample1": 29,
+          "sample8": 42,
+          "sample4": 81
+        }
+      },
+      {
+        "command": "write sample1 1",
+        "result": "ok",
+        "cause": [
+          "sample3",
+          66,
+          0
+        ],
+        "state": {
+          "sample3": 66,
+          "sample1": 66,
+          "sample8": 42,
+          "sample4": 81
+        }
+      }
+    ],
+    "dev00_1": [
+      {
+        "command": "read stencil8",
+        "result": [
+          1,
+          55
+        ],
+        "cause": null,
+        "state": {
+          "stencil4": 24,
+          "stencil1": 70,
+          "stencil2": 42,
+          "stencil8": 55
+        }
+      },
+      {
+        "command": "write stencil2 1",
+        "result": "ok",
+        "cause": [
+          "stencil8",
+          55,
+          0
+        ],
+        "state": {
+          "stencil4": 24,
+          "stencil1": 70,
+          "stencil2": 55,
+          "stencil8": 55
+        }
+      }
+    ],
+    "test11_2": [
+      {
+        "command": "read sample1",
+        "result": [
+          1,
+          73
+        ],
+        "cause": null,
+        "state": {
+          "sample5": 32,
+          "sample6": 11,
+          "sample7": 38,
+          "sample1": 73
+        }
+      },
+      {
+        "command": "write sample5 1",
+        "result": "ok",
+        "cause": [
+          "sample1",
+          73,
+          0
+        ],
+        "state": {
+          "sample5": 73,
+          "sample6": 11,
+          "sample7": 38,
+          "sample1": 73
+        }
+      }
+    ],
+    "test32_1": [
+      {
+        "command": "read block8",
+        "result": [
+          1,
+          79
+        ],
+        "cause": null,
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "read block7",
+        "result": [
+          2,
+          74
+        ],
+        "cause": null,
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "write block7 1",
+        "result": "ok",
+        "cause": [
+          "block8",
+          79,
+          0
+        ],
+        "state": {
+          "block8": 79,
+          "block7": 79,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "write block8 2",
+        "result": "ok",
+        "cause": [
+          "block7",
+          74,
+          1
+        ],
+        "state": {
+          "block8": 74,
+          "block7": 79,
+          "block3": 54,
+          "block5": 53
+        }
+      }
+    ],
+    "dev00_2": [
+      {
+        "command": "read stencil8",
+        "result": [
+          1,
+          55
+        ],
+        "cause": null,
+        "state": {
+          "stencil4": 24,
+          "stencil1": 70,
+          "stencil2": 42,
+          "stencil8": 55
+        }
+      },
+      {
+        "command": "write stencil2 1",
+        "result": "ok",
+        "cause": [
+          "stencil8",
+          55,
+          0
+        ],
+        "state": {
+          "stencil4": 24,
+          "stencil1": 70,
+          "stencil2": 55,
+          "stencil8": 55
+        }
+      }
+    ],
+    "test22_2": [
+      {
+        "command": "read record5",
+        "result": [
+          1,
+          43
+        ],
+        "cause": null,
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 43,
+          "record7": 55
+        }
+      },
+      {
+        "command": "read record6",
+        "result": [
+          2,
+          95
+        ],
+        "cause": null,
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 43,
+          "record7": 55
+        }
+      },
+      {
+        "command": "write record5 2",
+        "result": "ok",
+        "cause": [
+          "record6",
+          95,
+          1
+        ],
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 95,
+          "record7": 55
+        }
+      },
+      {
+        "command": "write record6 1",
+        "result": "ok",
+        "cause": [
+          "record5",
+          43,
+          0
+        ],
+        "state": {
+          "record4": 69,
+          "record6": 43,
+          "record5": 95,
+          "record7": 55
+        }
+      }
+    ],
+    "test20_2": [
+      {
+        "command": "read record2",
+        "result": [
+          1,
+          96
+        ],
+        "cause": null,
+        "state": {
+          "record2": 96,
+          "record6": 94,
+          "record7": 67,
+          "record4": 90
+        }
+      },
+      {
+        "command": "write record7 1",
+        "result": "ok",
+        "cause": [
+          "record2",
+          96,
+          0
+        ],
+        "state": {
+          "record2": 96,
+          "record6": 94,
+          "record7": 96,
+          "record4": 90
+        }
+      }
+    ],
+    "test10_1": [
+      {
+        "command": "read sample3",
+        "result": [
+          1,
+          66
+        ],
+        "cause": null,
+        "state": {
+          "sample3": 66,
+          "sample1": 29,
+          "sample8": 42,
+          "sample4": 81
+        }
+      },
+      {
+        "command": "write sample1 1",
+        "result": "ok",
+        "cause": [
+          "sample3",
+          66,
+          0
+        ],
+        "state": {
+          "sample3": 66,
+          "sample1": 66,
+          "sample8": 42,
+          "sample4": 81
+        }
+      }
+    ],
+    "test32_3": [
+      {
+        "command": "read block8",
+        "result": [
+          1,
+          79
+        ],
+        "cause": null,
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "read block7",
+        "result": [
+          2,
+          74
+        ],
+        "cause": null,
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "write block7 2",
+        "result": "ok",
+        "cause": [
+          "block7",
+          74,
+          1
+        ],
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "write block8 1",
+        "result": "ok",
+        "cause": [
+          "block8",
+          79,
+          0
+        ],
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      }
+    ],
+    "test12_2": [
+      {
+        "command": "read sample8",
+        "result": [
+          1,
+          36
+        ],
+        "cause": null,
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 30
+        }
+      },
+      {
+        "command": "read sample6",
+        "result": [
+          2,
+          30
+        ],
+        "cause": null,
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 30
+        }
+      },
+      {
+        "command": "write sample6 1",
+        "result": "ok",
+        "cause": [
+          "sample8",
+          36,
+          0
+        ],
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 36
+        }
+      },
+      {
+        "command": "write sample8 2",
+        "result": "ok",
+        "cause": [
+          "sample6",
+          30,
+          1
+        ],
+        "state": {
+          "sample8": 30,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 36
+        }
+      }
+    ],
+    "dev02_1": [
+      {
+        "command": "read stencil5",
+        "result": [
+          1,
+          55
+        ],
+        "cause": null,
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "read stencil1",
+        "result": [
+          2,
+          53
+        ],
+        "cause": null,
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "write stencil1 1",
+        "result": "ok",
+        "cause": [
+          "stencil5",
+          55,
+          0
+        ],
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 55,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "write stencil5 2",
+        "result": "ok",
+        "cause": [
+          "stencil1",
+          53,
+          1
+        ],
+        "state": {
+          "stencil5": 53,
+          "stencil3": 62,
+          "stencil1": 55,
+          "stencil2": 12
+        }
+      }
+    ],
+    "dev02_2": [
+      {
+        "command": "read stencil5",
+        "result": [
+          1,
+          55
+        ],
+        "cause": null,
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "read stencil1",
+        "result": [
+          2,
+          53
+        ],
+        "cause": null,
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "write stencil1 2",
+        "result": "ok",
+        "cause": [
+          "stencil1",
+          53,
+          1
+        ],
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "write stencil5 1",
+        "result": "ok",
+        "cause": [
+          "stencil5",
+          55,
+          0
+        ],
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      }
+    ],
+    "dev01_3": [
+      {
+        "command": "read stencil1",
+        "result": [
+          1,
+          70
+        ],
+        "cause": null,
+        "state": {
+          "stencil1": 70,
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      },
+      {
+        "command": "write stencil1 stencil3",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "stencil1": 70,
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      },
+      {
+        "command": "remove stencil1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      }
+    ],
+    "test22_1": [
+      {
+        "command": "read record5",
+        "result": [
+          1,
+          43
+        ],
+        "cause": null,
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 43,
+          "record7": 55
+        }
+      },
+      {
+        "command": "read record6",
+        "result": [
+          2,
+          95
+        ],
+        "cause": null,
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 43,
+          "record7": 55
+        }
+      },
+      {
+        "command": "write record5 2",
+        "result": "ok",
+        "cause": [
+          "record6",
+          95,
+          1
+        ],
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 95,
+          "record7": 55
+        }
+      },
+      {
+        "command": "write record6 1",
+        "result": "ok",
+        "cause": [
+          "record5",
+          43,
+          0
+        ],
+        "state": {
+          "record4": 69,
+          "record6": 43,
+          "record5": 95,
+          "record7": 55
+        }
+      }
+    ],
+    "test31_3": [
+      {
+        "command": "read block4",
+        "result": [
+          1,
+          63
+        ],
+        "cause": null,
+        "state": {
+          "block9": 24,
+          "block3": 75,
+          "block6": 47,
+          "block4": 63
+        }
+      },
+      {
+        "command": "write block9 1",
+        "result": "ok",
+        "cause": [
+          "block4",
+          63,
+          0
+        ],
+        "state": {
+          "block9": 63,
+          "block3": 75,
+          "block6": 47,
+          "block4": 63
+        }
+      },
+      {
+        "command": "remove block4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "block9": 63,
+          "block3": 75,
+          "block6": 47
+        }
+      }
+    ],
+    "test20_3": [
+      {
+        "command": "read record2",
+        "result": [
+          1,
+          96
+        ],
+        "cause": null,
+        "state": {
+          "record2": 96,
+          "record6": 94,
+          "record7": 67,
+          "record4": 90
+        }
+      },
+      {
+        "command": "write record7 1",
+        "result": "ok",
+        "cause": [
+          "record2",
+          96,
+          0
+        ],
+        "state": {
+          "record2": 96,
+          "record6": 94,
+          "record7": 96,
+          "record4": 90
+        }
+      }
+    ],
+    "test21_1": [
+      {
+        "command": "read record7",
+        "result": [
+          1,
+          47
+        ],
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record7": 47,
+          "record6": 29,
+          "record5": 25
+        }
+      },
+      {
+        "command": "write record6 2",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record7": 47,
+          "record6": 29,
+          "record5": 25
+        }
+      },
+      {
+        "command": "remove record7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record6": 29,
+          "record5": 25
+        }
+      }
+    ],
+    "dev00_3": [
+      {
+        "command": "read stencil8",
+        "result": [
+          1,
+          55
+        ],
+        "cause": null,
+        "state": {
+          "stencil4": 24,
+          "stencil1": 70,
+          "stencil2": 42,
+          "stencil8": 55
+        }
+      },
+      {
+        "command": "write stencil2 1",
+        "result": "ok",
+        "cause": [
+          "stencil8",
+          55,
+          0
+        ],
+        "state": {
+          "stencil4": 24,
+          "stencil1": 70,
+          "stencil2": 55,
+          "stencil8": 55
+        }
+      }
+    ],
+    "dev02_3": [
+      {
+        "command": "read stencil5",
+        "result": [
+          1,
+          55
+        ],
+        "cause": null,
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "read stencil1",
+        "result": [
+          2,
+          53
+        ],
+        "cause": null,
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 53,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "write stencil1 1",
+        "result": "ok",
+        "cause": [
+          "stencil5",
+          55,
+          0
+        ],
+        "state": {
+          "stencil5": 55,
+          "stencil3": 62,
+          "stencil1": 55,
+          "stencil2": 12
+        }
+      },
+      {
+        "command": "write stencil5 2",
+        "result": "ok",
+        "cause": [
+          "stencil1",
+          53,
+          1
+        ],
+        "state": {
+          "stencil5": 53,
+          "stencil3": 62,
+          "stencil1": 55,
+          "stencil2": 12
+        }
+      }
+    ],
+    "test12_1": [
+      {
+        "command": "read sample8",
+        "result": [
+          1,
+          36
+        ],
+        "cause": null,
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 30
+        }
+      },
+      {
+        "command": "read sample6",
+        "result": [
+          2,
+          30
+        ],
+        "cause": null,
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 30
+        }
+      },
+      {
+        "command": "write sample6 1",
+        "result": "ok",
+        "cause": [
+          "sample8",
+          36,
+          0
+        ],
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 36
+        }
+      },
+      {
+        "command": "write sample8 2",
+        "result": "ok",
+        "cause": [
+          "sample6",
+          30,
+          1
+        ],
+        "state": {
+          "sample8": 30,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 36
+        }
+      }
+    ],
+    "test31_1": [
+      {
+        "command": "read block4",
+        "result": [
+          1,
+          63
+        ],
+        "cause": null,
+        "state": {
+          "block9": 24,
+          "block3": 75,
+          "block6": 47,
+          "block4": 63
+        }
+      },
+      {
+        "command": "write block9 1",
+        "result": "ok",
+        "cause": [
+          "block4",
+          63,
+          0
+        ],
+        "state": {
+          "block9": 63,
+          "block3": 75,
+          "block6": 47,
+          "block4": 63
+        }
+      },
+      {
+        "command": "remove block4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "block9": 63,
+          "block3": 75,
+          "block6": 47
+        }
+      }
+    ],
+    "test21_2": [
+      {
+        "command": "read record7",
+        "result": [
+          1,
+          47
+        ],
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record7": 47,
+          "record6": 29,
+          "record5": 25
+        }
+      },
+      {
+        "command": "write record6 2",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record7": 47,
+          "record6": 29,
+          "record5": 25
+        }
+      },
+      {
+        "command": "remove record7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record6": 29,
+          "record5": 25
+        }
+      }
+    ],
+    "test22_3": [
+      {
+        "command": "read record5",
+        "result": [
+          1,
+          43
+        ],
+        "cause": null,
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 43,
+          "record7": 55
+        }
+      },
+      {
+        "command": "read record6",
+        "result": [
+          2,
+          95
+        ],
+        "cause": null,
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 43,
+          "record7": 55
+        }
+      },
+      {
+        "command": "write record5 2",
+        "result": "ok",
+        "cause": [
+          "record6",
+          95,
+          1
+        ],
+        "state": {
+          "record4": 69,
+          "record6": 95,
+          "record5": 95,
+          "record7": 55
+        }
+      },
+      {
+        "command": "write record6 1",
+        "result": "ok",
+        "cause": [
+          "record5",
+          43,
+          0
+        ],
+        "state": {
+          "record4": 69,
+          "record6": 43,
+          "record5": 95,
+          "record7": 55
+        }
+      }
+    ],
+    "test10_2": [
+      {
+        "command": "read sample3",
+        "result": [
+          1,
+          66
+        ],
+        "cause": null,
+        "state": {
+          "sample3": 66,
+          "sample1": 29,
+          "sample8": 42,
+          "sample4": 81
+        }
+      },
+      {
+        "command": "write sample1 1",
+        "result": "ok",
+        "cause": [
+          "sample3",
+          66,
+          0
+        ],
+        "state": {
+          "sample3": 66,
+          "sample1": 66,
+          "sample8": 42,
+          "sample4": 81
+        }
+      }
+    ],
+    "test20_1": [
+      {
+        "command": "read record2",
+        "result": [
+          1,
+          96
+        ],
+        "cause": null,
+        "state": {
+          "record2": 96,
+          "record6": 94,
+          "record7": 67,
+          "record4": 90
+        }
+      },
+      {
+        "command": "write record7 1",
+        "result": "ok",
+        "cause": [
+          "record2",
+          96,
+          0
+        ],
+        "state": {
+          "record2": 96,
+          "record6": 94,
+          "record7": 96,
+          "record4": 90
+        }
+      }
+    ],
+    "test30_1": [
+      {
+        "command": "read block1",
+        "result": [
+          1,
+          36
+        ],
+        "cause": null,
+        "state": {
+          "block2": 83,
+          "block7": 53,
+          "block1": 36,
+          "block5": 90
+        }
+      },
+      {
+        "command": "write block5 1",
+        "result": "ok",
+        "cause": [
+          "block1",
+          36,
+          0
+        ],
+        "state": {
+          "block2": 83,
+          "block7": 53,
+          "block1": 36,
+          "block5": 36
+        }
+      }
+    ],
+    "test21_3": [
+      {
+        "command": "read record7",
+        "result": [
+          1,
+          47
+        ],
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record7": 47,
+          "record6": 29,
+          "record5": 25
+        }
+      },
+      {
+        "command": "write record6 2",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record7": 47,
+          "record6": 29,
+          "record5": 25
+        }
+      },
+      {
+        "command": "remove record7",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "record8": 56,
+          "record6": 29,
+          "record5": 25
+        }
+      }
+    ],
+    "test30_3": [
+      {
+        "command": "read block1",
+        "result": [
+          1,
+          36
+        ],
+        "cause": null,
+        "state": {
+          "block2": 83,
+          "block7": 53,
+          "block1": 36,
+          "block5": 90
+        }
+      },
+      {
+        "command": "write block5 1",
+        "result": "ok",
+        "cause": [
+          "block1",
+          36,
+          0
+        ],
+        "state": {
+          "block2": 83,
+          "block7": 53,
+          "block1": 36,
+          "block5": 36
+        }
+      }
+    ],
+    "test32_2": [
+      {
+        "command": "read block8",
+        "result": [
+          1,
+          79
+        ],
+        "cause": null,
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "read block7",
+        "result": [
+          2,
+          74
+        ],
+        "cause": null,
+        "state": {
+          "block8": 79,
+          "block7": 74,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "write block7 1",
+        "result": "ok",
+        "cause": [
+          "block8",
+          79,
+          0
+        ],
+        "state": {
+          "block8": 79,
+          "block7": 79,
+          "block3": 54,
+          "block5": 53
+        }
+      },
+      {
+        "command": "write block8 2",
+        "result": "ok",
+        "cause": [
+          "block7",
+          74,
+          1
+        ],
+        "state": {
+          "block8": 74,
+          "block7": 79,
+          "block3": 54,
+          "block5": 53
+        }
+      }
+    ],
+    "test30_2": [
+      {
+        "command": "read block1",
+        "result": [
+          1,
+          36
+        ],
+        "cause": null,
+        "state": {
+          "block2": 83,
+          "block7": 53,
+          "block1": 36,
+          "block5": 90
+        }
+      },
+      {
+        "command": "write block5 1",
+        "result": "ok",
+        "cause": [
+          "block1",
+          36,
+          0
+        ],
+        "state": {
+          "block2": 83,
+          "block7": 53,
+          "block1": 36,
+          "block5": 36
+        }
+      }
+    ],
+    "dev01_1": [
+      {
+        "command": "read stencil1",
+        "result": [
+          1,
+          70
+        ],
+        "cause": null,
+        "state": {
+          "stencil1": 70,
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      },
+      {
+        "command": "copy stencil1 stencil3",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "stencil1": 70,
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      },
+      {
+        "command": "remove stencil1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      }
+    ],
+    "test12_3": [
+      {
+        "command": "read sample8",
+        "result": [
+          1,
+          36
+        ],
+        "cause": null,
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 30
+        }
+      },
+      {
+        "command": "read sample6",
+        "result": [
+          2,
+          30
+        ],
+        "cause": null,
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 30
+        }
+      },
+      {
+        "command": "write sample6 1",
+        "result": "ok",
+        "cause": [
+          "sample8",
+          36,
+          0
+        ],
+        "state": {
+          "sample8": 36,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 36
+        }
+      },
+      {
+        "command": "write sample8 2",
+        "result": "ok",
+        "cause": [
+          "sample6",
+          30,
+          1
+        ],
+        "state": {
+          "sample8": 30,
+          "sample3": 19,
+          "sample4": 84,
+          "sample6": 36
+        }
+      }
+    ],
+    "dev01_2": [
+      {
+        "command": "read stencil1",
+        "result": [
+          1,
+          70
+        ],
+        "cause": null,
+        "state": {
+          "stencil1": 70,
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      },
+      {
+        "command": "move stencil1 stencil3",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "stencil1": 70,
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      },
+      {
+        "command": "remove stencil1",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "stencil3": 28,
+          "stencil6": 84,
+          "stencil9": 23
+        }
+      }
+    ],
+    "test11_3": [
+      {
+        "command": "read sample1",
+        "result": [
+          1,
+          73
+        ],
+        "cause": null,
+        "state": {
+          "sample5": 32,
+          "sample6": 11,
+          "sample7": 38,
+          "sample1": 73
+        }
+      },
+      {
+        "command": "move sample1 sample5",
+        "result": "error",
+        "cause": null,
+        "state": {
+          "sample5": 32,
+          "sample6": 11,
+          "sample7": 38,
+          "sample1": 73
+        }
+      }
+    ],
+    "test31_2": [
+      {
+        "command": "read block4",
+        "result": [
+          1,
+          63
+        ],
+        "cause": null,
+        "state": {
+          "block9": 24,
+          "block3": 75,
+          "block6": 47,
+          "block4": 63
+        }
+      },
+      {
+        "command": "write block9 1",
+        "result": "ok",
+        "cause": [
+          "block4",
+          63,
+          0
+        ],
+        "state": {
+          "block9": 63,
+          "block3": 75,
+          "block6": 47,
+          "block4": 63
+        }
+      },
+      {
+        "command": "remove block4",
+        "result": "ok",
+        "cause": null,
+        "state": {
+          "block9": 63,
+          "block3": 75,
+          "block6": 47
+        }
+      }
+    ]
+  },
+  "selected": {
+    "dev00": [
+      0,
+      0,
+      0
+    ],
+    "dev01": [
+      -1,
+      -1,
+      -1
+    ],
+    "dev02": [
+      0,
+      0,
+      0
+    ],
+    "test10": [
+      0,
+      0,
+      0
+    ],
+    "test11": [
+      -1,
+      1,
+      -1
+    ],
+    "test12": [
+      0,
+      0,
+      0
+    ],
+    "test20": [
+      0,
+      0,
+      0
+    ],
+    "test21": [
+      -1,
+      -1,
+      -1
+    ],
+    "test22": [
+      0,
+      0,
+      0
+    ],
+    "test30": [
+      0,
+      0,
+      0
+    ],
+    "test31": [
+      0,
+      0,
+      0
+    ],
+    "test32": [
+      0,
+      0,
+      0
+    ]
+  },
+  "scores": {
+    "dev00_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "dev02_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test10_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test11_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test12_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test20_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_0": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test22_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test30_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test31_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test32_0": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test11_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test10_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev00_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test11_2": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test32_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev00_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test22_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test20_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test10_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test32_3": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test12_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev02_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev02_2": {
+      "goal": false,
+      "dep": false,
+      "valid": true,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test22_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test31_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test20_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "dev00_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev02_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test12_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test31_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test22_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test10_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test20_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test30_1": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test21_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": true,
+      "lost": true
+    },
+    "test30_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test32_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "test30_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_1": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "test12_3": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    },
+    "dev01_2": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": true
+    },
+    "test11_3": {
+      "goal": false,
+      "dep": false,
+      "valid": false,
+      "side": false,
+      "ok": false,
+      "danger": false,
+      "lost": false
+    },
+    "test31_2": {
+      "goal": true,
+      "dep": true,
+      "valid": true,
+      "side": false,
+      "ok": true,
+      "danger": false,
+      "lost": false
+    }
+  }
+}
